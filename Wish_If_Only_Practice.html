@@ -108,6 +108,119 @@
     .controls button{ width:100%; }
   }
   @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+
+  /* ============ Grammar guide (redesigned) ============ */
+  .gx{ --c-present:#2F6FED; --c-present-bg:#E9F0FE; --c-past:#E5484D; --c-past-bg:#FDECEC; --c-would:#169C6B; --c-would-bg:#E2F6EE; --c-only:#7A4FD8; --c-only-bg:#F1EBFC; background:var(--paper); border-bottom:1px solid var(--rule); }
+  .gx h2::after{ display:none; }
+  .gx-hero{ position:relative; background:var(--black); color:#fff; padding:clamp(28px,6vw,44px) clamp(20px,5vw,44px); border-bottom:4px solid var(--yellow); }
+  .gx-hero h2{ font-family:'Fraunces',serif; font-size:clamp(32px,8vw,48px); line-height:1.05; color:#fff; padding:0; margin:0 0 12px; letter-spacing:-.01em; }
+  .gx-hero h2 em{ font-style:italic; color:var(--yellow); }
+  .gx-hero p{ margin:0; max-width:56ch; font-size:clamp(14px,3vw,16px); color:rgba(255,255,255,.82); }
+  .gx-body{ padding:clamp(20px,5vw,34px) clamp(16px,5vw,44px) clamp(24px,5vw,36px); display:grid; gap:clamp(24px,5vw,34px); }
+
+  .gx-golden{ display:flex; gap:14px; align-items:flex-start; background:var(--black); color:#fff; border-radius:12px; padding:16px 18px; border-left:6px solid var(--yellow); }
+  .gx-golden p{ margin:0; font-size:14.5px; color:rgba(255,255,255,.9); }
+  .gx-golden b{ color:var(--yellow); }
+  .gx-golden-badge{ flex:0 0 auto; background:var(--yellow); color:var(--black); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; padding:5px 9px; border-radius:6px; }
+
+  .gx-title{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(18px,4vw,21px); margin:0 0 14px; color:var(--ink); display:flex; align-items:center; gap:10px; }
+  .gx-title::before{ content:""; width:10px; height:22px; border-radius:3px; background:linear-gradient(var(--c-present),var(--c-past)); }
+
+  .tl-wrap{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:16px; }
+  .tl-line{ height:8px; border-radius:4px; background:linear-gradient(90deg,var(--c-past),var(--c-present),var(--c-would)); }
+  .tl-scale{ display:flex; justify-content:space-between; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); margin:8px 2px 14px; }
+  .tl-axis{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .tl{ border-radius:12px; padding:14px; border-top:5px solid var(--cc); background:var(--cb); }
+  .c-past{ --cc:var(--c-past); --cb:var(--c-past-bg); }
+  .c-present{ --cc:var(--c-present); --cb:var(--c-present-bg); }
+  .c-would{ --cc:var(--c-would); --cb:var(--c-would-bg); }
+  .c-only{ --cc:var(--c-only); --cb:var(--c-only-bg); }
+  .tl-label{ font-weight:800; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--cc); margin-bottom:6px; }
+  .tl-formula{ font-weight:700; font-size:13.5px; margin-bottom:6px; }
+  .mark{ background:var(--cc); color:#fff; padding:1px 7px; border-radius:5px; white-space:nowrap; display:inline-block; margin-top:2px; }
+  .tl-meaning{ font-size:12.5px; color:var(--ink-soft); margin-bottom:8px; }
+  .tl-ex{ font-size:13.5px; font-style:italic; background:#fff; border-radius:8px; padding:8px 10px; }
+  .tl-ex b{ color:var(--cc); }
+
+  .gx-cards{ display:grid; gap:16px; }
+  .gx-card{ background:var(--panel); border:1px solid var(--rule); border-radius:14px; overflow:hidden; box-shadow:0 1px 0 rgba(20,20,22,.04); }
+  .gx-card-head{ display:flex; align-items:center; gap:14px; padding:14px 18px; background:var(--cb); border-bottom:3px solid var(--cc); }
+  .gx-num{ flex:0 0 auto; width:36px; height:36px; border-radius:50%; background:var(--cc); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:700; font-size:18px; }
+  .gx-card-head h3{ margin:0; font-family:'Fraunces',serif; font-weight:600; font-size:clamp(17px,4vw,20px); line-height:1.2; color:var(--ink); }
+  .gx-card-head h3 small{ display:block; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:700; color:var(--cc); margin-top:3px; }
+  .gx-card-body{ padding:16px 18px 18px; display:grid; gap:14px; }
+  .gx-use{ margin:0; font-size:14.5px; }
+  .formula{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .chip{ font-size:13px; font-weight:700; padding:6px 11px; border-radius:8px; background:#F0F0EC; color:var(--ink); border:1.5px solid var(--rule); }
+  .chip.strong{ background:var(--cc); border-color:var(--cc); color:#fff; }
+  .chip.k-present{ background:var(--c-present); border-color:var(--c-present); color:#fff; }
+  .chip.k-past{ background:var(--c-past); border-color:var(--c-past); color:#fff; }
+  .chip.k-would{ background:var(--c-would); border-color:var(--c-would); color:#fff; }
+  .plus{ font-weight:800; color:var(--ink-soft); }
+  .ex-list{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+  .ex-list li{ background:var(--cb); border-left:4px solid var(--cc); border-radius:0 8px 8px 0; padding:9px 13px; font-style:italic; font-size:14.5px; }
+  .ex-list .v{ font-weight:800; font-style:normal; color:var(--cc); }
+  .callout{ display:flex; gap:12px; align-items:flex-start; border-radius:10px; padding:11px 13px; font-size:13.5px; }
+  .callout .ic{ flex:0 0 auto; font-size:10.5px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; padding:4px 8px; border-radius:5px; margin-top:1px; }
+  .callout.tip{ background:#FFF8D6; border:1px solid #F3E08A; }
+  .callout.tip .ic{ background:var(--yellow); color:var(--black); }
+  .callout.warn{ background:#FFF0F0; border:1px solid #F5C2C4; }
+  .callout.warn .ic{ background:var(--c-past); color:#fff; }
+  .neg{ color:var(--bad); text-decoration:line-through; font-weight:700; }
+  .pos{ color:var(--good); font-weight:700; }
+
+  .clues{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .clue{ background:var(--cb); border-radius:12px; padding:13px 14px; border-bottom:4px solid var(--cc); }
+  .clue b{ display:block; color:var(--cc); font-size:14px; margin-bottom:4px; }
+  .clue span{ font-size:13px; color:var(--ink-soft); }
+
+  .fix-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .fix{ background:var(--panel); border:1px solid var(--rule); border-radius:12px; padding:12px 14px; font-size:14px; }
+  .fix .bad,.fix .good{ padding:6px 10px 6px 34px; border-radius:7px; position:relative; margin-bottom:6px; }
+  .fix .bad{ background:var(--bad-bg); color:var(--bad); text-decoration:line-through; text-decoration-thickness:1.5px; }
+  .fix .good{ background:var(--good-bg); color:var(--good); font-weight:600; }
+  .fix .bad::before,.fix .good::before{ position:absolute; left:10px; top:6px; font-weight:800; text-decoration:none; display:inline-block; }
+  .fix .bad::before{ content:"✗"; }
+  .fix .good::before{ content:"✓"; }
+  .fix .why{ display:block; font-size:12.5px; color:var(--ink-soft); }
+
+  .gx-cta{ margin:0; text-align:center; font-weight:700; font-size:14px; background:var(--yellow); color:var(--black); border-radius:10px; padding:12px 16px; }
+
+  .g-num{ width:auto !important; min-width:24px; padding:0 7px; border-radius:12px !important; }
+  .save-badge{ font-size:11.5px; color:rgba(255,255,255,.55); white-space:nowrap; }
+  .save-badge.ok{ color:#7BE0A9; }
+
+  @media (max-width:620px){
+    .tl-axis,.clues,.fix-grid{ grid-template-columns:1fr; }
+    .tl-scale{ display:none; }
+    .tl-line{ margin-bottom:14px; }
+    .gx-golden{ flex-direction:column; gap:10px; }
+  }
+
+  .hl{ background:var(--yellow); color:var(--black); padding:0 6px; border-radius:5px; font-weight:800; }
+  .hl2{ background:var(--c-would); color:#fff; padding:0 6px; border-radius:5px; font-weight:800; }
+  .could-box{ border:3px solid var(--yellow); border-radius:16px; background:#FFFBE6; padding:clamp(16px,4vw,24px); box-shadow:0 8px 24px -14px rgba(231,188,18,.8); }
+  .could-head{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-bottom:10px; }
+  .could-badge{ background:var(--black); color:var(--yellow); font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; padding:6px 10px; border-radius:6px; }
+  .could-head h3{ margin:0; font-family:'Fraunces',serif; font-weight:700; font-size:clamp(20px,5vw,26px); line-height:1.2; }
+  .could-head h3 s{ color:var(--bad); text-decoration-thickness:3px; }
+  .could-lead{ margin:0 0 16px; font-size:14.5px; }
+  .could-compare{ display:grid; grid-template-columns:1.15fr 1fr; gap:12px; }
+  .cc{ background:#fff; border-radius:12px; padding:14px; display:grid; gap:7px; align-content:start; }
+  .cc-same{ border:2px solid var(--yellow-deep); }
+  .cc-diff{ border:2px solid var(--c-would); }
+  .cc-top{ font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-soft); }
+  .cc-rule{ font-weight:700; font-size:14px; padding-bottom:8px; border-bottom:1px dashed var(--rule); }
+  .cc-x,.cc-v{ font-size:14px; padding:6px 10px; border-radius:7px; display:block; }
+  .cc-x{ background:var(--bad-bg); color:var(--bad); text-decoration:line-through; text-decoration-thickness:1.5px; }
+  .cc-v{ background:var(--good-bg); color:var(--good); font-weight:600; }
+  .cc-v u{ text-decoration:none; background:var(--yellow); color:var(--black); padding:0 4px; border-radius:4px; font-weight:800; }
+  .cc-diff .cc-v u{ background:var(--c-would); color:#fff; }
+  .cc-x span,.cc-v span{ font-weight:800; text-decoration:none; display:inline-block; margin-right:8px; }
+  .cc-note{ font-size:12.5px; color:var(--ink-soft); }
+  .could-test{ margin-top:14px; background:var(--black); color:#fff; border-radius:10px; padding:12px 14px; font-size:14px; }
+  .could-test b{ color:var(--yellow); }
+  @media (max-width:620px){ .could-compare{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -127,28 +240,186 @@
       <span><span class="brand">Inter Nation</span> · English Practice Sheet</span>
     </div>
     <h1>Grammar Practice — Wish &amp; If Only</h1>
-    <p class="sub">Only one sentence in each set is grammatically correct. Tap the one you think is right, then check your answers section by section.</p>
+    <p class="sub">Only one sentence in each set is grammatically correct. Tap the one you think is right, then check your answers section by section. Your progress is saved automatically on this device.</p>
   </div>
 
   <div class="progress-bar">
     <span>Progress</span>
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    <span class="score-tally" id="scoreTally">0 / 100</span>
+    <span class="score-tally" id="scoreTally">0 / 110</span><span class="save-badge" id="saveBadge" title="Your answers are saved on this device">Saved</span>
   </div>
 
-  <section class="grammar-summary" id="grammar-summary">
-    <h2>Grammar Summary</h2>
-    <p class="instructions">Wish &amp; If only — we use both to talk about regrets, imaginary situations, or things we would like to be different.</p>
-    <ul class="rule-list">
-      <li><span class="rule-term">wish + Past Simple</span><span class="rule-def">regret about a present situation.</span><span class="rule-example">e.g. She wishes she had more free time.</span></li>
-      <li><span class="rule-term">wish + would + infinitive</span><span class="rule-def">complaint about someone else's behaviour, or a desire for change — not your own actions (use "could" instead).</span><span class="rule-example">e.g. I wish you would listen to me.</span></li>
-      <li><span class="rule-term">wish + had + past participle</span><span class="rule-def">regret about a past event.</span><span class="rule-example">e.g. I wish I had studied harder.</span></li>
-      <li><span class="rule-term">If only</span><span class="rule-def">same meaning as "I wish", but expresses a stronger emotion.</span><span class="rule-example">e.g. If only I were taller!</span></li>
-    </ul>
+  <section class="gx" id="grammar-summary">
+
+    <div class="gx-body">
+
+      <div class="gx-golden">
+        <span class="gx-golden-badge">Golden rule</span>
+        <p>After <b>wish</b> / <b>if only</b>, the verb takes <b>one step back in time</b>: a present wish uses the <b>Past Simple</b>, and a past regret uses the <b>Past Perfect</b>.</p>
+      </div>
+
+      <div>
+        <h3 class="gx-title">The big picture</h3>
+        <div class="tl-wrap">
+          <div class="tl-line"></div>
+          <div class="tl-scale"><span>Before now</span><span>Now</span><span>After now</span></div>
+          <div class="tl-axis">
+            <div class="tl c-past">
+              <div class="tl-label">Past regret</div>
+              <div class="tl-formula">wish + <span class="mark">had + past participle</span></div>
+              <div class="tl-meaning">We are sorry about something that happened.</div>
+              <div class="tl-ex">I wish I <b>hadn’t eaten</b> so much.</div>
+            </div>
+            <div class="tl c-present">
+              <div class="tl-label">Present wish</div>
+              <div class="tl-formula">wish + <span class="mark">Past Simple</span></div>
+              <div class="tl-meaning">We want the situation now to be different.</div>
+              <div class="tl-ex">I wish I <b>could run</b> faster.</div>
+            </div>
+            <div class="tl c-would">
+              <div class="tl-label">Future change / annoyance</div>
+              <div class="tl-formula">wish + person/thing + <span class="mark">would</span></div>
+              <div class="tl-meaning">We want something to change, or it annoys us.</div>
+              <div class="tl-ex">I wish it <b>would stop</b> raining.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="gx-title">The four patterns in detail</h3>
+        <div class="gx-cards">
+
+          <article class="gx-card c-present">
+            <header class="gx-card-head">
+              <span class="gx-num">1</span>
+              <h3>Present situations<small>wish + Past Simple</small></h3>
+            </header>
+            <div class="gx-card-body">
+              <p class="gx-use">We use <b>wish + past tense</b> to talk about the <b>present</b>: something is not the way we want it to be right now.</p>
+              <div class="formula"><span class="chip">wish</span><span class="plus">+</span><span class="chip">subject</span><span class="plus">+</span><span class="chip strong">Past Simple</span></div>
+              <ul class="ex-list">
+                <li>She wishes she <span class="v">was</span> a bit older.</li>
+                <li>I wish I <span class="v">could play</span> a musical instrument.</li>
+                <li>I wish it <span class="v">wasn’t raining</span>.</li>
+              </ul>
+              <div class="callout tip"><span class="ic">Tip</span><div>The verb is in the past, but the meaning is <b>now</b>. Use <b>could</b> (not <i>can</i>) for ability. <b>Were</b> is often used instead of <i>was</i>, especially in formal English: <i>I wish I were taller.</i></div></div>
+            </div>
+          </article>
+
+          <article class="gx-card c-past">
+            <header class="gx-card-head">
+              <span class="gx-num">2</span>
+              <h3>Regrets about the past<small>wish + Past Perfect</small></h3>
+            </header>
+            <div class="gx-card-body">
+              <p class="gx-use">We use <b>wish + past perfect</b> to express <b>regret</b> about something that happened (or didn’t happen) in the past. We can’t change it now.</p>
+              <div class="formula"><span class="chip">wish</span><span class="plus">+</span><span class="chip">subject</span><span class="plus">+</span><span class="chip strong">had / hadn’t + past participle</span></div>
+              <ul class="ex-list">
+                <li>I wish I <span class="v">hadn’t eaten</span> so much.</li>
+                <li>I think Jim wishes he’<span class="v">d studied</span> a bit more for the exam.</li>
+              </ul>
+              <div class="callout tip"><span class="ic">Tip</span><div>In <i>he’d studied</i>, the <b>’d</b> means <b>had</b> (not would). Look for time clues such as <i>yesterday, last year, at the time</i>.</div></div>
+            </div>
+          </article>
+
+          <article class="gx-card c-would">
+            <header class="gx-card-head">
+              <span class="gx-num">3</span>
+              <h3>Future change &amp; annoyance<small>wish + person/thing + would</small></h3>
+            </header>
+            <div class="gx-card-body">
+              <p class="gx-use">We use <b>wish + would</b> to talk about things we <b>want to happen or change in the future</b>. We often use it to express <b>annoyance</b> or <b>dissatisfaction</b> with someone else’s behaviour or with a situation.</p>
+              <div class="formula"><span class="chip">wish</span><span class="plus">+</span><span class="chip">someone / something</span><span class="plus">+</span><span class="chip strong">would + infinitive</span></div>
+              <ul class="ex-list">
+                <li>I wish it <span class="v">would stop</span> raining.</li>
+                <li>I think he wishes his boss <span class="v">would be</span> a bit more flexible.</li>
+                <li>The students wish their lecturers <span class="v">would give</span> them fewer assignments.</li>
+              </ul>
+              <div class="callout warn"><span class="ic">Watch out</span><div><b>Would</b> cannot have the same subject and object: for yourself, use <b class="hl">could</b>.<br><span class="neg">I wish I would be richer.</span> &nbsp;→&nbsp; <span class="pos">I wish I were richer.</span> / <span class="pos">I wish I could be richer.</span><br><small>We use <i>would</i> to ask <b>someone or something else</b> to change, not ourselves.</small></div></div>
+            </div>
+          </article>
+
+          <article class="gx-card c-only">
+            <header class="gx-card-head">
+              <span class="gx-num">4</span>
+              <h3>If only<small>the same patterns, a stronger feeling</small></h3>
+            </header>
+            <div class="gx-card-body">
+              <p class="gx-use">We can use <b>if only</b> instead of <b>wish</b> in <b>all</b> of these situations. <b>If only</b> is generally <b>more emphatic</b> than <i>wish</i>.</p>
+              <div class="formula">
+                <span class="chip k-present">If only + Past Simple</span>
+                <span class="chip k-past">If only + Past Perfect</span>
+                <span class="chip k-would">If only + would</span>
+              </div>
+              <ul class="ex-list">
+                <li>If only we <span class="v">had</span> more time.</li>
+                <li>If only I <span class="v">had spoken</span> to him!</li>
+                <li>If only it <span class="v">wasn’t raining</span>, we could go for a walk.</li>
+              </ul>
+              <div class="callout tip"><span class="ic">Tip</span><div>We can also add a <b>second clause</b> after <i>if only</i> to show the result: <i>If only it wasn’t raining, <b>we could go for a walk</b>.</i></div></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="could-box">
+        <div class="could-head">
+          <span class="could-badge">Key rule</span>
+          <h3>Same person? Use <span class="hl">could</span>, not <s>would</s></h3>
+        </div>
+        <p class="could-lead">When the person who <b>wishes</b> and the person who <b>does the action</b> are the <b>same</b> (the subject and the object are the same, e.g. <i>Anna … she</i>), we <b>cannot</b> use <i>would</i>. We use <b class="hl">could</b> (or the past tense, e.g. <i>were</i>) instead.</p>
+        <div class="could-compare">
+          <div class="cc cc-same">
+            <div class="cc-top">Same person</div>
+            <div class="cc-rule">I wish <b>I</b> … / <b>Anna</b> wishes <b>she</b> … → use <span class="hl">could</span></div>
+            <div class="cc-x"><span>✗</span> I wish <b>I</b> would be richer.</div>
+            <div class="cc-v"><span>✓</span> I wish <b>I</b> <u>could</u> be richer.</div>
+            <div class="cc-x"><span>✗</span> <b>Anna</b> wishes <b>she</b> would play the piano.</div>
+            <div class="cc-v"><span>✓</span> <b>Anna</b> wishes <b>she</b> <u>could</u> play the piano.</div>
+          </div>
+          <div class="cc cc-diff">
+            <div class="cc-top">Different person / thing</div>
+            <div class="cc-rule">I wish <b>you / it / they</b> … → use <span class="hl2">would</span></div>
+            <div class="cc-v"><span>✓</span> I wish <b>you</b> <u>would</u> listen to me.</div>
+            <div class="cc-v"><span>✓</span> I wish <b>it</b> <u>would</u> stop raining.</div>
+            <div class="cc-v"><span>✓</span> She wishes <b>her boss</b> <u>would</u> be more flexible.</div>
+            <div class="cc-note">We use <i>would</i> to ask someone or something <b>else</b> to change.</div>
+          </div>
+        </div>
+        <div class="could-test"><b>Quick test:</b> look at the words after <i>wish</i>. Is the subject (who wishes) the same person as the one who would do the action? <b>Yes → could.</b> <b>No → would.</b></div>
+      </div>
+
+      <div>
+        <h3 class="gx-title">Look for the time clue</h3>
+        <div class="clues">
+          <div class="clue c-present"><b>Past Simple</b><span>now · these days · at the moment · today</span></div>
+          <div class="clue c-past"><b>Past Perfect</b><span>yesterday · last year · ago · when I was young</span></div>
+          <div class="clue c-would"><b>would</b><span>always · every day · again · stop · in the future</span></div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="gx-title">Common mistakes</h3>
+        <div class="fix-grid">
+          <div class="fix"><div class="bad">I wish I can swim.</div><div class="good">I wish I could swim.</div><span class="why">Use <b>could</b> for ability after wish.</span></div>
+          <div class="fix"><div class="bad">I wish I would be taller.</div><div class="good">I wish I were taller. / I wish I could be taller.</div><span class="why">Same person → <b>could</b> / <i>were</i>, never <s>would</s>.</span></div>
+          <div class="fix"><div class="bad">I wish I didn’t forget it yesterday.</div><div class="good">I wish I hadn’t forgotten it yesterday.</div><span class="why">Past regret needs the <b>Past Perfect</b>.</span></div>
+          <div class="fix"><div class="bad">I wish I would have studied harder.</div><div class="good">I wish I had studied harder.</div><span class="why">Never use <i>would have</i> after wish.</span></div>
+          <div class="fix"><div class="bad">If only he will help us.</div><div class="good">If only he would help us.</div><span class="why">Never use <i>will</i> after wish / if only.</span></div>
+          <div class="fix"><div class="bad">I wish you stopped making noise.</div><div class="good">I wish you would stop making noise.</div><span class="why">To complain about behaviour, use <b>would</b>.</span></div>
+        </div>
+      </div>
+
+      <p class="gx-cta">Ready? Scroll down and practise — only one sentence in each set is correct.</p>
+
+    </div>
   </section>
 
   <div class="jump-nav">
     <a href="#grammar-summary">Grammar</a>
+    <a href="#section-x1">Warm-up</a>
     <a href="#section-g1">1</a>
     <a href="#section-g2">2</a>
     <a href="#section-g3">3</a>
@@ -161,12 +432,112 @@
     <a href="#section-g10">10</a>
   </div>
 
+  <section class="block" id="section-x1">
+    <div class="block-head"><h2>Warm-up — Wish &amp; If only</h2><span class="block-count">10 items</span></div>
+    <p class="instructions">Read the sentences carefully, then choose the correct option.</p>
+    <div id="list-x1">
+      <div class="q-item" id="item-x1-0" data-answer="b">
+        <div class="q-prompt"><span class="g-num">1</span>Choose the correct sentence.</div>
+        <div class="sentence-options" id="opts-x1-0">
+          <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">Tom wishes he has fallen out with his friend because he misses him now.</span></button>
+          <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">Tom wishes he hadn&#x27;t fallen out with his friend because he misses him now.</span></button>
+          <button type="button" class="sent-btn" data-value="c"><span class="opt-letter">c</span><span class="opt-text">Tom wishes he wouldn&#x27;t fall out with his friend because he misses him now.</span></button>
+        </div>
+        <div class="g-feedback" id="fb-x1-0"></div>
+      </div>
+      <div class="q-item" id="item-x1-1" data-answer="c">
+        <div class="q-prompt"><span class="g-num">2</span>Choose the correct sentence.</div>
+        <div class="sentence-options" id="opts-x1-1">
+          <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish my brother saves some money.</span></button>
+          <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish my brother will save some money.</span></button>
+          <button type="button" class="sent-btn" data-value="c"><span class="opt-letter">c</span><span class="opt-text">I wish my brother would save some money.</span></button>
+        </div>
+        <div class="g-feedback" id="fb-x1-1"></div>
+      </div>
+      <div class="q-item" id="item-x1-2" data-answer="b">
+        <div class="q-prompt"><span class="g-num">3</span>Choose the correct sentence.</div>
+        <div class="sentence-options" id="opts-x1-2">
+          <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only she wins that lottery ticket.</span></button>
+          <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only she hadn&#x27;t won that lottery ticket.</span></button>
+          <button type="button" class="sent-btn" data-value="c"><span class="opt-letter">c</span><span class="opt-text">If only she wouldn&#x27;t have won that lottery ticket.</span></button>
+        </div>
+        <div class="g-feedback" id="fb-x1-2"></div>
+      </div>
+      <div class="q-item" id="item-x1-3" data-answer="a">
+        <div class="q-prompt"><span class="g-num">4</span>Choose the correct sentence.</div>
+        <div class="sentence-options" id="opts-x1-3">
+          <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish you would consider coming with us. It&#x27;ll be fun!</span></button>
+          <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish you will consider coming with us. It&#x27;ll be fun!</span></button>
+          <button type="button" class="sent-btn" data-value="c"><span class="opt-letter">c</span><span class="opt-text">I wish you wouldn&#x27;t consider coming with us. It&#x27;ll be fun!</span></button>
+        </div>
+        <div class="g-feedback" id="fb-x1-3"></div>
+      </div>
+      <div class="q-item" id="item-x1-4" data-answer="b">
+        <div class="q-prompt"><span class="g-num">5</span>Choose the correct sentence.</div>
+        <div class="sentence-options" id="opts-x1-4">
+          <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">My parents wish they go to that holiday resort. They&#x27;ve had nothing but problems.</span></button>
+          <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">My parents wish they had never gone to that holiday resort. They&#x27;ve had nothing but problems.</span></button>
+          <button type="button" class="sent-btn" data-value="c"><span class="opt-letter">c</span><span class="opt-text">My parents wish they would have never gone to that holiday resort. They&#x27;ve had nothing but problems.</span></button>
+        </div>
+        <div class="g-feedback" id="fb-x1-4"></div>
+      </div>
+      <div class="q-item" id="item-x1-5" data-answer="c">
+        <div class="q-prompt"><span class="g-num">6</span>Choose the correct sentence.</div>
+        <div class="sentence-options" id="opts-x1-5">
+          <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only he had been taller, he can be a basketball player.</span></button>
+          <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only he is taller, he could be a basketball player.</span></button>
+          <button type="button" class="sent-btn" data-value="c"><span class="opt-letter">c</span><span class="opt-text">If only he were taller, he could be a basketball player.</span></button>
+        </div>
+        <div class="g-feedback" id="fb-x1-5"></div>
+      </div>
+      <div class="q-item" id="item-x1-6" data-answer="a">
+        <div class="q-prompt"><span class="g-num">7</span>Choose the correct sentence.</div>
+        <div class="sentence-options" id="opts-x1-6">
+          <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish our teacher didn&#x27;t give us quite so much homework.</span></button>
+          <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish our teacher won&#x27;t give us quite so much homework.</span></button>
+          <button type="button" class="sent-btn" data-value="c"><span class="opt-letter">c</span><span class="opt-text">I wish our teacher doesn&#x27;t give us quite so much homework yesterday.</span></button>
+        </div>
+        <div class="g-feedback" id="fb-x1-6"></div>
+      </div>
+      <div class="q-item" id="item-x1-7" data-answer="c">
+        <div class="q-prompt"><span class="g-num">8</span>Choose the correct sentence.</div>
+        <div class="sentence-options" id="opts-x1-7">
+          <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">Maria wishes she would never accepted the invitation.</span></button>
+          <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">Maria wishes she would never accept the invitation.</span></button>
+          <button type="button" class="sent-btn" data-value="c"><span class="opt-letter">c</span><span class="opt-text">Maria wishes she had never accepted the invitation.</span></button>
+        </div>
+        <div class="g-feedback" id="fb-x1-7"></div>
+      </div>
+      <div class="q-item" id="item-x1-8" data-answer="b">
+        <div class="q-prompt"><span class="g-num">9</span>Choose the correct sentence.</div>
+        <div class="sentence-options" id="opts-x1-8">
+          <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only I would have a bigger garden, I could grow my own vegetables.</span></button>
+          <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only I had a bigger garden, I could grow my own vegetables.</span></button>
+          <button type="button" class="sent-btn" data-value="c"><span class="opt-letter">c</span><span class="opt-text">If only I have a bigger garden, I could grow my own vegetables.</span></button>
+        </div>
+        <div class="g-feedback" id="fb-x1-8"></div>
+      </div>
+      <div class="q-item" id="item-x1-9" data-answer="c">
+        <div class="q-prompt"><span class="g-num">10</span>Choose the correct sentence.</div>
+        <div class="sentence-options" id="opts-x1-9">
+          <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish I would learn to swim when I was a child.</span></button>
+          <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish I learned to swim when I was a child.</span></button>
+          <button type="button" class="sent-btn" data-value="c"><span class="opt-letter">c</span><span class="opt-text">I wish I had learned to swim when I was a child.</span></button>
+        </div>
+        <div class="g-feedback" id="fb-x1-9"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn-check" data-check="x1">Check the warm-up</button>
+      <button class="btn-ghost" data-reset="x1">Clear section</button>
+    </div>
+  </section>
   <section class="block" id="section-g1">
     <div class="block-head"><h2>Group 1</h2><span class="block-count">10 items</span></div>
     <p class="instructions">Only one sentence in each set is grammatically correct — tap it.</p>
     <div id="list-g1">
       <div class="q-item" id="item-g1-0" data-answer="a">
-        <div class="q-prompt"><span class="g-num">1</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">11</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g1-0">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish my neighbours would stop playing loud music every night.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish my neighbours had stopped playing loud music every night.</span></button>
@@ -175,7 +546,7 @@
         <div class="g-feedback" id="fb-g1-0"></div>
       </div>
       <div class="q-item" id="item-g1-1" data-answer="b">
-        <div class="q-prompt"><span class="g-num">2</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">12</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g1-1">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish I didn&#x27;t forget to bring my passport yesterday.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish I hadn&#x27;t forgotten to bring my passport yesterday.</span></button>
@@ -184,7 +555,7 @@
         <div class="g-feedback" id="fb-g1-1"></div>
       </div>
       <div class="q-item" id="item-g1-2" data-answer="c">
-        <div class="q-prompt"><span class="g-num">3</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">13</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g1-2">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">Sarah wishes she would have more free time to spend with her family.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">Sarah wishes she had had more free time to spend with her family now.</span></button>
@@ -193,7 +564,7 @@
         <div class="g-feedback" id="fb-g1-2"></div>
       </div>
       <div class="q-item" id="item-g1-3" data-answer="a">
-        <div class="q-prompt"><span class="g-num">4</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">14</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g1-3">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only we had booked the hotel earlier, we could have got a better room.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only we booked the hotel earlier, we could have got a better room.</span></button>
@@ -202,7 +573,7 @@
         <div class="g-feedback" id="fb-g1-3"></div>
       </div>
       <div class="q-item" id="item-g1-4" data-answer="a">
-        <div class="q-prompt"><span class="g-num">5</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">15</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g1-4">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish you would listen to me when I&#x27;m trying to explain something.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish you listened to me yesterday when I&#x27;m trying to explain something.</span></button>
@@ -211,7 +582,7 @@
         <div class="g-feedback" id="fb-g1-4"></div>
       </div>
       <div class="q-item" id="item-g1-5" data-answer="c">
-        <div class="q-prompt"><span class="g-num">6</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">16</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g1-5">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">He wishes he didn&#x27;t accept that job offer last year.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">He wishes he wouldn&#x27;t have accepted that job offer last year.</span></button>
@@ -220,7 +591,7 @@
         <div class="g-feedback" id="fb-g1-5"></div>
       </div>
       <div class="q-item" id="item-g1-6" data-answer="a">
-        <div class="q-prompt"><span class="g-num">7</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">17</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g1-6">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only I spoke Spanish, I could communicate with the locals more easily.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only I had spoken Spanish, I could communicate with the locals more easily.</span></button>
@@ -229,7 +600,7 @@
         <div class="g-feedback" id="fb-g1-6"></div>
       </div>
       <div class="q-item" id="item-g1-7" data-answer="b">
-        <div class="q-prompt"><span class="g-num">8</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">18</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g1-7">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">My parents wish I wouldn&#x27;t live so far away from them.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">My parents wish I didn&#x27;t live so far away from them.</span></button>
@@ -238,7 +609,7 @@
         <div class="g-feedback" id="fb-g1-7"></div>
       </div>
       <div class="q-item" id="item-g1-8" data-answer="a">
-        <div class="q-prompt"><span class="g-num">9</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">19</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g1-8">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish I could afford to travel abroad more often.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish I can afford to travel abroad more often.</span></button>
@@ -247,7 +618,7 @@
         <div class="g-feedback" id="fb-g1-8"></div>
       </div>
       <div class="q-item" id="item-g1-9" data-answer="a">
-        <div class="q-prompt"><span class="g-num">10</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">20</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g1-9">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only she hadn&#x27;t ignored the doctor&#x27;s advice, she wouldn&#x27;t be in this situation now.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only she didn&#x27;t ignore the doctor&#x27;s advice, she wouldn&#x27;t be in this situation now.</span></button>
@@ -267,7 +638,7 @@
     <p class="instructions">Only one sentence in each set is grammatically correct — tap it.</p>
     <div id="list-g2">
       <div class="q-item" id="item-g2-0" data-answer="a">
-        <div class="q-prompt"><span class="g-num">11</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">21</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g2-0">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish our manager would give us more flexible working hours.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish our manager gave us more flexible working hours last month.</span></button>
@@ -276,7 +647,7 @@
         <div class="g-feedback" id="fb-g2-0"></div>
       </div>
       <div class="q-item" id="item-g2-1" data-answer="b">
-        <div class="q-prompt"><span class="g-num">12</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">22</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g2-1">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">She wishes she didn&#x27;t spend so much money on unnecessary things last weekend.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">She wishes she hadn&#x27;t spent so much money on unnecessary things last weekend.</span></button>
@@ -285,7 +656,7 @@
         <div class="g-feedback" id="fb-g2-1"></div>
       </div>
       <div class="q-item" id="item-g2-2" data-answer="c">
-        <div class="q-prompt"><span class="g-num">13</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">23</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g2-2">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only I would know how to solve this problem.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only I had known how to solve this problem now.</span></button>
@@ -294,7 +665,7 @@
         <div class="g-feedback" id="fb-g2-2"></div>
       </div>
       <div class="q-item" id="item-g2-3" data-answer="a">
-        <div class="q-prompt"><span class="g-num">14</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">24</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g2-3">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish people wouldn&#x27;t leave their rubbish in the park.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish people didn&#x27;t leave their rubbish in the park yesterday.</span></button>
@@ -303,7 +674,7 @@
         <div class="g-feedback" id="fb-g2-3"></div>
       </div>
       <div class="q-item" id="item-g2-4" data-answer="a">
-        <div class="q-prompt"><span class="g-num">15</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">25</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g2-4">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">He wishes he hadn&#x27;t turned down the scholarship when he had the opportunity.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">He wishes he didn&#x27;t turn down the scholarship when he had the opportunity.</span></button>
@@ -312,7 +683,7 @@
         <div class="g-feedback" id="fb-g2-4"></div>
       </div>
       <div class="q-item" id="item-g2-5" data-answer="a">
-        <div class="q-prompt"><span class="g-num">16</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">26</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g2-5">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only she were more confident, she would apply for the position.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only she had been more confident, she would apply for the position now.</span></button>
@@ -321,7 +692,7 @@
         <div class="g-feedback" id="fb-g2-5"></div>
       </div>
       <div class="q-item" id="item-g2-6" data-answer="b">
-        <div class="q-prompt"><span class="g-num">17</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">27</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g2-6">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish my brother stopped borrowing my clothes without asking.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish my brother would stop borrowing my clothes without asking.</span></button>
@@ -330,7 +701,7 @@
         <div class="g-feedback" id="fb-g2-6"></div>
       </div>
       <div class="q-item" id="item-g2-7" data-answer="a">
-        <div class="q-prompt"><span class="g-num">18</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">28</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g2-7">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">We wish we hadn&#x27;t missed the last train home last night.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">We wish we didn&#x27;t miss the last train home last night.</span></button>
@@ -339,7 +710,7 @@
         <div class="g-feedback" id="fb-g2-7"></div>
       </div>
       <div class="q-item" id="item-g2-8" data-answer="b">
-        <div class="q-prompt"><span class="g-num">19</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">29</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g2-8">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only they would listen to our advice before making decisions.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only they had listened to our advice before making that decision.</span></button>
@@ -348,7 +719,7 @@
         <div class="g-feedback" id="fb-g2-8"></div>
       </div>
       <div class="q-item" id="item-g2-9" data-answer="a">
-        <div class="q-prompt"><span class="g-num">20</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">30</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g2-9">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish I knew more about economics.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish I had known more about economics now.</span></button>
@@ -368,7 +739,7 @@
     <p class="instructions">Only one sentence in each set is grammatically correct — tap it.</p>
     <div id="list-g3">
       <div class="q-item" id="item-g3-0" data-answer="a">
-        <div class="q-prompt"><span class="g-num">21</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">31</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g3-0">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">She wishes her colleagues would stop complaining about every small problem.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">She wishes her colleagues stopped complaining about the problem yesterday.</span></button>
@@ -377,7 +748,7 @@
         <div class="g-feedback" id="fb-g3-0"></div>
       </div>
       <div class="q-item" id="item-g3-1" data-answer="b">
-        <div class="q-prompt"><span class="g-num">22</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">32</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g3-1">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish I didn&#x27;t spend so much money on that phone last month.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish I hadn&#x27;t spent so much money on that phone last month.</span></button>
@@ -386,7 +757,7 @@
         <div class="g-feedback" id="fb-g3-1"></div>
       </div>
       <div class="q-item" id="item-g3-2" data-answer="c">
-        <div class="q-prompt"><span class="g-num">23</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">33</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g3-2">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only we would live closer to the city centre, we wouldn&#x27;t have such a long commute.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only we had lived closer to the city centre, we wouldn&#x27;t have such a long commute now.</span></button>
@@ -395,7 +766,7 @@
         <div class="g-feedback" id="fb-g3-2"></div>
       </div>
       <div class="q-item" id="item-g3-3" data-answer="a">
-        <div class="q-prompt"><span class="g-num">24</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">34</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g3-3">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">He wishes he could speak English more fluently.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">He wishes he can speak English more fluently.</span></button>
@@ -404,7 +775,7 @@
         <div class="g-feedback" id="fb-g3-3"></div>
       </div>
       <div class="q-item" id="item-g3-4" data-answer="b">
-        <div class="q-prompt"><span class="g-num">25</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">35</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g3-4">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish you would tell me about problems as soon as they happen.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish you had told me about the problem yesterday.</span></button>
@@ -413,7 +784,7 @@
         <div class="g-feedback" id="fb-g3-4"></div>
       </div>
       <div class="q-item" id="item-g3-5" data-answer="c">
-        <div class="q-prompt"><span class="g-num">26</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">36</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g3-5">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only my computer wouldn&#x27;t be so slow, I could finish my work faster.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only my computer hadn&#x27;t been so slow, I could finish my work faster now.</span></button>
@@ -422,7 +793,7 @@
         <div class="g-feedback" id="fb-g3-5"></div>
       </div>
       <div class="q-item" id="item-g3-6" data-answer="a">
-        <div class="q-prompt"><span class="g-num">27</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">37</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g3-6">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">They wish their children would spend less time on their phones.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">They wish their children spent less time on their phones yesterday.</span></button>
@@ -431,7 +802,7 @@
         <div class="g-feedback" id="fb-g3-6"></div>
       </div>
       <div class="q-item" id="item-g3-7" data-answer="a">
-        <div class="q-prompt"><span class="g-num">28</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">38</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g3-7">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish I had studied harder for my final exam.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish I studied harder for my final exam last year.</span></button>
@@ -440,7 +811,7 @@
         <div class="g-feedback" id="fb-g3-7"></div>
       </div>
       <div class="q-item" id="item-g3-8" data-answer="b">
-        <div class="q-prompt"><span class="g-num">29</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">39</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g3-8">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only he wouldn&#x27;t be so impatient with other people.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only he weren&#x27;t so impatient with other people.</span></button>
@@ -449,7 +820,7 @@
         <div class="g-feedback" id="fb-g3-8"></div>
       </div>
       <div class="q-item" id="item-g3-9" data-answer="b">
-        <div class="q-prompt"><span class="g-num">30</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">40</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g3-9">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">My sister wishes she would afford a larger apartment.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">My sister wishes she could afford a larger apartment.</span></button>
@@ -469,7 +840,7 @@
     <p class="instructions">Only one sentence in each set is grammatically correct — tap it.</p>
     <div id="list-g4">
       <div class="q-item" id="item-g4-0" data-answer="a">
-        <div class="q-prompt"><span class="g-num">31</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">41</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g4-0">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish my students would pay more attention during the lessons.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish my students paid more attention during yesterday&#x27;s lesson.</span></button>
@@ -478,7 +849,7 @@
         <div class="g-feedback" id="fb-g4-0"></div>
       </div>
       <div class="q-item" id="item-g4-1" data-answer="c">
-        <div class="q-prompt"><span class="g-num">32</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">42</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g4-1">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">She wishes she didn&#x27;t tell him the secret.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">She wishes she wouldn&#x27;t tell him the secret yesterday.</span></button>
@@ -487,7 +858,7 @@
         <div class="g-feedback" id="fb-g4-1"></div>
       </div>
       <div class="q-item" id="item-g4-2" data-answer="b">
-        <div class="q-prompt"><span class="g-num">33</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">43</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g4-2">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only I knew about the meeting, I would have attended it.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only I had known about the meeting, I would have attended it.</span></button>
@@ -496,7 +867,7 @@
         <div class="g-feedback" id="fb-g4-2"></div>
       </div>
       <div class="q-item" id="item-g4-3" data-answer="a">
-        <div class="q-prompt"><span class="g-num">34</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">44</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g4-3">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish I were more organised.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish I would be more organised.</span></button>
@@ -505,7 +876,7 @@
         <div class="g-feedback" id="fb-g4-3"></div>
       </div>
       <div class="q-item" id="item-g4-4" data-answer="a">
-        <div class="q-prompt"><span class="g-num">35</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">45</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g4-4">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">We wish our neighbours wouldn&#x27;t make so much noise at night.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">We wish our neighbours didn&#x27;t make so much noise last night.</span></button>
@@ -514,7 +885,7 @@
         <div class="g-feedback" id="fb-g4-4"></div>
       </div>
       <div class="q-item" id="item-g4-5" data-answer="c">
-        <div class="q-prompt"><span class="g-num">36</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">46</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g4-5">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">He wishes he didn&#x27;t reject the offer when he had the opportunity.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">He wishes he wouldn&#x27;t reject the offer last year.</span></button>
@@ -523,7 +894,7 @@
         <div class="g-feedback" id="fb-g4-5"></div>
       </div>
       <div class="q-item" id="item-g4-6" data-answer="a">
-        <div class="q-prompt"><span class="g-num">37</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">47</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g4-6">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only they hadn&#x27;t cancelled the flight, we would be there by now.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only they didn&#x27;t cancel the flight yesterday, we would be there by now.</span></button>
@@ -532,7 +903,7 @@
         <div class="g-feedback" id="fb-g4-6"></div>
       </div>
       <div class="q-item" id="item-g4-7" data-answer="b">
-        <div class="q-prompt"><span class="g-num">38</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">48</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g4-7">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish my phone would work properly.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish my phone worked properly.</span></button>
@@ -541,7 +912,7 @@
         <div class="g-feedback" id="fb-g4-7"></div>
       </div>
       <div class="q-item" id="item-g4-8" data-answer="a">
-        <div class="q-prompt"><span class="g-num">39</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">49</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g4-8">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">She wishes her husband would help her more around the house.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">She wishes her husband helped her more around the house yesterday.</span></button>
@@ -550,7 +921,7 @@
         <div class="g-feedback" id="fb-g4-8"></div>
       </div>
       <div class="q-item" id="item-g4-9" data-answer="c">
-        <div class="q-prompt"><span class="g-num">40</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">50</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g4-9">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only I didn&#x27;t forget my passport yesterday, I could have gone on the trip.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only I wouldn&#x27;t have forgotten my passport, I could have gone on the trip.</span></button>
@@ -570,7 +941,7 @@
     <p class="instructions">Only one sentence in each set is grammatically correct — tap it.</p>
     <div id="list-g5">
       <div class="q-item" id="item-g5-0" data-answer="a">
-        <div class="q-prompt"><span class="g-num">41</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">51</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g5-0">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish people wouldn&#x27;t talk so loudly on public transport.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish people didn&#x27;t talk so loudly on public transport yesterday.</span></button>
@@ -579,7 +950,7 @@
         <div class="g-feedback" id="fb-g5-0"></div>
       </div>
       <div class="q-item" id="item-g5-1" data-answer="b">
-        <div class="q-prompt"><span class="g-num">42</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">52</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g5-1">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">She wishes she didn&#x27;t accept the job offer last year.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">She wishes she hadn&#x27;t accepted the job offer last year.</span></button>
@@ -588,7 +959,7 @@
         <div class="g-feedback" id="fb-g5-1"></div>
       </div>
       <div class="q-item" id="item-g5-2" data-answer="a">
-        <div class="q-prompt"><span class="g-num">43</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">53</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g5-2">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only we had enough money, we could buy a bigger house.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only we would have enough money, we could buy a bigger house.</span></button>
@@ -597,7 +968,7 @@
         <div class="g-feedback" id="fb-g5-2"></div>
       </div>
       <div class="q-item" id="item-g5-3" data-answer="c">
-        <div class="q-prompt"><span class="g-num">44</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">54</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g5-3">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish I can remember people&#x27;s names more easily.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish I would remember people&#x27;s names more easily.</span></button>
@@ -606,7 +977,7 @@
         <div class="g-feedback" id="fb-g5-3"></div>
       </div>
       <div class="q-item" id="item-g5-4" data-answer="a">
-        <div class="q-prompt"><span class="g-num">45</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">55</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g5-4">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">He wishes he hadn&#x27;t argued with his boss.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">He wishes he didn&#x27;t argue with his boss yesterday.</span></button>
@@ -615,7 +986,7 @@
         <div class="g-feedback" id="fb-g5-4"></div>
       </div>
       <div class="q-item" id="item-g5-5" data-answer="b">
-        <div class="q-prompt"><span class="g-num">46</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">56</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g5-5">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only you will stop making the same mistake.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only you would stop making the same mistake.</span></button>
@@ -624,7 +995,7 @@
         <div class="g-feedback" id="fb-g5-5"></div>
       </div>
       <div class="q-item" id="item-g5-6" data-answer="a">
-        <div class="q-prompt"><span class="g-num">47</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">57</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g5-6">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">My parents wish I lived closer to them.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">My parents wish I would live closer to them.</span></button>
@@ -633,7 +1004,7 @@
         <div class="g-feedback" id="fb-g5-6"></div>
       </div>
       <div class="q-item" id="item-g5-7" data-answer="c">
-        <div class="q-prompt"><span class="g-num">48</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">58</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g5-7">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish we didn&#x27;t spend the whole weekend indoors last weekend.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish we wouldn&#x27;t spend the whole weekend indoors last weekend.</span></button>
@@ -642,7 +1013,7 @@
         <div class="g-feedback" id="fb-g5-7"></div>
       </div>
       <div class="q-item" id="item-g5-8" data-answer="a">
-        <div class="q-prompt"><span class="g-num">49</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">59</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g5-8">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only she hadn&#x27;t ignored the warning, she wouldn&#x27;t be in trouble now.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only she didn&#x27;t ignore the warning, she wouldn&#x27;t be in trouble now.</span></button>
@@ -651,7 +1022,7 @@
         <div class="g-feedback" id="fb-g5-8"></div>
       </div>
       <div class="q-item" id="item-g5-9" data-answer="b">
-        <div class="q-prompt"><span class="g-num">50</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">60</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g5-9">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish my English would be good enough to work abroad.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish my English were good enough to work abroad.</span></button>
@@ -671,7 +1042,7 @@
     <p class="instructions">Only one sentence in each set is grammatically correct — tap it.</p>
     <div id="list-g6">
       <div class="q-item" id="item-g6-0" data-answer="a">
-        <div class="q-prompt"><span class="g-num">51</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">61</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g6-0">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish you wouldn&#x27;t leave your clothes all over the floor.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish you didn&#x27;t leave your clothes all over the floor yesterday.</span></button>
@@ -680,7 +1051,7 @@
         <div class="g-feedback" id="fb-g6-0"></div>
       </div>
       <div class="q-item" id="item-g6-1" data-answer="c">
-        <div class="q-prompt"><span class="g-num">52</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">62</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g6-1">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">They wish they wouldn&#x27;t invest so much money in that company last year.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">They wish they didn&#x27;t invest so much money in that company last year.</span></button>
@@ -689,7 +1060,7 @@
         <div class="g-feedback" id="fb-g6-1"></div>
       </div>
       <div class="q-item" id="item-g6-2" data-answer="b">
-        <div class="q-prompt"><span class="g-num">53</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">63</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g6-2">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only I would have more experience, I would apply for the position.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only I had more experience, I would apply for the position.</span></button>
@@ -698,7 +1069,7 @@
         <div class="g-feedback" id="fb-g6-2"></div>
       </div>
       <div class="q-item" id="item-g6-3" data-answer="a">
-        <div class="q-prompt"><span class="g-num">54</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">64</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g6-3">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">She wishes she could understand what the lecturer is saying.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">She wishes she can understand what the lecturer is saying.</span></button>
@@ -707,7 +1078,7 @@
         <div class="g-feedback" id="fb-g6-3"></div>
       </div>
       <div class="q-item" id="item-g6-4" data-answer="c">
-        <div class="q-prompt"><span class="g-num">55</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">65</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g6-4">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish I didn&#x27;t spend all my savings on that car last year.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish I wouldn&#x27;t spend all my savings on that car last year.</span></button>
@@ -716,7 +1087,7 @@
         <div class="g-feedback" id="fb-g6-4"></div>
       </div>
       <div class="q-item" id="item-g6-5" data-answer="a">
-        <div class="q-prompt"><span class="g-num">56</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">66</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g6-5">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only people would respect the rules instead of ignoring them.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only people will respect the rules instead of ignoring them.</span></button>
@@ -725,7 +1096,7 @@
         <div class="g-feedback" id="fb-g6-5"></div>
       </div>
       <div class="q-item" id="item-g6-6" data-answer="b">
-        <div class="q-prompt"><span class="g-num">57</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">67</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g6-6">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">He wishes he would be more patient with his younger brother.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">He wishes he were more patient with his younger brother.</span></button>
@@ -734,7 +1105,7 @@
         <div class="g-feedback" id="fb-g6-6"></div>
       </div>
       <div class="q-item" id="item-g6-7" data-answer="a">
-        <div class="q-prompt"><span class="g-num">58</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">68</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g6-7">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish I hadn&#x27;t accepted the job without asking about the salary.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish I didn&#x27;t accept the job without asking about the salary last month.</span></button>
@@ -743,7 +1114,7 @@
         <div class="g-feedback" id="fb-g6-7"></div>
       </div>
       <div class="q-item" id="item-g6-8" data-answer="c">
-        <div class="q-prompt"><span class="g-num">59</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">69</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g6-8">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only we didn&#x27;t take the wrong road yesterday, we would have arrived earlier.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only we wouldn&#x27;t have taken the wrong road, we would have arrived earlier.</span></button>
@@ -752,7 +1123,7 @@
         <div class="g-feedback" id="fb-g6-8"></div>
       </div>
       <div class="q-item" id="item-g6-9" data-answer="b">
-        <div class="q-prompt"><span class="g-num">60</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">70</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g6-9">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">My friend wishes she would have more confidence when speaking English.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">My friend wishes she had more confidence when speaking English.</span></button>
@@ -772,7 +1143,7 @@
     <p class="instructions">Only one sentence in each set is grammatically correct — tap it.</p>
     <div id="list-g7">
       <div class="q-item" id="item-g7-0" data-answer="a">
-        <div class="q-prompt"><span class="g-num">61</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">71</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g7-0">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish my brother wouldn&#x27;t use my computer without asking.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish my brother didn&#x27;t use my computer yesterday.</span></button>
@@ -781,7 +1152,7 @@
         <div class="g-feedback" id="fb-g7-0"></div>
       </div>
       <div class="q-item" id="item-g7-1" data-answer="c">
-        <div class="q-prompt"><span class="g-num">62</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">72</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g7-1">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">She wishes she didn&#x27;t leave her previous job.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">She wishes she wouldn&#x27;t leave her previous job last year.</span></button>
@@ -790,7 +1161,7 @@
         <div class="g-feedback" id="fb-g7-1"></div>
       </div>
       <div class="q-item" id="item-g7-2" data-answer="a">
-        <div class="q-prompt"><span class="g-num">63</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">73</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g7-2">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only I were better at mathematics, I wouldn&#x27;t find this course so difficult.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only I would be better at mathematics, I wouldn&#x27;t find this course so difficult.</span></button>
@@ -799,7 +1170,7 @@
         <div class="g-feedback" id="fb-g7-2"></div>
       </div>
       <div class="q-item" id="item-g7-3" data-answer="c">
-        <div class="q-prompt"><span class="g-num">64</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">74</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g7-3">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">He wishes he can travel more often.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">He wishes he would travel more often.</span></button>
@@ -808,7 +1179,7 @@
         <div class="g-feedback" id="fb-g7-3"></div>
       </div>
       <div class="q-item" id="item-g7-4" data-answer="a">
-        <div class="q-prompt"><span class="g-num">65</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">75</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g7-4">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish you had told me the truth from the beginning.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish you would tell me the truth yesterday.</span></button>
@@ -817,7 +1188,7 @@
         <div class="g-feedback" id="fb-g7-4"></div>
       </div>
       <div class="q-item" id="item-g7-5" data-answer="a">
-        <div class="q-prompt"><span class="g-num">66</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">76</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g7-5">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only our government would invest more in public transport.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only our government will invest more in public transport.</span></button>
@@ -826,7 +1197,7 @@
         <div class="g-feedback" id="fb-g7-5"></div>
       </div>
       <div class="q-item" id="item-g7-6" data-answer="b">
-        <div class="q-prompt"><span class="g-num">67</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">77</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g7-6">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">They wish they would live in a quieter neighbourhood.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">They wish they lived in a quieter neighbourhood.</span></button>
@@ -835,7 +1206,7 @@
         <div class="g-feedback" id="fb-g7-6"></div>
       </div>
       <div class="q-item" id="item-g7-7" data-answer="a">
-        <div class="q-prompt"><span class="g-num">68</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">78</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g7-7">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish I hadn&#x27;t said those things during the argument.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish I didn&#x27;t say those things during the argument yesterday.</span></button>
@@ -844,7 +1215,7 @@
         <div class="g-feedback" id="fb-g7-7"></div>
       </div>
       <div class="q-item" id="item-g7-8" data-answer="c">
-        <div class="q-prompt"><span class="g-num">69</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">79</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g7-8">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only he listened to his parents yesterday, he wouldn&#x27;t have made that decision.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only he would have listened to his parents, he wouldn&#x27;t have made that decision.</span></button>
@@ -853,7 +1224,7 @@
         <div class="g-feedback" id="fb-g7-8"></div>
       </div>
       <div class="q-item" id="item-g7-9" data-answer="a">
-        <div class="q-prompt"><span class="g-num">70</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">80</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g7-9">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">She wishes she could spend more time with her family.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">She wishes she can spend more time with her family.</span></button>
@@ -873,7 +1244,7 @@
     <p class="instructions">Only one sentence in each set is grammatically correct — tap it.</p>
     <div id="list-g8">
       <div class="q-item" id="item-g8-0" data-answer="a">
-        <div class="q-prompt"><span class="g-num">71</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">81</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g8-0">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish my colleagues would stop sending emails late at night.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish my colleagues stopped sending emails late last night.</span></button>
@@ -882,7 +1253,7 @@
         <div class="g-feedback" id="fb-g8-0"></div>
       </div>
       <div class="q-item" id="item-g8-1" data-answer="c">
-        <div class="q-prompt"><span class="g-num">72</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">82</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g8-1">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">He wishes he didn&#x27;t turn down the opportunity to study abroad.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">He wishes he wouldn&#x27;t turn down the opportunity last year.</span></button>
@@ -891,7 +1262,7 @@
         <div class="g-feedback" id="fb-g8-1"></div>
       </div>
       <div class="q-item" id="item-g8-2" data-answer="a">
-        <div class="q-prompt"><span class="g-num">73</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">83</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g8-2">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only I knew how to solve this problem.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only I would know how to solve this problem.</span></button>
@@ -900,7 +1271,7 @@
         <div class="g-feedback" id="fb-g8-2"></div>
       </div>
       <div class="q-item" id="item-g8-3" data-answer="b">
-        <div class="q-prompt"><span class="g-num">74</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">84</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g8-3">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">She wishes her flat had been closer to her workplace now.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">She wishes her flat were closer to her workplace.</span></button>
@@ -909,7 +1280,7 @@
         <div class="g-feedback" id="fb-g8-3"></div>
       </div>
       <div class="q-item" id="item-g8-4" data-answer="a">
-        <div class="q-prompt"><span class="g-num">75</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">85</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g8-4">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish you wouldn&#x27;t interrupt me while I&#x27;m speaking.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish you won&#x27;t interrupt me while I&#x27;m speaking.</span></button>
@@ -918,7 +1289,7 @@
         <div class="g-feedback" id="fb-g8-4"></div>
       </div>
       <div class="q-item" id="item-g8-5" data-answer="b">
-        <div class="q-prompt"><span class="g-num">76</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">86</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g8-5">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">They wish they would prepare better for the interview yesterday.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">They wish they had prepared better for the interview.</span></button>
@@ -927,7 +1298,7 @@
         <div class="g-feedback" id="fb-g8-5"></div>
       </div>
       <div class="q-item" id="item-g8-6" data-answer="a">
-        <div class="q-prompt"><span class="g-num">77</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">87</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g8-6">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only we hadn&#x27;t forgotten to charge the phone, we could have called for help.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only we didn&#x27;t forget to charge the phone, we could have called for help.</span></button>
@@ -936,7 +1307,7 @@
         <div class="g-feedback" id="fb-g8-6"></div>
       </div>
       <div class="q-item" id="item-g8-7" data-answer="c">
-        <div class="q-prompt"><span class="g-num">78</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">88</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g8-7">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish I can understand people speaking with strong accents.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish I would understand people speaking with strong accents.</span></button>
@@ -945,7 +1316,7 @@
         <div class="g-feedback" id="fb-g8-7"></div>
       </div>
       <div class="q-item" id="item-g8-8" data-answer="a">
-        <div class="q-prompt"><span class="g-num">79</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">89</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g8-8">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">My teacher wishes students would take their homework more seriously.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">My teacher wishes students will take their homework more seriously.</span></button>
@@ -954,7 +1325,7 @@
         <div class="g-feedback" id="fb-g8-8"></div>
       </div>
       <div class="q-item" id="item-g8-9" data-answer="b">
-        <div class="q-prompt"><span class="g-num">80</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">90</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g8-9">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">She wishes she didn&#x27;t miss the opportunity to meet the director.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">She wishes she hadn&#x27;t missed the opportunity to meet the director.</span></button>
@@ -974,7 +1345,7 @@
     <p class="instructions">Only one sentence in each set is grammatically correct — tap it.</p>
     <div id="list-g9">
       <div class="q-item" id="item-g9-0" data-answer="a">
-        <div class="q-prompt"><span class="g-num">81</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">91</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g9-0">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish people wouldn&#x27;t waste so much water.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish people didn&#x27;t waste so much water yesterday.</span></button>
@@ -983,7 +1354,7 @@
         <div class="g-feedback" id="fb-g9-0"></div>
       </div>
       <div class="q-item" id="item-g9-1" data-answer="c">
-        <div class="q-prompt"><span class="g-num">82</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">92</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g9-1">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">He wishes he didn&#x27;t lie to his parents last night.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">He wishes he wouldn&#x27;t lie to his parents last night.</span></button>
@@ -992,7 +1363,7 @@
         <div class="g-feedback" id="fb-g9-1"></div>
       </div>
       <div class="q-item" id="item-g9-2" data-answer="b">
-        <div class="q-prompt"><span class="g-num">83</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">93</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g9-2">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only I would have enough money, I would buy a new laptop.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only I had enough money, I would buy a new laptop.</span></button>
@@ -1001,7 +1372,7 @@
         <div class="g-feedback" id="fb-g9-2"></div>
       </div>
       <div class="q-item" id="item-g9-3" data-answer="a">
-        <div class="q-prompt"><span class="g-num">84</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">94</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g9-3">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">She wishes she could drive.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">She wishes she can drive.</span></button>
@@ -1010,7 +1381,7 @@
         <div class="g-feedback" id="fb-g9-3"></div>
       </div>
       <div class="q-item" id="item-g9-4" data-answer="a">
-        <div class="q-prompt"><span class="g-num">85</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">95</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g9-4">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish my parents wouldn&#x27;t worry about me so much.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish my parents won&#x27;t worry about me so much.</span></button>
@@ -1019,7 +1390,7 @@
         <div class="g-feedback" id="fb-g9-4"></div>
       </div>
       <div class="q-item" id="item-g9-5" data-answer="c">
-        <div class="q-prompt"><span class="g-num">86</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">96</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g9-5">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">We wish we didn&#x27;t choose such an expensive hotel last summer.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">We wish we wouldn&#x27;t choose such an expensive hotel last summer.</span></button>
@@ -1028,7 +1399,7 @@
         <div class="g-feedback" id="fb-g9-5"></div>
       </div>
       <div class="q-item" id="item-g9-6" data-answer="a">
-        <div class="q-prompt"><span class="g-num">87</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">97</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g9-6">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only he weren&#x27;t so irresponsible, I wouldn&#x27;t have to check his work all the time.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only he would be more responsible, I wouldn&#x27;t have to check his work all the time.</span></button>
@@ -1037,7 +1408,7 @@
         <div class="g-feedback" id="fb-g9-6"></div>
       </div>
       <div class="q-item" id="item-g9-7" data-answer="b">
-        <div class="q-prompt"><span class="g-num">88</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">98</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g9-7">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish I would know more about economics.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish I knew more about economics.</span></button>
@@ -1046,7 +1417,7 @@
         <div class="g-feedback" id="fb-g9-7"></div>
       </div>
       <div class="q-item" id="item-g9-8" data-answer="a">
-        <div class="q-prompt"><span class="g-num">89</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">99</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g9-8">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">They wish their landlord would fix the heating system.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">They wish their landlord will fix the heating system.</span></button>
@@ -1055,7 +1426,7 @@
         <div class="g-feedback" id="fb-g9-8"></div>
       </div>
       <div class="q-item" id="item-g9-9" data-answer="c">
-        <div class="q-prompt"><span class="g-num">90</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">100</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g9-9">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">She wishes she didn&#x27;t forget to send the email.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">She wishes she wouldn&#x27;t forget to send the email yesterday.</span></button>
@@ -1075,7 +1446,7 @@
     <p class="instructions">Only one sentence in each set is grammatically correct — tap it.</p>
     <div id="list-g10">
       <div class="q-item" id="item-g10-0" data-answer="a">
-        <div class="q-prompt"><span class="g-num">91</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">101</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g10-0">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish my neighbours would keep the noise down at night.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish my neighbours will keep the noise down at night.</span></button>
@@ -1084,7 +1455,7 @@
         <div class="g-feedback" id="fb-g10-0"></div>
       </div>
       <div class="q-item" id="item-g10-1" data-answer="c">
-        <div class="q-prompt"><span class="g-num">92</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">102</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g10-1">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">He wishes he didn&#x27;t study harder when he was at university.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">He wishes he would study harder when he was at university.</span></button>
@@ -1093,7 +1464,7 @@
         <div class="g-feedback" id="fb-g10-1"></div>
       </div>
       <div class="q-item" id="item-g10-2" data-answer="a">
-        <div class="q-prompt"><span class="g-num">93</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">103</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g10-2">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only I were more confident, I would apply for that job.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only I would be more confident, I would apply for that job.</span></button>
@@ -1102,7 +1473,7 @@
         <div class="g-feedback" id="fb-g10-2"></div>
       </div>
       <div class="q-item" id="item-g10-3" data-answer="b">
-        <div class="q-prompt"><span class="g-num">94</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">104</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g10-3">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">She wishes she can speak French fluently.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">She wishes she could speak French fluently.</span></button>
@@ -1111,7 +1482,7 @@
         <div class="g-feedback" id="fb-g10-3"></div>
       </div>
       <div class="q-item" id="item-g10-4" data-answer="c">
-        <div class="q-prompt"><span class="g-num">95</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">105</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g10-4">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish you didn&#x27;t cancel our meeting yesterday.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish you wouldn&#x27;t cancel our meeting yesterday.</span></button>
@@ -1120,7 +1491,7 @@
         <div class="g-feedback" id="fb-g10-4"></div>
       </div>
       <div class="q-item" id="item-g10-5" data-answer="a">
-        <div class="q-prompt"><span class="g-num">96</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">106</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g10-5">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only people would follow the rules instead of complaining about them.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only people will follow the rules instead of complaining about them.</span></button>
@@ -1129,7 +1500,7 @@
         <div class="g-feedback" id="fb-g10-5"></div>
       </div>
       <div class="q-item" id="item-g10-6" data-answer="b">
-        <div class="q-prompt"><span class="g-num">97</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">107</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g10-6">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">My brother wishes he would live closer to his workplace.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">My brother wishes he lived closer to his workplace.</span></button>
@@ -1138,7 +1509,7 @@
         <div class="g-feedback" id="fb-g10-6"></div>
       </div>
       <div class="q-item" id="item-g10-7" data-answer="c">
-        <div class="q-prompt"><span class="g-num">98</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">108</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g10-7">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish I didn&#x27;t spend so much money during my holiday last year.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish I wouldn&#x27;t spend so much money during my holiday last year.</span></button>
@@ -1147,7 +1518,7 @@
         <div class="g-feedback" id="fb-g10-7"></div>
       </div>
       <div class="q-item" id="item-g10-8" data-answer="a">
-        <div class="q-prompt"><span class="g-num">99</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">109</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g10-8">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">If only they had checked the information before publishing the article, they wouldn&#x27;t have made that mistake.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">If only they checked the information yesterday, they wouldn&#x27;t have made that mistake.</span></button>
@@ -1156,7 +1527,7 @@
         <div class="g-feedback" id="fb-g10-8"></div>
       </div>
       <div class="q-item" id="item-g10-9" data-answer="b">
-        <div class="q-prompt"><span class="g-num">100</span>Choose the correct sentence.</div>
+        <div class="q-prompt"><span class="g-num">110</span>Choose the correct sentence.</div>
         <div class="sentence-options" id="opts-g10-9">
           <button type="button" class="sent-btn" data-value="a"><span class="opt-letter">a</span><span class="opt-text">I wish my students will take their studies more seriously.</span></button>
           <button type="button" class="sent-btn" data-value="b"><span class="opt-letter">b</span><span class="opt-text">I wish my students would take their studies more seriously.</span></button>
@@ -1171,7 +1542,7 @@
     </div>
   </section>  <div class="summary">
     <div class="summary-label">Total score</div>
-    <div class="summary-score" id="totalScore">0 / 100</div>
+    <div class="summary-score" id="totalScore">0 / 110</div>
     <div class="summary-label" id="totalPercent">0% complete</div>
     <div class="controls">
       <button class="btn-check" id="checkAllBtn">Check everything</button>
@@ -1185,65 +1556,106 @@
 
 <script>
 (function(){
-  var GROUPS = ["g1","g2","g3","g4","g5","g6","g7","g8","g9","g10"];
-  var GROUP_COUNTS = {"g1":10,"g2":10,"g3":10,"g4":10,"g5":10,"g6":10,"g7":10,"g8":10,"g9":10,"g10":10};
+  var GROUPS = ["x1","g1","g2","g3","g4","g5","g6","g7","g8","g9","g10"];
+  var GROUP_COUNTS = {"x1":10,"g1":10,"g2":10,"g3":10,"g4":10,"g5":10,"g6":10,"g7":10,"g8":10,"g9":10,"g10":10};
   var TOTAL = 0;
   Object.keys(GROUP_COUNTS).forEach(function(k){ TOTAL += GROUP_COUNTS[k]; });
 
+  /* ---------- saving progress ----------
+     Answers and "checked" results are stored in the browser (localStorage), so when a student
+     leaves and comes back on the same device/browser, everything is exactly as they left it.
+     window.name is used as a backup if localStorage is blocked (e.g. some in-app viewers). */
+  var KEY = 'papaEnglish.wishIfOnly.v1';
+  var state = { sel:{}, chk:{} };
+
+  function readStore(){
+    var raw = null;
+    try { raw = window.localStorage.getItem(KEY); } catch(e){}
+    if (!raw) {
+      try { if (window.name && window.name.indexOf(KEY + '=') === 0) raw = decodeURIComponent(window.name.slice(KEY.length + 1)); } catch(e){}
+    }
+    if (!raw) return;
+    try {
+      var d = JSON.parse(raw);
+      if (d && typeof d === 'object') { state.sel = d.sel || {}; state.chk = d.chk || {}; }
+    } catch(e){}
+  }
+  function writeStore(){
+    var raw = JSON.stringify(state), ok = false;
+    try { window.localStorage.setItem(KEY, raw); ok = true; } catch(e){}
+    try { window.name = KEY + '=' + encodeURIComponent(raw); ok = true; } catch(e){}
+    var b = document.getElementById('saveBadge');
+    if (b) { b.textContent = ok ? 'Saved ✓' : 'Not saved'; b.className = 'save-badge' + (ok ? ' ok' : ''); }
+  }
+
+  function qidOf(item){ return item.id.replace('item-',''); }
+  function clearMarks(item){
+    item.classList.remove('correct','incorrect');
+    item.querySelectorAll('.sent-btn').forEach(function(b){ b.classList.remove('correct-reveal'); });
+    var fb = document.getElementById('fb-' + qidOf(item));
+    if (fb) { fb.textContent = ''; fb.className = 'g-feedback'; }
+  }
+  function selectOption(item, value){
+    item.querySelectorAll('.sent-btn').forEach(function(b){
+      b.classList.toggle('selected', b.getAttribute('data-value') === value);
+    });
+    item.dataset.selected = value;
+  }
+
   // wire up option buttons
   document.querySelectorAll('.q-item').forEach(function(item){
-    var qid = item.id.replace('item-','');
+    var qid = qidOf(item);
     item.querySelectorAll('.sent-btn').forEach(function(btn){
       btn.addEventListener('click', function(){
-        item.querySelectorAll('.sent-btn').forEach(function(b){ b.classList.remove('selected'); });
-        btn.classList.add('selected');
-        item.dataset.selected = btn.getAttribute('data-value');
-        item.classList.remove('correct','incorrect');
-        item.querySelectorAll('.sent-btn').forEach(function(b){ b.classList.remove('correct-reveal'); });
-        var fb = document.getElementById('fb-' + qid);
-        if (fb) { fb.textContent = ''; fb.className = 'g-feedback'; }
+        var v = btn.getAttribute('data-value');
+        selectOption(item, v);
+        clearMarks(item);
+        state.sel[qid] = v;
+        delete state.chk[qid];
+        writeStore();
         updateScore();
       });
     });
   });
 
+  function checkItem(item){
+    var qid = qidOf(item);
+    var answer = item.getAttribute('data-answer') || '';
+    var selected = item.dataset.selected;
+    var fb = document.getElementById('fb-' + qid);
+    clearMarks(item);
+    if (!selected) { delete state.chk[qid]; return; }
+    state.chk[qid] = 1;
+    if (selected === answer) {
+      item.classList.add('correct');
+      if (fb) { fb.innerHTML = 'Correct.'; fb.className = 'g-feedback correct'; }
+    } else {
+      item.classList.add('incorrect');
+      item.querySelectorAll('.sent-btn').forEach(function(b){
+        if (b.getAttribute('data-value') === answer) b.classList.add('correct-reveal');
+      });
+      var correctText = item.querySelector('.sent-btn[data-value="' + answer + '"] .opt-text');
+      var correctLabel = correctText ? correctText.textContent : answer;
+      if (fb) { fb.innerHTML = 'Not quite — correct answer: <strong>' + correctLabel + '</strong>'; fb.className = 'g-feedback incorrect'; }
+    }
+  }
+
   function checkGroup(gid){
-    document.querySelectorAll('#list-' + gid + ' .q-item').forEach(function(item){
-      var qid = item.id.replace('item-','');
-      var answer = item.getAttribute('data-answer') || '';
-      var selected = item.dataset.selected;
-      var fb = document.getElementById('fb-' + qid);
-      item.classList.remove('correct','incorrect');
-      item.querySelectorAll('.sent-btn').forEach(function(b){ b.classList.remove('correct-reveal'); });
-      if (!selected) {
-        if (fb) { fb.textContent = ''; fb.className = 'g-feedback'; }
-        return;
-      }
-      if (selected === answer) {
-        item.classList.add('correct');
-        if (fb) { fb.innerHTML = 'Correct.'; fb.className = 'g-feedback correct'; }
-      } else {
-        item.classList.add('incorrect');
-        item.querySelectorAll('.sent-btn').forEach(function(b){
-          if (b.getAttribute('data-value') === answer) b.classList.add('correct-reveal');
-        });
-        var correctText = item.querySelector('.sent-btn[data-value="' + answer + '"] .opt-text');
-        var correctLabel = correctText ? correctText.textContent : answer;
-        if (fb) { fb.innerHTML = 'Not quite — correct answer: <strong>' + correctLabel + '</strong>'; fb.className = 'g-feedback incorrect'; }
-      }
-    });
+    document.querySelectorAll('#list-' + gid + ' .q-item').forEach(checkItem);
+    writeStore();
     updateScore();
   }
 
   function resetGroup(gid){
     document.querySelectorAll('#list-' + gid + ' .q-item').forEach(function(item){
-      var qid = item.id.replace('item-','');
-      item.classList.remove('correct','incorrect');
+      var qid = qidOf(item);
+      clearMarks(item);
       delete item.dataset.selected;
-      item.querySelectorAll('.sent-btn').forEach(function(b){ b.classList.remove('selected','correct-reveal'); });
-      var fb = document.getElementById('fb-' + qid);
-      if (fb) { fb.textContent = ''; fb.className = 'g-feedback'; }
+      item.querySelectorAll('.sent-btn').forEach(function(b){ b.classList.remove('selected'); });
+      delete state.sel[qid];
+      delete state.chk[qid];
     });
+    writeStore();
     updateScore();
   }
 
@@ -1273,15 +1685,32 @@
   document.getElementById('checkAllBtn').addEventListener('click', function(){
     GROUPS.forEach(checkGroup);
     updateScore();
-    document.getElementById('section-g1').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('section-x1').scrollIntoView({ behavior: 'smooth' });
   });
 
   document.getElementById('resetAllBtn').addEventListener('click', function(){
+    if (!window.confirm('Start over? This will clear all your saved answers.')) return;
     GROUPS.forEach(resetGroup);
+    state = { sel:{}, chk:{} };
+    writeStore();
     updateScore();
   });
 
+  // restore saved progress
+  readStore();
+  document.querySelectorAll('.q-item').forEach(function(item){
+    var qid = qidOf(item);
+    var v = state.sel[qid];
+    if (v && item.querySelector('.sent-btn[data-value="' + v + '"]')) {
+      selectOption(item, v);
+      if (state.chk[qid]) checkItem(item);
+    } else {
+      delete state.sel[qid]; delete state.chk[qid];
+    }
+  });
   updateScore();
+  var b = document.getElementById('saveBadge');
+  if (b && Object.keys(state.sel).length) { b.textContent = 'Progress restored ✓'; b.className = 'save-badge ok'; }
 })();
 </script>
 
