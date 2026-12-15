@@ -275,7 +275,7 @@ body.pre-start .wrap{visibility:hidden}
         <li><b>83 questions</b><span>Grammar 50 · Vocabulary 23 · Reading 10. You can move between the three sections at any time.</span></li>
         <li><b>Submit once</b><span>One button submits all three sections together. You cannot change answers afterwards.</span></li>
         <li><b>Time is up?</b><span>Your answers are submitted automatically and the results appear.</span></li>
-        <li><b>Pass mark</b><span>45 out of 50 marks</span></li>
+        <li><b>Pass mark</b><span>40 out of 50 marks</span></li>
       </ul>
       <div class="fields"><div><label for="st-nm">Full name</label><input id="st-nm" data-f="nm" type="text" autocomplete="off" placeholder="e.g. Aziza Karimova" required></div><div><label for="st-gr">Group number</label><input id="st-gr" data-f="gr" type="text" autocomplete="off" placeholder="e.g. 12" required></div></div>
       <button class="btn" id="start-btn" type="button" disabled>Start exam (50:00)</button>
@@ -360,7 +360,7 @@ body.pre-start .wrap{visibility:hidden}
 </div>
 <script>
 (function(){
-  var PASS_MARKS=45;   // pass mark: marks needed out of 50 (change here if needed)
+  var PASS_MARKS=40;   // pass mark: marks needed out of 50 (change here if needed)
   function norm(s){
     s=String(s).toLowerCase().replace(/[\u2018\u2019`]/g,"'");
     s=s.replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/\bshan't\b/g,'shall not');
