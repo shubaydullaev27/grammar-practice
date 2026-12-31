@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Comparatives &amp; Superlatives — Grammar Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#141416; --black-soft:#232327;
+    --yellow:#FFD530; --yellow-deep:#E7BC12;
+    --white:#FFFFFF; --paper:#F6F6F3; --panel:#FFFFFF;
+    --ink:#1B1B1D; --ink-soft:#5B5C60; --rule:#E4E3DC;
+    --good:#1E8F52; --good-bg:#E6F5EB;
+    --bad:#D1382F; --bad-bg:#FBEAE8;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Public Sans', sans-serif; line-height:1.55; font-size:16px;
+    padding: clamp(16px,4vw,48px) clamp(12px,3vw,20px) 80px;
+    -webkit-text-size-adjust:100%;
+  }
+  .sheet{ max-width:780px; margin:0 auto; background:var(--panel); border-radius:6px; overflow:hidden; box-shadow: 0 1px 0 rgba(20,20,22,.04), 0 24px 48px -30px rgba(20,20,22,.35); }
+
+  .masthead{ background:var(--black); color:var(--white); padding: clamp(24px,5vw,40px) clamp(20px,5vw,44px) clamp(20px,4vw,26px); position:relative; overflow:hidden; }
+  .dot-motif{ position:absolute; top:20px; right:24px; display:grid; grid-template-columns: repeat(3,7px); gap:6px; opacity:.9; }
+  .dot-motif span{ width:7px; height:7px; border-radius:50%; background:var(--yellow); }
+  .dot-motif span:nth-child(5){ background:var(--white); }
+  .eyebrow-row{ display:flex; justify-content:space-between; align-items:baseline; font-size:12.5px; color:rgba(255,255,255,.6); margin-bottom:14px; padding-right:50px; }
+  .eyebrow-row .brand{ color:var(--yellow); font-weight:600; }
+  .unit-label{ display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.08em; color:var(--black); background:var(--yellow); padding:5px 11px; border-radius:3px; margin-bottom:14px; }
+  h1{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(24px,6vw,36px); line-height:1.1; margin:0 0 8px; letter-spacing:-.01em; color:var(--white); }
+  .sub{ font-size:clamp(13.5px,3vw,15px); color:rgba(255,255,255,.72); margin:0; max-width:56ch; }
+
+  .progress-bar{ position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:14px; padding:12px clamp(16px,5vw,44px); background:var(--black-soft); border-bottom:2px solid var(--yellow); font-size:12.5px; color:rgba(255,255,255,.65); }
+  .progress-track{ flex:1; height:6px; background:rgba(255,255,255,.16); border-radius:3px; overflow:hidden; }
+  .progress-fill{ height:100%; width:0%; background:var(--yellow); transition:width .35s ease; }
+  .score-tally{ font-variant-numeric:tabular-nums; color:var(--white); font-weight:700; white-space:nowrap; font-size:13px; }
+
+  .rule-box{ margin: clamp(18px,4vw,28px) clamp(18px,5vw,44px) 0; background:var(--paper); border:1.5px solid var(--rule); border-left:4px solid var(--yellow); border-radius:0 6px 6px 0; padding: 18px 20px; font-size:14.5px; }
+  .rule-box h3{ font-family:'Fraunces',serif; font-size:17px; margin:0 0 10px; }
+  .rule-box .ex{ color:var(--ink-soft); font-style:italic; margin:4px 0 10px 0; }
+  .rule-box .form-line{ font-weight:700; margin:6px 0 14px; }
+  .rule-box .note-line{ margin-top:14px; font-size:13.5px; color:var(--ink-soft); }
+
+  section.block{ padding: clamp(20px,5vw,30px) clamp(18px,5vw,44px); border-bottom:1px solid var(--rule); }
+  section.block:last-of-type{ border-bottom:none; }
+  .block-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:14px; }
+  h2{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(18px,4vw,21px); margin:0; position:relative; padding-bottom:8px; }
+  h2::after{ content:""; position:absolute; left:0; bottom:0; width:34px; height:4px; background:var(--yellow); border-radius:2px; }
+  .block-count{ font-size:12.5px; color:var(--ink-soft); white-space:nowrap; padding-bottom:10px; }
+
+  .g-item{ padding:12px 0; border-bottom:1px dashed var(--rule); font-size:15.5px; line-height:2; }
+  .g-item:last-child{ border-bottom:none; }
+  .g-num{ font-family:'Fraunces',serif; color:var(--ink); background:var(--yellow); display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; font-size:13px; font-weight:700; margin-right:8px; vertical-align:middle; }
+  .g-hint{ color:var(--ink-soft); font-style:italic; font-size:13px; margin:0 2px; }
+  .answer-input{ border:1.5px solid var(--rule); background:var(--white); border-radius:5px; padding:7px 9px; font-family:inherit; font-size:15px; color:var(--ink); transition:border-color .15s, background .15s, box-shadow .15s; max-width:160px; width:140px; display:inline-block; margin:0 3px; text-align:center; }
+  .answer-input:focus{ outline:none; border-color:var(--black); box-shadow:0 0 0 3px rgba(255,213,48,.45); }
+  .answer-input.correct{ border-color:var(--good); background:var(--good-bg); }
+  .answer-input.incorrect{ border-color:var(--bad); background:var(--bad-bg); }
+  .g-feedback{ display:block; font-size:12.5px; margin-top:4px; color:var(--ink-soft); }
+  .g-feedback.correct{ color:var(--good); }
+  .g-feedback.incorrect{ color:var(--bad); }
+  .g-feedback strong{ color:var(--ink); font-weight:600; }
+
+  .controls{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  button{ font-family:'Public Sans',sans-serif; font-size:14px; font-weight:700; border-radius:5px; padding:12px 20px; cursor:pointer; border:1.5px solid transparent; transition:transform .08s, opacity .15s, background .15s; min-height:44px; }
+  button:active{ transform:translateY(1px); }
+  .btn-check{ background:var(--yellow); color:var(--black); }
+  .btn-check:hover{ background:var(--yellow-deep); }
+  .btn-ghost{ background:transparent; color:var(--ink-soft); border-color:var(--rule); }
+  .btn-ghost:hover{ color:var(--ink); border-color:var(--ink-soft); }
+
+  .summary{ padding: clamp(26px,5vw,34px) clamp(18px,5vw,44px) clamp(30px,6vw,44px); text-align:center; background:var(--black); color:var(--white); }
+  .summary-score{ font-family:'Fraunces',serif; font-size:clamp(34px,8vw,46px); font-weight:600; margin:6px 0 4px; color:var(--yellow); }
+  .summary-label{ color:rgba(255,255,255,.6); font-size:13px; margin-bottom:20px; }
+  .summary .controls{ justify-content:center; }
+  .summary .btn-ghost{ color:rgba(255,255,255,.7); border-color:rgba(255,255,255,.28); }
+  .summary .btn-ghost:hover{ color:var(--white); border-color:var(--white); }
+
+
+  .g-item .q{ display:block; }
+  .gap{ display:inline-block; min-width:70px; padding:0 6px; margin:0 3px; text-align:center; border-bottom:2px solid var(--ink); font-weight:700; line-height:1.4; }
+  .gap.filled{ background:rgba(255,213,48,.35); border-radius:3px 3px 0 0; }
+  .gap.correct{ border-color:var(--good); background:var(--good-bg); color:var(--good); }
+  .gap.incorrect{ border-color:var(--bad); background:var(--bad-bg); color:var(--bad); }
+  .opts{ display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+  button.opt{ background:var(--white); color:var(--ink); border:1.5px solid var(--rule); border-radius:5px; padding:8px 14px; font-size:14.5px; font-weight:600; min-height:44px; line-height:1.2; }
+  button.opt:hover{ border-color:var(--ink-soft); }
+  button.opt.selected{ background:var(--yellow); border-color:var(--black); color:var(--black); }
+  button.opt.correct{ background:var(--good-bg); border-color:var(--good); color:var(--good); }
+  button.opt.incorrect{ background:var(--bad-bg); border-color:var(--bad); color:var(--bad); }
+  @media (max-width:620px){ .opts button.opt{ flex:1 1 auto; } }
+
+  footer.note{ max-width:780px; margin:18px auto 0; font-size:12px; color:var(--ink-soft); text-align:center; padding:0 20px; }
+
+  @media (max-width:620px){
+    .controls{ flex-direction:column; }
+    .controls button{ width:100%; }
+    .answer-input{ width:110px; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+
+  /* ===== Explanation section ===== */
+  :root{
+    --will:#1E8F52; --will-bg:#E6F5EB;
+    --wont:#D1382F; --wont-bg:#FBEAE8;
+    --might:#1D6FD1; --might-bg:#E5F0FC;
+    --mnot:#8A3FC4; --mnot-bg:#F1E8FA;
+  }
+  .explain{ padding: clamp(20px,4vw,30px) clamp(18px,5vw,44px) 6px; border-bottom:1px solid var(--rule); }
+  .explain h3{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(18px,4vw,20px); margin:30px 0 12px; position:relative; padding-bottom:8px; }
+  .explain h3::after{ content:""; position:absolute; left:0; bottom:0; width:34px; height:4px; background:var(--yellow); border-radius:2px; }
+  .explain h3:first-of-type{ margin-top:0; }
+  .explain p{ margin:0 0 10px; font-size:15px; }
+  .explain .lead{ font-size:15.5px; }
+
+  mark{ background:none; padding:1px 7px; border-radius:4px; font-weight:700; white-space:nowrap; }
+  mark.will{ background:var(--will-bg); color:var(--will); box-shadow:inset 0 -2px 0 var(--will); }
+  mark.wont{ background:var(--wont-bg); color:var(--wont); box-shadow:inset 0 -2px 0 var(--wont); }
+  mark.might{ background:var(--might-bg); color:var(--might); box-shadow:inset 0 -2px 0 var(--might); }
+  mark.mnot{ background:var(--mnot-bg); color:var(--mnot); box-shadow:inset 0 -2px 0 var(--mnot); }
+  mark.verb{ background:rgba(255,213,48,.4); color:var(--ink); box-shadow:inset 0 -2px 0 var(--yellow-deep); }
+  mark.subj{ background:#EDEDE8; color:var(--ink); box-shadow:inset 0 -2px 0 #B9B8AE; }
+  mark.clue{ background:rgba(255,213,48,.55); color:var(--ink); font-weight:600; padding:0 4px; box-shadow:none; }
+
+  /* certainty scale */
+  .scale{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin:6px 0 0; }
+  .scale .cell{ color:#fff; padding:12px 8px 11px; text-align:center; }
+  .scale .cell:first-child{ border-radius:8px 0 0 8px; }
+  .scale .cell:nth-child(4){ border-radius:0 8px 8px 0; }
+  .scale .cell b{ display:block; font-size:clamp(15px,3.6vw,19px); font-family:'Fraunces',serif; font-weight:600; }
+  .scale .cell span{ display:block; font-size:12px; opacity:.92; margin-top:2px; }
+  .scale .c1{ background:var(--wont); } .scale .c2{ background:var(--mnot); }
+  .scale .c3{ background:var(--might); } .scale .c4{ background:var(--will); }
+  .scale-cap{ display:grid; grid-template-columns:1fr 2fr 1fr; gap:4px; margin-top:6px; font-size:12.5px; font-weight:600; text-align:center; color:var(--ink-soft); }
+  .scale-cap div{ border-top:3px solid var(--rule); padding-top:5px; }
+  .scale-cap .mid{ border-top-color:var(--yellow-deep); color:var(--ink); }
+
+  /* formula */
+  .formula{ display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:6px 0 14px; }
+  .formula .chip{ flex:1 1 120px; border-radius:6px; padding:9px 10px; text-align:center; font-size:14px; line-height:1.3; }
+  .formula .chip small{ display:block; font-size:11.5px; font-weight:500; opacity:.75; margin-top:2px; }
+  .formula .plus{ align-self:center; font-weight:800; color:var(--ink-soft); }
+  .chip.s{ background:#EDEDE8; font-weight:700; }
+  .chip.m{ background:var(--black); color:#fff; font-weight:700; }
+  .chip.m em{ font-style:normal; color:var(--yellow); }
+  .chip.v{ background:rgba(255,213,48,.45); font-weight:700; }
+  .chip.r{ background:var(--paper); border:1.5px solid var(--rule); font-weight:600; }
+
+  .tbl-wrap{ overflow-x:auto; margin:0 0 12px; }
+  table.forms{ width:100%; border-collapse:collapse; font-size:14.5px; min-width:460px; }
+  table.forms th{ text-align:left; background:var(--black); color:#fff; font-weight:600; padding:8px 10px; font-size:13px; }
+  table.forms td{ padding:10px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.forms td:first-child{ font-weight:700; white-space:nowrap; }
+
+  .callout{ border-radius:0 6px 6px 0; padding:12px 16px; font-size:14.5px; margin:12px 0; background:var(--paper); border:1.5px solid var(--rule); border-left:4px solid var(--yellow); }
+  .callout b.t{ display:block; margin-bottom:3px; }
+  .callout.bad{ border-left-color:var(--bad); }
+  .callout.bad .no{ color:var(--bad); font-weight:700; }
+  .callout .yes{ color:var(--good); font-weight:700; }
+  .callout ul{ margin:4px 0 0; padding-left:18px; }
+
+  /* meaning cards + keyword cards */
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .kcard{ border-radius:8px; border:1.5px solid var(--rule); border-top-width:5px; padding:14px 15px 14px; background:#fff; }
+  .kcard.will{ border-top-color:var(--will); } .kcard.wont{ border-top-color:var(--wont); }
+  .kcard.might{ border-top-color:var(--might); } .kcard.mnot{ border-top-color:var(--mnot); }
+  .kcard h4{ margin:0 0 2px; font-family:'Fraunces',serif; font-size:19px; font-weight:600; }
+  .kcard.will h4{ color:var(--will); } .kcard.wont h4{ color:var(--wont); }
+  .kcard.might h4{ color:var(--might); } .kcard.mnot h4{ color:var(--mnot); }
+  .kcard .mean{ font-size:13.5px; font-weight:600; color:var(--ink-soft); margin-bottom:9px; }
+  .kcard .lbl{ font-size:12px; font-weight:700; color:var(--ink-soft); margin:8px 0 5px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:5px; }
+  .chips span{ font-size:13px; padding:3px 9px; border-radius:99px; font-weight:600; }
+  .kcard.will .chips span{ background:var(--will-bg); color:#146A3B; }
+  .kcard.wont .chips span{ background:var(--wont-bg); color:#A22820; }
+  .kcard.might .chips span{ background:var(--might-bg); color:#134E96; }
+  .kcard.mnot .chips span{ background:var(--mnot-bg); color:#6A2D98; }
+  .kcard .eg{ font-size:13.5px; font-style:italic; margin-top:10px; padding-top:9px; border-top:1px dashed var(--rule); line-height:1.7; }
+  .kcard .eg mark{ font-style:normal; }
+
+  /* decision steps */
+  .steps{ list-style:none; margin:0; padding:0; counter-reset:s; }
+  .steps li{ counter-increment:s; position:relative; padding:10px 12px 10px 48px; margin-bottom:8px; background:var(--paper); border-radius:6px; font-size:14.5px; }
+  .steps li::before{ content:counter(s); position:absolute; left:12px; top:9px; width:26px; height:26px; border-radius:50%; background:var(--yellow); font-family:'Fraunces',serif; font-weight:700; text-align:center; line-height:26px; }
+  .pair{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .pair > div{ background:#fff; border-radius:8px; border:1.5px solid var(--rule); padding:11px 13px; font-size:14px; }
+  .pair b{ display:block; margin-bottom:3px; }
+  .explain-end{ height:22px; }
+
+  @media (max-width:620px){
+    .grid2, .pair{ grid-template-columns:1fr; }
+    .scale .cell span{ font-size:11px; }
+    .formula .plus{ display:none; }
+  }
+
+  /* ===== Past tenses additions ===== */
+  :root{ --ps:#1D6FD1; --ps-bg:#E5F0FC; --pc:#8A3FC4; --pc-bg:#F1E8FA; }
+  mark.ps{ background:var(--ps-bg); color:var(--ps); box-shadow:inset 0 -2px 0 var(--ps); }
+  mark.pc{ background:var(--pc-bg); color:var(--pc); box-shadow:inset 0 -2px 0 var(--pc); }
+  mark.aux{ background:rgba(255,213,48,.4); color:var(--ink); box-shadow:inset 0 -2px 0 var(--yellow-deep); }
+  .kcard.ps{ border-top-color:var(--ps); } .kcard.pc{ border-top-color:var(--pc); }
+  .kcard.ps h4{ color:var(--ps); } .kcard.pc h4{ color:var(--pc); }
+  .kcard.ps .chips span{ background:var(--ps-bg); color:#134E96; }
+  .kcard.pc .chips span{ background:var(--pc-bg); color:#6A2D98; }
+  .kcard .think{ font-size:13px; font-weight:700; margin-top:8px; }
+  .kcard.ps .think{ color:var(--ps); } .kcard.pc .think{ color:var(--pc); }
+  .kcard ul{ margin:6px 0 0; padding-left:18px; font-size:14px; }
+  .kcard li{ margin-bottom:4px; }
+  table.forms td:first-child{ white-space:normal; min-width:84px; }
+  table.forms th.ps{ background:var(--ps); } table.forms th.pc{ background:var(--pc); } table.forms th.blank{ background:var(--black); }
+  table.forms .pat{ display:block; font-weight:700; margin-bottom:3px; }
+  table.forms .eg{ display:block; color:var(--ink-soft); font-style:italic; font-size:14px; }
+
+  /* timeline */
+  .timeline{ margin:8px 0 14px; }
+  .tl-track{ position:relative; height:46px; background:var(--pc-bg); border:2px solid var(--pc); border-radius:8px; display:flex; align-items:center; padding:0 14px; color:var(--pc); font-weight:700; font-size:14px; }
+  .tl-track .arrow{ position:absolute; right:-2px; top:50%; width:0; height:0; border-left:12px solid var(--pc); border-top:8px solid transparent; border-bottom:8px solid transparent; transform:translateY(-50%) translateX(100%); }
+  .tl-event{ position:absolute; left:62%; top:-14px; bottom:-14px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .tl-event i{ display:block; width:4px; height:100%; background:var(--ps); border-radius:2px; }
+  .tl-note{ display:flex; justify-content:space-between; font-size:13px; margin-top:20px; font-weight:600; }
+  .tl-note span:first-child{ color:var(--pc); } .tl-note span:last-child{ color:var(--ps); width:38%; text-align:center; }
+  .tl-flag{ position:absolute; left:62%; transform:translateX(-50%); top:-34px; background:var(--ps); color:#fff; font-size:12.5px; font-weight:700; padding:3px 9px; border-radius:99px; white-space:nowrap; }
+
+  .ex-sub{ font-size:13.5px; font-weight:600; color:var(--ink-soft); margin-top:6px; }
+  .g-pre{ font-size:14.5px; font-weight:600; background:var(--paper); border-radius:6px; padding:6px 10px; line-height:1.5; margin-bottom:4px; }
+  table.forms mark{ white-space:normal; }
+  @media (max-width:620px){
+    table.forms{ min-width:0; font-size:12.5px; table-layout:fixed; }
+    table.forms th, table.forms td{ padding:7px 5px; overflow-wrap:break-word; }
+    table.forms td:first-child{ min-width:0; }
+    table.forms mark{ padding:0 2px; }
+  }
+
+  /* inline answer fields */
+  .answer-input{ width:200px; max-width:100%; }
+  .g-item .q{ line-height:2.3; }
+  .g-feedback{ margin-top:2px; }
+  .ex-hint{ font-size:14px; color:var(--ink-soft); margin:0 0 10px; }
+  @media (max-width:620px){
+    .answer-input{ width:180px; }
+    .tl-note span:last-child{ width:45%; }
+  }
+</style>
+</head>
+<body>
+
+<noscript>
+  <div style="background:#D1382F; color:#fff; text-align:center; padding:16px 18px; font-family:'Public Sans', sans-serif; font-size:14px; font-weight:700; line-height:1.5;">
+    ⚠ This page can't check or clear your answers here — it needs to be opened in Safari or Chrome, not a file preview screen.<br>
+    <span style="font-weight:500;">Tap the Share icon and choose "Open in Safari," or ask your teacher for the live link.</span>
+  </div>
+</noscript>
+
+<div class="sheet">
+
+  <div class="masthead">
+    <div class="dot-motif"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="eyebrow-row">
+      <span><span class="brand">Inter Nation</span> · English Practice Sheet</span>
+    </div>
+    <div class="unit-label">GRAMMAR PRACTICE</div>
+    <h1>Comparative &amp; Superlative Adjectives</h1>
+    <p class="sub">Read the guide, then type the correct form of the word in brackets. Check your answers exercise by exercise. Your progress is saved on this device.</p>
+  </div>
+
+  <div class="progress-bar">
+    <span>Progress</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="score-tally" id="scoreTally">0 / 100</span>
+  </div>
+
+  <div class="explain">
+    <h3>1. The main idea</h3>
+    <div class="grid2">
+      <div class="kcard ps"><h4>Comparative</h4><div class="mean">Compare one person or thing with another</div>
+        <div class="eg" style="border:none;padding:0;margin:0">England is <mark class="ps">wetter than</mark> Turkey.</div>
+        <div class="think">Think: A ↔ B</div></div>
+      <div class="kcard pc"><h4>Superlative</h4><div class="mean">Compare one with the whole group</div>
+        <div class="eg" style="border:none;padding:0;margin:0">Yesterday was <mark class="pc">the wettest</mark> day of the year.</div>
+        <div class="think">Think: ★ number one</div></div>
+    </div>
+
+    <h3>2. Form</h3>
+    <div class="tbl-wrap"><table class="forms">
+      <tr><th class="blank">Adjective</th><th class="ps">Comparative</th><th class="pc">Superlative</th></tr>
+      <tr><td>Most one-syllable<br>(+ -er / -est)</td><td>cool → <mark class="ps">cooler</mark><br>small → <mark class="ps">smaller</mark></td><td>cold → <mark class="pc">the coldest</mark><br>tall → <mark class="pc">the tallest</mark></td></tr>
+      <tr><td>Ends in -e<br>(+ -r / -st)</td><td>nice → <mark class="ps">nicer</mark><br>safe → <mark class="ps">safer</mark></td><td>nice → <mark class="pc">the nicest</mark><br>safe → <mark class="pc">the safest</mark></td></tr>
+      <tr><td>One vowel + one consonant<br>(double it)</td><td>big → <mark class="ps">bigger</mark><br>hot → <mark class="ps">hotter</mark></td><td>wet → <mark class="pc">the wettest</mark><br>hot → <mark class="pc">the hottest</mark></td></tr>
+      <tr><td>Ends in -y<br>(y → i)</td><td>dry → <mark class="ps">drier</mark><br>sunny → <mark class="ps">sunnier</mark></td><td>dry → <mark class="pc">the driest</mark><br>easy → <mark class="pc">the easiest</mark></td></tr>
+      <tr><td>Two or more syllables</td><td>famous → <mark class="ps">more famous</mark><br>comfortable → <mark class="ps">more comfortable</mark></td><td>famous → <mark class="pc">the most famous</mark><br>comfortable → <mark class="pc">the most comfortable</mark></td></tr>
+    </table></div>
+    <p style="font-size:13.5px">Some two-syllable adjectives can also take <b>-er</b>, for example <i>quiet → quieter</i>.</p>
+
+    <h3>3. Irregular adjectives</h3>
+    <div class="tbl-wrap"><table class="forms">
+      <tr><th class="blank">Adjective</th><th class="ps">Comparative</th><th class="pc">Superlative</th></tr>
+      <tr><td>good</td><td><mark class="ps">better</mark></td><td><mark class="pc">the best</mark></td></tr>
+      <tr><td>bad</td><td><mark class="ps">worse</mark></td><td><mark class="pc">the worst</mark></td></tr>
+      <tr><td>far</td><td><mark class="ps">further / farther</mark></td><td><mark class="pc">the furthest / farthest</mark></td></tr>
+      <tr><td>much / many</td><td><mark class="ps">more</mark></td><td><mark class="pc">the most</mark></td></tr>
+      <tr><td>little</td><td><mark class="ps">less</mark></td><td><mark class="pc">the least</mark></td></tr>
+    </table></div>
+
+    <h3>4. When do we use them?</h3>
+    <div class="grid2">
+      <div class="kcard ps"><h4>Comparative + than</h4><ul>
+        <li><i>Denmark is a <mark class="ps">smaller</mark> country <mark class="clue">than</mark> Sweden.</i></li>
+        <li><i>My new job is <mark class="ps">better</mark> <mark class="clue">than</mark> my old one.</i></li></ul></div>
+      <div class="kcard pc"><h4>the + superlative</h4><ul>
+        <li><i>The <mark class="pc">largest</mark> desert <mark class="clue">in</mark> the world is Antarctica.</i></li>
+        <li><i>He’s <mark class="pc">the funniest</mark> person <mark class="clue">in</mark> the office.</i></li></ul></div>
+    </div>
+    <div class="callout"><b class="t">After “than”</b>
+      Formal: <i>I’m older than <b>she is</b>.</i> &nbsp; Informal: <i>I’m older than <b>her</b>.</i></div>
+    <div class="callout bad"><b class="t">Remember: do not use two forms together</b>
+      <span class="yes">✔ He is taller than me.</span><br><span class="no">✘ He is more taller than me.</span><br>
+      <span class="yes">✔ It is the best café.</span><br><span class="no">✘ It is the most best café.</span></div>
+
+    <h3>5. Clue words</h3>
+    <p>Look for <mark class="clue">clue words</mark>. They show which form to use.</p>
+    <div class="grid2">
+      <div class="kcard ps"><h4>Comparative</h4><div class="lbl">Clue words</div><div class="chips"><span>than</span><span>compared to</span></div></div>
+      <div class="kcard pc"><h4>Superlative</h4><div class="lbl">Clue words</div><div class="chips"><span>the</span><span>in the world</span><span>of the year</span><span>of the three</span><span>one of …</span><span>ever</span></div></div>
+    </div>
+
+    <h3>6. Quick check</h3>
+    <ol class="steps">
+      <li>Two things, or one thing against a whole group?</li>
+      <li>How many syllables? Does it end in <b>-e</b>, <b>-y</b> or vowel + consonant?</li>
+      <li>Is it <b>irregular</b> (good, bad, far, much, little)?</li>
+      <li>Comparative → add <b>than</b> if the second thing follows. Superlative → add <b>the</b>.</li>
+    </ol>
+    <div class="explain-end"></div>
+  </div>
+
+  <div id="tasksContainer"></div>
+
+  <div class="summary">
+    <div class="summary-label">Total score</div>
+    <div class="summary-score" id="totalScore">0 / 100</div>
+    <div class="summary-label" id="totalPercent">0% correct</div>
+    <div class="controls">
+      <button class="btn-check" id="checkAllBtn">Check everything</button>
+      <button class="btn-ghost" id="resetAllBtn">Restart</button>
+    </div>
+  </div>
+
+</div>
+
+<footer class="note">Comparatives &amp; Superlatives — for individual practice. Your answers are saved on this device until you press Restart.<br><span id="saveNote" style="opacity:.8;">If the buttons don’t respond, open this page in Safari or Chrome (Share → Open in Browser) rather than a file preview screen.</span></footer>
+
+<script>
+var TASKS = [{"title": "Exercise 1", "sub": "", "hint": "Complete the sentences with the <b>superlative</b> or <b>comparative</b> form of the word in (brackets).", "items": [{"q": "My house is _______________ (big) than my friend's house.", "a": [["bigger"]]}, {"q": "This puzzle is _______________ (easy) than the one we solved yesterday.", "a": [["easier"]]}, {"q": "Peter is _______________ (tall) boy in his class.", "a": [["the tallest"]]}, {"q": "The red car is _______________ (fast) than the blue car.", "a": [["faster"]]}, {"q": "This is _______________ (good) movie I have ever seen.", "a": [["the best"]]}, {"q": "Summer is _______________ (hot) than spring.", "a": [["hotter"]]}, {"q": "My cat is _______________ (small) than your dog.", "a": [["smaller"]]}, {"q": "That was _______________ (funny) joke I have ever heard.", "a": [["the funniest"]]}, {"q": "Today is _______________ (busy) day of the week.", "a": [["the busiest"]]}, {"q": "Sarah's drawing is _______________ (pretty) than Mark's drawing.", "a": [["prettier"]]}]}, {"title": "Exercise 2", "sub": "", "hint": "Complete the sentences with the <b>superlative</b> or <b>comparative</b> form of the word in (brackets).", "items": [{"q": "John is _______________ (tall) person in our family.", "a": [["the tallest"]]}, {"q": "This is _______________ (good) restaurant in town.", "a": [["the best"]]}, {"q": "My car is _______________ (fast) than my friend's car.", "a": [["faster"]]}, {"q": "Today is _______________ (hot) day of the year.", "a": [["the hottest"]]}, {"q": "This is _______________ (interesting) movie I have ever seen.", "a": [["the most interesting"]]}, {"q": "Her handwriting is _______________ (neat) than mine.", "a": [["neater"]]}, {"q": "That was _______________ (funny) joke I have ever heard.", "a": [["the funniest"]]}, {"q": "Sarah is _______________ (smart) student in the class.", "a": [["the smartest"]]}, {"q": "The blue bag is _______________ (expensive) than the red one.", "a": [["more expensive"]]}, {"q": "This puzzle is _______________ (easy) than the last one.", "a": [["easier"]]}]}, {"title": "Exercise 3", "sub": "", "hint": "Complete the sentences with the <b>superlative</b> or <b>comparative</b> form of the word in (brackets).", "items": [{"q": "My brother is _______________ (old) than me.", "a": [["older"]]}, {"q": "February is _______________ (short) month of the year.", "a": [["the shortest"]]}, {"q": "An elephant is _______________ (heavy) than a horse.", "a": [["heavier"]]}, {"q": "This is _______________ (cheap) shop in our street.", "a": [["the cheapest"]]}, {"q": "Winter is _______________ (cold) than autumn.", "a": [["colder"]]}, {"q": "Anna is _______________ (young) girl in our group.", "a": [["the youngest"]]}, {"q": "A train is _______________ (slow) than a plane.", "a": [["slower"]]}, {"q": "He is _______________ (strong) man in the village.", "a": [["the strongest"]]}, {"q": "My bedroom is _______________ (clean) than my brother's bedroom.", "a": [["cleaner"]]}, {"q": "This is _______________ (beautiful) park in the city.", "a": [["the most beautiful"]]}]}, {"title": "Exercise 4", "sub": "", "hint": "Complete the sentences with the <b>superlative</b> or <b>comparative</b> form of the word in (brackets).", "items": [{"q": "The Nile is _______________ (long) than the Thames.", "a": [["longer"]]}, {"q": "Russia is _______________ (large) country in the world.", "a": [["the largest"]]}, {"q": "This sofa is _______________ (comfortable) than that chair.", "a": [["more comfortable"]]}, {"q": "Mount Everest is _______________ (high) mountain in the world.", "a": [["the highest"]]}, {"q": "A lion is _______________ (dangerous) than a dog.", "a": [["more dangerous"]]}, {"q": "Kate is _______________ (nice) person I know.", "a": [["the nicest"]]}, {"q": "Today is _______________ (warm) than yesterday.", "a": [["warmer"]]}, {"q": "This is _______________ (boring) book in the library.", "a": [["the most boring"]]}, {"q": "The new road is _______________ (wide) than the old road.", "a": [["wider"]]}, {"q": "It was _______________ (bad) day of my holiday.", "a": [["the worst"]]}]}, {"title": "Exercise 5", "sub": "", "hint": "Complete the sentences with the <b>superlative</b> or <b>comparative</b> form of the word in (brackets).", "items": [{"q": "London is _______________ (wet) than Cairo.", "a": [["wetter"]]}, {"q": "August is _______________ (dry) month of the year here.", "a": [["the driest", "the dryest"]]}, {"q": "A pillow is _______________ (soft) than a stone.", "a": [["softer"]]}, {"q": "This is _______________ (deep) lake in our country.", "a": [["the deepest"]]}, {"q": "The city is _______________ (noisy) than the village.", "a": [["noisier"]]}, {"q": "This is _______________ (safe) place for children.", "a": [["the safest"]]}, {"q": "My dictionary is _______________ (thick) than my notebook.", "a": [["thicker"]]}, {"q": "Bobur is _______________ (lazy) boy in the class.", "a": [["the laziest"]]}, {"q": "Night is _______________ (dark) than evening.", "a": [["darker"]]}, {"q": "She is _______________ (kind) teacher in our school.", "a": [["the kindest"]]}]}, {"title": "Exercise 6", "sub": "", "hint": "Complete the sentences with the <b>superlative</b> or <b>comparative</b> form of the word in (brackets).", "items": [{"q": "A feather is _______________ (light) than a book.", "a": [["lighter"]]}, {"q": "He is _______________ (rich) man in the town.", "a": [["the richest"]]}, {"q": "I am _______________ (hungry) than my sister.", "a": [["hungrier"]]}, {"q": "This is _______________ (sad) story in the book.", "a": [["the saddest"]]}, {"q": "My dog is _______________ (friendly) than my cat.", "a": [["friendlier", "more friendly"]]}, {"q": "The dolphin is one of _______________ (clever) animals in the sea.", "a": [["the cleverest", "the most clever"]]}, {"q": "This mattress is _______________ (hard) than my old one.", "a": [["harder"]]}, {"q": "Messi is _______________ (famous) player in the team.", "a": [["the most famous"]]}, {"q": "Fruit is _______________ (healthy) than chocolate.", "a": [["healthier"]]}, {"q": "This is _______________ (tasty) cake in the café.", "a": [["the tastiest"]]}]}, {"title": "Exercise 7", "sub": "", "hint": "Complete the sentences with the <b>superlative</b> or <b>comparative</b> form of the word in (brackets).", "items": [{"q": "A mouse is _______________ (weak) than a cat.", "a": [["weaker"]]}, {"q": "Dilnoza is _______________ (polite) child in the family.", "a": [["the most polite", "the politest"]]}, {"q": "Today I am _______________ (tired) than yesterday.", "a": [["more tired"]]}, {"q": "This is _______________ (crowded) market in the city.", "a": [["the most crowded"]]}, {"q": "Honey is _______________ (sweet) than lemon.", "a": [["sweeter"]]}, {"q": "He is _______________ (brave) boy in our street.", "a": [["the bravest"]]}, {"q": "The bus station is _______________ (near) than the airport.", "a": [["nearer"]]}, {"q": "This is _______________ (modern) building in our town.", "a": [["the most modern"]]}, {"q": "My father gets up _______________ (early) than me.", "a": [["earlier"]]}, {"q": "Which is _______________ (useful) app on your phone?", "a": [["the most useful"]]}]}, {"title": "Exercise 8", "sub": "", "hint": "Complete the sentences with the <b>superlative</b> or <b>comparative</b> form of the word in (brackets).", "items": [{"q": "March is _______________ (windy) than June.", "a": [["windier"]]}, {"q": "This is _______________ (narrow) street in the old town.", "a": [["the narrowest"]]}, {"q": "Football is _______________ (exciting) than chess for me.", "a": [["more exciting"]]}, {"q": "Breakfast is _______________ (important) meal of the day.", "a": [["the most important"]]}, {"q": "The moon is _______________ (bright) than the stars tonight.", "a": [["brighter"]]}, {"q": "It is _______________ (low) price in the shop.", "a": [["the lowest"]]}, {"q": "Your house is _______________ (close) to school than my house.", "a": [["closer"]]}, {"q": "Who is _______________ (quick) reader in your class?", "a": [["the quickest"]]}, {"q": "Fresh bread is _______________ (delicious) than old bread.", "a": [["more delicious"]]}, {"q": "This is _______________ (ugly) hat in the shop.", "a": [["the ugliest"]]}]}, {"title": "Exercise 9", "sub": "", "hint": "Complete the sentences with the <b>superlative</b> or <b>comparative</b> form of the word in (brackets).", "items": [{"q": "My suitcase is _______________ (full) than yours.", "a": [["fuller"]]}, {"q": "Pluto is _______________ (far) from the Sun than Mars.", "a": [["farther", "further"]]}, {"q": "You are _______________ (lucky) person here!", "a": [["the luckiest"]]}, {"q": "This juice is _______________ (fresh) than that one.", "a": [["fresher"]]}, {"q": "It is _______________ (loud) sound in the house.", "a": [["the loudest"]]}, {"q": "Please be _______________ (careful) than last time.", "a": [["more careful"]]}, {"q": "Red is _______________ (popular) colour for cars here.", "a": [["the most popular"]]}, {"q": "Tea without sugar is _______________ (bad) than tea with sugar for me.", "a": [["worse"]]}, {"q": "This pencil is _______________ (thin) than that pen.", "a": [["thinner"]]}, {"q": "That is _______________ (strange) animal in the zoo.", "a": [["the strangest"]]}]}, {"title": "Exercise 10", "sub": "", "hint": "Complete the sentences with the <b>superlative</b> or <b>comparative</b> form of the word in (brackets).", "items": [{"q": "January is _______________ (snowy) than March here.", "a": [["snowier"]]}, {"q": "Today is _______________ (cloudy) than yesterday.", "a": [["cloudier"]]}, {"q": "This is _______________ (cool) room in the house.", "a": [["the coolest"]]}, {"q": "My uncle is _______________ (fat) than my father.", "a": [["fatter"]]}, {"q": "He is _______________ (angry) than before.", "a": [["angrier"]]}, {"q": "This is _______________ (poor) area of the town.", "a": [["the poorest"]]}, {"q": "I am _______________ (thirsty) than you.", "a": [["thirstier"]]}, {"q": "It is _______________ (great) day of my life!", "a": [["the greatest"]]}, {"q": "This shirt is _______________ (colourful) than that one.", "a": [["more colourful"]]}, {"q": "She is _______________ (late) student today.", "a": [["the latest"]]}]}];
+
+(function(){
+  var container = document.getElementById('tasksContainer');
+  var TOTAL = 0;
+  TASKS.forEach(function(t){ t.items.forEach(function(it){ TOTAL += it.a.length; }); });
+  var KEY = 'comparative-superlative-progress-v3';
+
+  var state = { a: {}, c: {} };   // a: answers {"t-i-g": text}, c: checked items {"t-i": 1}
+  var storageOK = true;
+  function load(){
+    try { var raw = window.localStorage.getItem(KEY); if (raw) { var s = JSON.parse(raw); if (s && s.a && s.c) state = s; } }
+    catch (e) { storageOK = false; }
+  }
+  function save(){
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { storageOK = false; showStorageNote(); }
+  }
+  function wipe(){ state = { a: {}, c: {} }; try { window.localStorage.removeItem(KEY); } catch (e) {} }
+  function showStorageNote(){
+    var n = document.getElementById('saveNote');
+    if (n) n.innerHTML = '⚠ This browser is not letting the page save your progress (private mode?). Your answers will be lost if you close or reload the page.';
+  }
+
+  function norm(s){
+    s = (s || '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.,!?]+$/, '');
+    s = s.replace(/\bdid not\b/g, "didn't").replace(/\bwas not\b/g, "wasn't").replace(/\bwere not\b/g, "weren't");
+    return s;
+  }
+  function gapOK(t, i, g){
+    var v = norm(state.a[t + '-' + i + '-' + g]);
+    if (!v) return false;
+    return TASKS[t].items[i].a[g].some(function(x){ return norm(x) === v; });
+  }
+  function displayAns(it){
+    return it.a.map(function(alts){ return alts.join(' / '); }).join(' … ');
+  }
+
+  /* ---------- build ---------- */
+  TASKS.forEach(function(task, tIdx){
+    var section = document.createElement('section');
+    section.className = 'block';
+    var count = 0; task.items.forEach(function(it){ count += it.a.length; });
+    var head = document.createElement('div');
+    head.className = 'block-head';
+    head.innerHTML = '<div><h2>' + task.title + '</h2></div><span class="block-count">' + count + ' answers</span>';
+    section.appendChild(head);
+    var hint = document.createElement('p');
+    hint.className = 'ex-hint';
+    hint.innerHTML = task.hint;
+    section.appendChild(hint);
+
+    task.items.forEach(function(it, iIdx){
+      var wrap = document.createElement('div');
+      wrap.className = 'g-item';
+      wrap.id = 'item-' + tIdx + '-' + iIdx;
+      if (it.pre) {
+        var pre = document.createElement('div'); pre.className = 'g-pre'; pre.textContent = it.pre; wrap.appendChild(pre);
+      }
+      var q = document.createElement('span');
+      q.className = 'q';
+      var num = document.createElement('span');
+      num.className = 'g-num'; num.textContent = (iIdx + 1);
+      q.appendChild(num);
+      var parts = it.q.split(/_{3,}/);
+      parts.forEach(function(part, pIdx){
+        // split off a following "(verb)" hint so it can be styled
+        var m = (pIdx > 0) ? part.match(/^(\s*)(\([^)]*\))(.*)$/s) : null;
+        if (m) {
+          var h = document.createElement('span'); h.className = 'g-hint'; h.textContent = m[2]; q.appendChild(h);
+          q.appendChild(document.createTextNode(m[3]));
+        } else {
+          q.appendChild(document.createTextNode(part));
+        }
+        if (pIdx < parts.length - 1) {
+          var inp = document.createElement('input');
+          inp.type = 'text'; inp.className = 'answer-input';
+          inp.setAttribute('data-t', tIdx); inp.setAttribute('data-i', iIdx); inp.setAttribute('data-g', pIdx);
+          inp.setAttribute('autocomplete', 'off'); inp.setAttribute('autocapitalize', 'none');
+          inp.setAttribute('autocorrect', 'off'); inp.setAttribute('spellcheck', 'false');
+          inp.setAttribute('aria-label', 'Answer ' + (iIdx + 1) + (parts.length > 2 ? ', gap ' + (pIdx + 1) : ''));
+          q.appendChild(inp);
+        }
+      });
+      wrap.appendChild(q);
+      var fb = document.createElement('span');
+      fb.className = 'g-feedback'; fb.id = 'fb-' + tIdx + '-' + iIdx;
+      wrap.appendChild(fb);
+      section.appendChild(wrap);
+    });
+
+    var controls = document.createElement('div');
+    controls.className = 'controls';
+    controls.innerHTML = '<button class="btn-check" data-check="' + tIdx + '">Check ' + task.title + '</button>' +
+                         '<button class="btn-ghost" data-reset="' + tIdx + '">Clear section</button>';
+    section.appendChild(controls);
+    container.appendChild(section);
+  });
+
+  /* ---------- helpers ---------- */
+  function inputs(t, i){ return document.querySelectorAll('#item-' + t + '-' + i + ' .answer-input'); }
+
+  function paintInputs(t, i){
+    inputs(t, i).forEach(function(inp){
+      var g = inp.getAttribute('data-g');
+      var v = state.a[t + '-' + i + '-' + g];
+      if (v !== undefined && inp.value !== v) inp.value = v;
+      if (v === undefined) inp.value = '';
+    });
+  }
+  function clearMarks(t, i){
+    inputs(t, i).forEach(function(inp){ inp.classList.remove('correct', 'incorrect'); });
+    var fb = document.getElementById('fb-' + t + '-' + i);
+    fb.textContent = ''; fb.className = 'g-feedback';
+  }
+  function markItem(t, i){
+    var it = TASKS[t].items[i];
+    clearMarks(t, i);
+    var any = false, allOK = true;
+    inputs(t, i).forEach(function(inp){
+      var g = parseInt(inp.getAttribute('data-g'), 10);
+      var v = state.a[t + '-' + i + '-' + g];
+      if (v && v.trim()) any = true;
+      var ok = gapOK(t, i, g);
+      if (!ok) allOK = false;
+      inp.classList.add(ok ? 'correct' : 'incorrect');
+    });
+    var fb = document.getElementById('fb-' + t + '-' + i);
+    if (allOK) { fb.textContent = 'Correct.'; fb.className = 'g-feedback correct'; }
+    else { fb.innerHTML = 'Not quite — correct answer: <strong>' + displayAns(it) + '</strong>'; fb.className = 'g-feedback incorrect'; }
+    return true;
+  }
+  function checkTask(t){
+    TASKS[t].items.forEach(function(it, i){
+      var anyText = false;
+      it.a.forEach(function(_, g){ if ((state.a[t + '-' + i + '-' + g] || '').trim()) anyText = true; });
+      if (anyText) { markItem(t, i); state.c[t + '-' + i] = 1; }
+    });
+    save();
+  }
+  function updateScore(){
+    var total = 0;
+    TASKS.forEach(function(task, t){ task.items.forEach(function(it, i){ it.a.forEach(function(_, g){ if (gapOK(t, i, g)) total++; }); }); });
+    document.getElementById('scoreTally').textContent = total + ' / ' + TOTAL;
+    document.getElementById('totalScore').textContent = total + ' / ' + TOTAL;
+    document.getElementById('progressFill').style.width = (total / TOTAL * 100) + '%';
+    document.getElementById('totalPercent').textContent = Math.round(total / TOTAL * 100) + '% correct';
+  }
+  function repaintAll(){
+    TASKS.forEach(function(task, t){
+      task.items.forEach(function(_, i){
+        paintInputs(t, i);
+        if (state.c[t + '-' + i]) markItem(t, i); else clearMarks(t, i);
+      });
+    });
+    updateScore();
+  }
+
+  /* ---------- events ---------- */
+  container.addEventListener('input', function(e){
+    var inp = e.target.closest('.answer-input');
+    if (!inp) return;
+    var t = parseInt(inp.getAttribute('data-t'), 10), i = parseInt(inp.getAttribute('data-i'), 10), g = parseInt(inp.getAttribute('data-g'), 10);
+    state.a[t + '-' + i + '-' + g] = inp.value;
+    delete state.c[t + '-' + i];
+    clearMarks(t, i);
+    save();
+    updateScore();
+  });
+  container.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' || !e.target.classList.contains('answer-input')) return;
+    e.preventDefault();
+    var all = Array.prototype.slice.call(container.querySelectorAll('.answer-input'));
+    var n = all[all.indexOf(e.target) + 1];
+    if (n) n.focus(); else e.target.blur();
+  });
+  container.addEventListener('click', function(e){
+    var checkBtn = e.target.closest('[data-check]');
+    if (checkBtn) { checkTask(parseInt(checkBtn.getAttribute('data-check'), 10)); updateScore(); return; }
+    var resetBtn = e.target.closest('[data-reset]');
+    if (resetBtn) {
+      var t = parseInt(resetBtn.getAttribute('data-reset'), 10);
+      TASKS[t].items.forEach(function(it, i){
+        it.a.forEach(function(_, g){ delete state.a[t + '-' + i + '-' + g]; });
+        delete state.c[t + '-' + i];
+        paintInputs(t, i); clearMarks(t, i);
+      });
+      save(); updateScore();
+    }
+  });
+  document.getElementById('checkAllBtn').addEventListener('click', function(){
+    TASKS.forEach(function(_, t){ checkTask(t); });
+    updateScore();
+    document.getElementById('tasksContainer').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  var restartBtn = document.getElementById('resetAllBtn'), restartTimer = null;
+  restartBtn.addEventListener('click', function(){
+    if (!restartBtn.getAttribute('data-armed')) {
+      restartBtn.setAttribute('data-armed', '1');
+      restartBtn.textContent = 'Tap again to erase everything';
+      restartTimer = setTimeout(disarm, 4000);
+      return;
+    }
+    disarm(); wipe(); repaintAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  function disarm(){ clearTimeout(restartTimer); restartBtn.removeAttribute('data-armed'); restartBtn.textContent = 'Restart'; }
+
+  load();
+  if (!storageOK) showStorageNote();
+  repaintAll();
+})();
+
+</script>
+
+</body>
+</html>
