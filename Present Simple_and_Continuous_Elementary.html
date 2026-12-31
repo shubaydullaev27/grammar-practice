@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Present Simple &amp; Present Continuous — Grammar Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#141416; --black-soft:#232327;
+    --yellow:#FFD530; --yellow-deep:#E7BC12;
+    --white:#FFFFFF; --paper:#F6F6F3; --panel:#FFFFFF;
+    --ink:#1B1B1D; --ink-soft:#5B5C60; --rule:#E4E3DC;
+    --good:#1E8F52; --good-bg:#E6F5EB;
+    --bad:#D1382F; --bad-bg:#FBEAE8;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Public Sans', sans-serif; line-height:1.55; font-size:16px;
+    padding: clamp(16px,4vw,48px) clamp(12px,3vw,20px) 80px;
+    -webkit-text-size-adjust:100%;
+  }
+  .sheet{ max-width:780px; margin:0 auto; background:var(--panel); border-radius:6px; overflow:hidden; box-shadow: 0 1px 0 rgba(20,20,22,.04), 0 24px 48px -30px rgba(20,20,22,.35); }
+
+  .masthead{ background:var(--black); color:var(--white); padding: clamp(24px,5vw,40px) clamp(20px,5vw,44px) clamp(20px,4vw,26px); position:relative; overflow:hidden; }
+  .dot-motif{ position:absolute; top:20px; right:24px; display:grid; grid-template-columns: repeat(3,7px); gap:6px; opacity:.9; }
+  .dot-motif span{ width:7px; height:7px; border-radius:50%; background:var(--yellow); }
+  .dot-motif span:nth-child(5){ background:var(--white); }
+  .eyebrow-row{ display:flex; justify-content:space-between; align-items:baseline; font-size:12.5px; color:rgba(255,255,255,.6); margin-bottom:14px; padding-right:50px; }
+  .eyebrow-row .brand{ color:var(--yellow); font-weight:600; }
+  .unit-label{ display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.08em; color:var(--black); background:var(--yellow); padding:5px 11px; border-radius:3px; margin-bottom:14px; }
+  h1{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(24px,6vw,36px); line-height:1.1; margin:0 0 8px; letter-spacing:-.01em; color:var(--white); }
+  .sub{ font-size:clamp(13.5px,3vw,15px); color:rgba(255,255,255,.72); margin:0; max-width:56ch; }
+
+  .progress-bar{ position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:14px; padding:12px clamp(16px,5vw,44px); background:var(--black-soft); border-bottom:2px solid var(--yellow); font-size:12.5px; color:rgba(255,255,255,.65); }
+  .progress-track{ flex:1; height:6px; background:rgba(255,255,255,.16); border-radius:3px; overflow:hidden; }
+  .progress-fill{ height:100%; width:0%; background:var(--yellow); transition:width .35s ease; }
+  .score-tally{ font-variant-numeric:tabular-nums; color:var(--white); font-weight:700; white-space:nowrap; font-size:13px; }
+
+  .rule-box{ margin: clamp(18px,4vw,28px) clamp(18px,5vw,44px) 0; background:var(--paper); border:1.5px solid var(--rule); border-left:4px solid var(--yellow); border-radius:0 6px 6px 0; padding: 18px 20px; font-size:14.5px; }
+  .rule-box h3{ font-family:'Fraunces',serif; font-size:17px; margin:0 0 10px; }
+  .rule-box .ex{ color:var(--ink-soft); font-style:italic; margin:4px 0 10px 0; }
+  .rule-box .form-line{ font-weight:700; margin:6px 0 14px; }
+  .rule-box .note-line{ margin-top:14px; font-size:13.5px; color:var(--ink-soft); }
+
+  section.block{ padding: clamp(20px,5vw,30px) clamp(18px,5vw,44px); border-bottom:1px solid var(--rule); }
+  section.block:last-of-type{ border-bottom:none; }
+  .block-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:14px; }
+  h2{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(18px,4vw,21px); margin:0; position:relative; padding-bottom:8px; }
+  h2::after{ content:""; position:absolute; left:0; bottom:0; width:34px; height:4px; background:var(--yellow); border-radius:2px; }
+  .block-count{ font-size:12.5px; color:var(--ink-soft); white-space:nowrap; padding-bottom:10px; }
+
+  .g-item{ padding:12px 0; border-bottom:1px dashed var(--rule); font-size:15.5px; line-height:2; }
+  .g-item:last-child{ border-bottom:none; }
+  .g-num{ font-family:'Fraunces',serif; color:var(--ink); background:var(--yellow); display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; font-size:13px; font-weight:700; margin-right:8px; vertical-align:middle; }
+  .g-hint{ color:var(--ink-soft); font-style:italic; font-size:13px; margin:0 2px; }
+  .answer-input{ border:1.5px solid var(--rule); background:var(--white); border-radius:5px; padding:7px 9px; font-family:inherit; font-size:15px; color:var(--ink); transition:border-color .15s, background .15s, box-shadow .15s; max-width:160px; width:140px; display:inline-block; margin:0 3px; text-align:center; }
+  .answer-input:focus{ outline:none; border-color:var(--black); box-shadow:0 0 0 3px rgba(255,213,48,.45); }
+  .answer-input.correct{ border-color:var(--good); background:var(--good-bg); }
+  .answer-input.incorrect{ border-color:var(--bad); background:var(--bad-bg); }
+  .g-feedback{ display:block; font-size:12.5px; margin-top:4px; color:var(--ink-soft); }
+  .g-feedback.correct{ color:var(--good); }
+  .g-feedback.incorrect{ color:var(--bad); }
+  .g-feedback strong{ color:var(--ink); font-weight:600; }
+
+  .controls{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  button{ font-family:'Public Sans',sans-serif; font-size:14px; font-weight:700; border-radius:5px; padding:12px 20px; cursor:pointer; border:1.5px solid transparent; transition:transform .08s, opacity .15s, background .15s; min-height:44px; }
+  button:active{ transform:translateY(1px); }
+  .btn-check{ background:var(--yellow); color:var(--black); }
+  .btn-check:hover{ background:var(--yellow-deep); }
+  .btn-ghost{ background:transparent; color:var(--ink-soft); border-color:var(--rule); }
+  .btn-ghost:hover{ color:var(--ink); border-color:var(--ink-soft); }
+
+  .summary{ padding: clamp(26px,5vw,34px) clamp(18px,5vw,44px) clamp(30px,6vw,44px); text-align:center; background:var(--black); color:var(--white); }
+  .summary-score{ font-family:'Fraunces',serif; font-size:clamp(34px,8vw,46px); font-weight:600; margin:6px 0 4px; color:var(--yellow); }
+  .summary-label{ color:rgba(255,255,255,.6); font-size:13px; margin-bottom:20px; }
+  .summary .controls{ justify-content:center; }
+  .summary .btn-ghost{ color:rgba(255,255,255,.7); border-color:rgba(255,255,255,.28); }
+  .summary .btn-ghost:hover{ color:var(--white); border-color:var(--white); }
+
+
+  .g-item .q{ display:block; }
+  .gap{ display:inline-block; min-width:70px; padding:0 6px; margin:0 3px; text-align:center; border-bottom:2px solid var(--ink); font-weight:700; line-height:1.4; }
+  .gap.filled{ background:rgba(255,213,48,.35); border-radius:3px 3px 0 0; }
+  .gap.correct{ border-color:var(--good); background:var(--good-bg); color:var(--good); }
+  .gap.incorrect{ border-color:var(--bad); background:var(--bad-bg); color:var(--bad); }
+  .opts{ display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+  button.opt{ background:var(--white); color:var(--ink); border:1.5px solid var(--rule); border-radius:5px; padding:8px 14px; font-size:14.5px; font-weight:600; min-height:44px; line-height:1.2; }
+  button.opt:hover{ border-color:var(--ink-soft); }
+  button.opt.selected{ background:var(--yellow); border-color:var(--black); color:var(--black); }
+  button.opt.correct{ background:var(--good-bg); border-color:var(--good); color:var(--good); }
+  button.opt.incorrect{ background:var(--bad-bg); border-color:var(--bad); color:var(--bad); }
+  @media (max-width:620px){ .opts button.opt{ flex:1 1 auto; } }
+
+  footer.note{ max-width:780px; margin:18px auto 0; font-size:12px; color:var(--ink-soft); text-align:center; padding:0 20px; }
+
+  @media (max-width:620px){
+    .controls{ flex-direction:column; }
+    .controls button{ width:100%; }
+    .answer-input{ width:110px; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+
+  /* ===== Explanation section ===== */
+  :root{
+    --will:#1E8F52; --will-bg:#E6F5EB;
+    --wont:#D1382F; --wont-bg:#FBEAE8;
+    --might:#1D6FD1; --might-bg:#E5F0FC;
+    --mnot:#8A3FC4; --mnot-bg:#F1E8FA;
+  }
+  .explain{ padding: clamp(20px,4vw,30px) clamp(18px,5vw,44px) 6px; border-bottom:1px solid var(--rule); }
+  .explain h3{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(18px,4vw,20px); margin:30px 0 12px; position:relative; padding-bottom:8px; }
+  .explain h3::after{ content:""; position:absolute; left:0; bottom:0; width:34px; height:4px; background:var(--yellow); border-radius:2px; }
+  .explain h3:first-of-type{ margin-top:0; }
+  .explain p{ margin:0 0 10px; font-size:15px; }
+  .explain .lead{ font-size:15.5px; }
+
+  mark{ background:none; padding:1px 7px; border-radius:4px; font-weight:700; white-space:nowrap; }
+  mark.will{ background:var(--will-bg); color:var(--will); box-shadow:inset 0 -2px 0 var(--will); }
+  mark.wont{ background:var(--wont-bg); color:var(--wont); box-shadow:inset 0 -2px 0 var(--wont); }
+  mark.might{ background:var(--might-bg); color:var(--might); box-shadow:inset 0 -2px 0 var(--might); }
+  mark.mnot{ background:var(--mnot-bg); color:var(--mnot); box-shadow:inset 0 -2px 0 var(--mnot); }
+  mark.verb{ background:rgba(255,213,48,.4); color:var(--ink); box-shadow:inset 0 -2px 0 var(--yellow-deep); }
+  mark.subj{ background:#EDEDE8; color:var(--ink); box-shadow:inset 0 -2px 0 #B9B8AE; }
+  mark.clue{ background:rgba(255,213,48,.55); color:var(--ink); font-weight:600; padding:0 4px; box-shadow:none; }
+
+  /* certainty scale */
+  .scale{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin:6px 0 0; }
+  .scale .cell{ color:#fff; padding:12px 8px 11px; text-align:center; }
+  .scale .cell:first-child{ border-radius:8px 0 0 8px; }
+  .scale .cell:nth-child(4){ border-radius:0 8px 8px 0; }
+  .scale .cell b{ display:block; font-size:clamp(15px,3.6vw,19px); font-family:'Fraunces',serif; font-weight:600; }
+  .scale .cell span{ display:block; font-size:12px; opacity:.92; margin-top:2px; }
+  .scale .c1{ background:var(--wont); } .scale .c2{ background:var(--mnot); }
+  .scale .c3{ background:var(--might); } .scale .c4{ background:var(--will); }
+  .scale-cap{ display:grid; grid-template-columns:1fr 2fr 1fr; gap:4px; margin-top:6px; font-size:12.5px; font-weight:600; text-align:center; color:var(--ink-soft); }
+  .scale-cap div{ border-top:3px solid var(--rule); padding-top:5px; }
+  .scale-cap .mid{ border-top-color:var(--yellow-deep); color:var(--ink); }
+
+  /* formula */
+  .formula{ display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:6px 0 14px; }
+  .formula .chip{ flex:1 1 120px; border-radius:6px; padding:9px 10px; text-align:center; font-size:14px; line-height:1.3; }
+  .formula .chip small{ display:block; font-size:11.5px; font-weight:500; opacity:.75; margin-top:2px; }
+  .formula .plus{ align-self:center; font-weight:800; color:var(--ink-soft); }
+  .chip.s{ background:#EDEDE8; font-weight:700; }
+  .chip.m{ background:var(--black); color:#fff; font-weight:700; }
+  .chip.m em{ font-style:normal; color:var(--yellow); }
+  .chip.v{ background:rgba(255,213,48,.45); font-weight:700; }
+  .chip.r{ background:var(--paper); border:1.5px solid var(--rule); font-weight:600; }
+
+  .tbl-wrap{ overflow-x:auto; margin:0 0 12px; }
+  table.forms{ width:100%; border-collapse:collapse; font-size:14.5px; min-width:460px; }
+  table.forms th{ text-align:left; background:var(--black); color:#fff; font-weight:600; padding:8px 10px; font-size:13px; }
+  table.forms td{ padding:10px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.forms td:first-child{ font-weight:700; white-space:nowrap; }
+
+  .callout{ border-radius:0 6px 6px 0; padding:12px 16px; font-size:14.5px; margin:12px 0; background:var(--paper); border:1.5px solid var(--rule); border-left:4px solid var(--yellow); }
+  .callout b.t{ display:block; margin-bottom:3px; }
+  .callout.bad{ border-left-color:var(--bad); }
+  .callout.bad .no{ color:var(--bad); font-weight:700; }
+  .callout .yes{ color:var(--good); font-weight:700; }
+  .callout ul{ margin:4px 0 0; padding-left:18px; }
+
+  /* meaning cards + keyword cards */
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .kcard{ border-radius:8px; border:1.5px solid var(--rule); border-top-width:5px; padding:14px 15px 14px; background:#fff; }
+  .kcard.will{ border-top-color:var(--will); } .kcard.wont{ border-top-color:var(--wont); }
+  .kcard.might{ border-top-color:var(--might); } .kcard.mnot{ border-top-color:var(--mnot); }
+  .kcard h4{ margin:0 0 2px; font-family:'Fraunces',serif; font-size:19px; font-weight:600; }
+  .kcard.will h4{ color:var(--will); } .kcard.wont h4{ color:var(--wont); }
+  .kcard.might h4{ color:var(--might); } .kcard.mnot h4{ color:var(--mnot); }
+  .kcard .mean{ font-size:13.5px; font-weight:600; color:var(--ink-soft); margin-bottom:9px; }
+  .kcard .lbl{ font-size:12px; font-weight:700; color:var(--ink-soft); margin:8px 0 5px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:5px; }
+  .chips span{ font-size:13px; padding:3px 9px; border-radius:99px; font-weight:600; }
+  .kcard.will .chips span{ background:var(--will-bg); color:#146A3B; }
+  .kcard.wont .chips span{ background:var(--wont-bg); color:#A22820; }
+  .kcard.might .chips span{ background:var(--might-bg); color:#134E96; }
+  .kcard.mnot .chips span{ background:var(--mnot-bg); color:#6A2D98; }
+  .kcard .eg{ font-size:13.5px; font-style:italic; margin-top:10px; padding-top:9px; border-top:1px dashed var(--rule); line-height:1.7; }
+  .kcard .eg mark{ font-style:normal; }
+
+  /* decision steps */
+  .steps{ list-style:none; margin:0; padding:0; counter-reset:s; }
+  .steps li{ counter-increment:s; position:relative; padding:10px 12px 10px 48px; margin-bottom:8px; background:var(--paper); border-radius:6px; font-size:14.5px; }
+  .steps li::before{ content:counter(s); position:absolute; left:12px; top:9px; width:26px; height:26px; border-radius:50%; background:var(--yellow); font-family:'Fraunces',serif; font-weight:700; text-align:center; line-height:26px; }
+  .pair{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .pair > div{ background:#fff; border-radius:8px; border:1.5px solid var(--rule); padding:11px 13px; font-size:14px; }
+  .pair b{ display:block; margin-bottom:3px; }
+  .explain-end{ height:22px; }
+
+  @media (max-width:620px){
+    .grid2, .pair{ grid-template-columns:1fr; }
+    .scale .cell span{ font-size:11px; }
+    .formula .plus{ display:none; }
+  }
+
+  /* ===== Past tenses additions ===== */
+  :root{ --ps:#1D6FD1; --ps-bg:#E5F0FC; --pc:#8A3FC4; --pc-bg:#F1E8FA; }
+  mark.ps{ background:var(--ps-bg); color:var(--ps); box-shadow:inset 0 -2px 0 var(--ps); }
+  mark.pc{ background:var(--pc-bg); color:var(--pc); box-shadow:inset 0 -2px 0 var(--pc); }
+  mark.aux{ background:rgba(255,213,48,.4); color:var(--ink); box-shadow:inset 0 -2px 0 var(--yellow-deep); }
+  .kcard.ps{ border-top-color:var(--ps); } .kcard.pc{ border-top-color:var(--pc); }
+  .kcard.ps h4{ color:var(--ps); } .kcard.pc h4{ color:var(--pc); }
+  .kcard.ps .chips span{ background:var(--ps-bg); color:#134E96; }
+  .kcard.pc .chips span{ background:var(--pc-bg); color:#6A2D98; }
+  .kcard .think{ font-size:13px; font-weight:700; margin-top:8px; }
+  .kcard.ps .think{ color:var(--ps); } .kcard.pc .think{ color:var(--pc); }
+  .kcard ul{ margin:6px 0 0; padding-left:18px; font-size:14px; }
+  .kcard li{ margin-bottom:4px; }
+  table.forms td:first-child{ white-space:normal; min-width:84px; }
+  table.forms th.ps{ background:var(--ps); } table.forms th.pc{ background:var(--pc); } table.forms th.blank{ background:var(--black); }
+  table.forms .pat{ display:block; font-weight:700; margin-bottom:3px; }
+  table.forms .eg{ display:block; color:var(--ink-soft); font-style:italic; font-size:14px; }
+
+  /* timeline */
+  .timeline{ margin:8px 0 14px; }
+  .tl-track{ position:relative; height:46px; background:var(--pc-bg); border:2px solid var(--pc); border-radius:8px; display:flex; align-items:center; padding:0 14px; color:var(--pc); font-weight:700; font-size:14px; }
+  .tl-track .arrow{ position:absolute; right:-2px; top:50%; width:0; height:0; border-left:12px solid var(--pc); border-top:8px solid transparent; border-bottom:8px solid transparent; transform:translateY(-50%) translateX(100%); }
+  .tl-event{ position:absolute; left:62%; top:-14px; bottom:-14px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .tl-event i{ display:block; width:4px; height:100%; background:var(--ps); border-radius:2px; }
+  .tl-note{ display:flex; justify-content:space-between; font-size:13px; margin-top:20px; font-weight:600; }
+  .tl-note span:first-child{ color:var(--pc); } .tl-note span:last-child{ color:var(--ps); width:38%; text-align:center; }
+  .tl-flag{ position:absolute; left:62%; transform:translateX(-50%); top:-34px; background:var(--ps); color:#fff; font-size:12.5px; font-weight:700; padding:3px 9px; border-radius:99px; white-space:nowrap; }
+
+  .ex-sub{ font-size:13.5px; font-weight:600; color:var(--ink-soft); margin-top:6px; }
+  .g-pre{ font-size:14.5px; font-weight:600; background:var(--paper); border-radius:6px; padding:6px 10px; line-height:1.5; margin-bottom:4px; }
+  table.forms mark{ white-space:normal; }
+  @media (max-width:620px){
+    table.forms{ min-width:0; font-size:12.5px; table-layout:fixed; }
+    table.forms th, table.forms td{ padding:7px 5px; overflow-wrap:break-word; }
+    table.forms td:first-child{ min-width:0; }
+    table.forms mark{ padding:0 2px; }
+  }
+
+  /* inline answer fields */
+  .answer-input{ width:150px; max-width:100%; }.g-hint{ font-style:normal; font-weight:700; color:var(--ink); }
+  .g-item .q{ line-height:2.3; }
+  .g-feedback{ margin-top:2px; }
+  .ex-hint{ font-size:14px; color:var(--ink-soft); margin:0 0 10px; }
+  @media (max-width:620px){
+    .answer-input{ width:130px; }
+    .tl-note span:last-child{ width:45%; }
+  }
+</style>
+</head>
+<body>
+
+<noscript>
+  <div style="background:#D1382F; color:#fff; text-align:center; padding:16px 18px; font-family:'Public Sans', sans-serif; font-size:14px; font-weight:700; line-height:1.5;">
+    ⚠ This page can't check or clear your answers here — it needs to be opened in Safari or Chrome, not a file preview screen.<br>
+    <span style="font-weight:500;">Tap the Share icon and choose "Open in Safari," or ask your teacher for the live link.</span>
+  </div>
+</noscript>
+
+<div class="sheet">
+
+  <div class="masthead">
+    <div class="dot-motif"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="eyebrow-row">
+      <span><span class="brand">Inter Nation</span> · English Practice Sheet</span>
+    </div>
+    <div class="unit-label">GRAMMAR PRACTICE</div>
+    <h1>Present Simple &amp; Present Continuous</h1>
+    <p class="sub">Read the guide, then type the correct form of the word in brackets. Check your answers exercise by exercise. Your progress is saved on this device.</p>
+  </div>
+
+  <div class="progress-bar">
+    <span>Progress</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="score-tally" id="scoreTally">0 / 114</span>
+  </div>
+
+  <div class="explain">
+    <h3>1. The main idea</h3>
+    <div class="grid2">
+      <div class="kcard ps"><h4>Present Simple</h4><div class="mean">Habits, routines and facts</div>
+        <div class="eg" style="border:none;padding:0;margin:0">I <mark class="ps">drink</mark> tea <mark class="clue">every day</mark>.</div>
+        <div class="think">Think: ⟲ again and again</div></div>
+      <div class="kcard pc"><h4>Present Continuous</h4><div class="mean">Happening now or around now</div>
+        <div class="eg" style="border:none;padding:0;margin:0">I <mark class="pc">am drinking</mark> tea <mark class="clue">now</mark>.</div>
+        <div class="think">Think: ⟳ in progress</div></div>
+    </div>
+
+    <h3>2. Key words: how not to confuse them</h3>
+    <p>Look for the <mark class="clue">key words</mark> in the sentence. They tell you which tense to use.</p>
+    <div class="grid2">
+      <div class="kcard ps"><h4>Present Simple</h4><div class="mean">Always / again and again</div>
+        <div class="lbl">Key words</div>
+        <div class="chips"><span>every day</span><span>every morning</span><span>every week</span><span>always</span><span>usually</span><span>normally</span><span>often</span><span>sometimes</span><span>never</span><span>on Mondays</span><span>at weekends</span><span>once a week</span></div>
+        <div class="eg">She <mark class="ps">goes</mark> to school <mark class="clue">every day</mark>.<br>He <mark class="clue">usually</mark> <mark class="ps">drinks</mark> milk.</div></div>
+      <div class="kcard pc"><h4>Present Continuous</h4><div class="mean">At this moment / around now</div>
+        <div class="lbl">Key words</div>
+        <div class="chips"><span>now</span><span>right now</span><span>at the moment</span><span>today</span><span>this week</span><span>this month</span><span>at 5 pm today</span><span>Look!</span><span>Listen!</span><span>Be quiet!</span><span>Hurry up!</span></div>
+        <div class="eg"><mark class="clue">Right now</mark> she <mark class="pc">is reading</mark>.<br><mark class="clue">Look!</mark> It <mark class="pc">is raining</mark>.</div></div>
+    </div>
+    <div class="callout"><b class="t">Same verb, different meaning</b>
+      I <mark class="clue">usually</mark> <mark class="ps">drink</mark> coffee, but <mark class="clue">today</mark> I <mark class="pc">am drinking</mark> tea.<br>
+      My dad <mark class="clue">always</mark> <mark class="ps">drives</mark> to work, but <mark class="clue">this week</mark> he <mark class="pc">is taking</mark> the bus.</div>
+
+    <h3>3. Form</h3>
+    <div class="tbl-wrap"><table class="forms">
+      <tr><th class="blank"></th><th class="ps">Present Simple</th><th class="pc">Present Continuous</th></tr>
+      <tr><td>+ Positive</td>
+        <td><span class="pat">I / you / we / they + verb<br>he / she / it + verb<mark class="aux">-s</mark></span><span class="eg">I <mark class="ps">work</mark>. She <mark class="ps">works</mark>.</span></td>
+        <td><span class="pat">subject + <mark class="aux">am / is / are</mark> + verb-ing</span><span class="eg">I <mark class="pc">am working</mark>. She <mark class="pc">is working</mark>. They <mark class="pc">are working</mark>.</span></td></tr>
+      <tr><td>– Negative</td>
+        <td><span class="pat">I / you / we / they + <mark class="aux">don’t</mark> + verb<br>he / she / it + <mark class="aux">doesn’t</mark> + verb</span><span class="eg">He <mark class="ps">doesn’t work</mark> on Sundays.</span></td>
+        <td><span class="pat">subject + <mark class="aux">am not / isn’t / aren’t</mark> + verb-ing</span><span class="eg">He <mark class="pc">isn’t working</mark> now.</span></td></tr>
+      <tr><td>? Question</td>
+        <td><span class="pat"><mark class="aux">Do / Does</mark> + subject + verb?</span><span class="eg"><mark class="ps">Does</mark> she <mark class="ps">work</mark> here?</span></td>
+        <td><span class="pat"><mark class="aux">Am / Is / Are</mark> + subject + verb-ing?</span><span class="eg"><mark class="pc">Is</mark> she <mark class="pc">working</mark> now?</span></td></tr>
+      <tr><td>Short answers</td>
+        <td><span class="eg">Yes, she <b>does</b>. / No, she <b>doesn’t</b>.</span></td>
+        <td><span class="eg">Yes, she <b>is</b>. / No, she <b>isn’t</b>.</span></td></tr>
+    </table></div>
+    <div class="callout">
+      <b class="t">Wh- questions</b>
+      Add the question word before <i>do / does / am / is / are</i>:<br>
+      <i>What <b>do</b> you <b>do</b>?</i> (= What’s your job?) → <i>I’m a dentist.</i><br>
+      <i>What <b>are</b> you <b>doing</b>?</i> (= now?) → <i>I’m having lunch.</i>
+    </div>
+
+    <h3>4. Spelling rules</h3>
+    <div class="tbl-wrap"><table class="forms">
+      <tr><th class="blank">Rule</th><th class="ps">he / she / it (+ -s)</th><th class="pc">-ing form</th></tr>
+      <tr><td>Most verbs</td><td>work → <mark class="ps">works</mark><br>play → <mark class="ps">plays</mark></td><td>work → <mark class="pc">working</mark><br>play → <mark class="pc">playing</mark></td></tr>
+      <tr><td>Ends in -ch, -sh, -s, -x, -o</td><td>watch → <mark class="ps">watches</mark><br>go → <mark class="ps">goes</mark></td><td>watch → <mark class="pc">watching</mark><br>go → <mark class="pc">going</mark></td></tr>
+      <tr><td>Consonant + -y</td><td>study → <mark class="ps">studies</mark><br>fly → <mark class="ps">flies</mark></td><td>study → <mark class="pc">studying</mark><br>fly → <mark class="pc">flying</mark></td></tr>
+      <tr><td>Ends in -e</td><td>make → <mark class="ps">makes</mark></td><td>make → <mark class="pc">making</mark> (drop -e)</td></tr>
+      <tr><td>One vowel + one consonant</td><td>sit → <mark class="ps">sits</mark></td><td>sit → <mark class="pc">sitting</mark> (double it)<br>run → <mark class="pc">running</mark></td></tr>
+    </table></div>
+    <p style="font-size:13.5px">We don’t double <b>-w</b>, <b>-x</b>, <b>-y</b>: <i>play → playing</i>, <i>fix → fixing</i>.</p>
+
+    <h3>5. Careful! Stative verbs</h3>
+    <div class="callout bad">
+      <b class="t">Stative verbs are NOT used in the present continuous, even with “now”.</b>
+      Common stative verbs: <b>be, know, like, love, want, need, have (= own), understand, prefer, believe</b><br>
+      <span class="yes">✔ I need help right now.</span><br>
+      <span class="no">✘ I am needing help right now.</span>
+    </div>
+
+    <h3>6. Quick check</h3>
+    <ol class="steps">
+      <li>Find the key word. <b>Every day, always, usually, often, never</b> → <mark class="ps">present simple</mark></li>
+      <li><b>Now, right now, at the moment, today, this week, at 5 pm today, Look!, Listen!</b> → <mark class="pc">present continuous</mark></li>
+      <li>Is the verb a <b>state</b> (know, like, need, want)? → <mark class="ps">present simple</mark> only</li>
+      <li>Check the subject: <b>he / she / it</b> → <i>-s</i> or <i>is</i>; <b>I</b> → <i>am</i>; <b>you / we / they</b> → <i>are</i></li>
+    </ol>
+    <div class="explain-end"></div>
+  </div>
+
+  <div id="tasksContainer"></div>
+
+  <div class="summary">
+    <div class="summary-label">Total score</div>
+    <div class="summary-score" id="totalScore">0 / 114</div>
+    <div class="summary-label" id="totalPercent">0% correct</div>
+    <div class="controls">
+      <button class="btn-check" id="checkAllBtn">Check everything</button>
+      <button class="btn-ghost" id="resetAllBtn">Restart</button>
+    </div>
+  </div>
+
+</div>
+
+<footer class="note">Present Simple &amp; Present Continuous — for individual practice. Your answers are saved on this device until you press Restart.<br><span id="saveNote" style="opacity:.8;">If the buttons don’t respond, open this page in Safari or Chrome (Share → Open in Browser) rather than a file preview screen.</span></footer>
+
+<script>
+var TASKS = [{"title": "Exercise 1", "sub": "", "hint": "Write the <b>positive</b> form. Use <b>present simple</b> or <b>present continuous</b>.", "items": [{"q": "Sarah usually _______________ (go) jogging in the morning, but today she _______________ (rest) at home.", "a": [["goes"], ["is resting"]]}, {"q": "They always _______________ (drink) coffee in the morning, but today they _______________ (have) tea.", "a": [["drink"], ["are having"]]}, {"q": "Mr. Brown usually _______________ (drive) to work, but this week he _______________ (take) the bus.", "a": [["drives"], ["is taking"]]}, {"q": "Look! The children _______________ (play) in the park.", "a": [["are playing"]]}, {"q": "My father _______________ (work) in a bank every day.", "a": [["works"]]}, {"q": "I _______________ (study) English at the moment.", "a": [["am studying"]]}, {"q": "Listen! The birds _______________ (sing) in the trees.", "a": [["are singing"]]}, {"q": "Tom and Ali _______________ (walk) to school every day.", "a": [["walk"]]}, {"q": "Be quiet! The baby _______________ (sleep).", "a": [["is sleeping"]]}, {"q": "My mother _______________ (clean) the house every Saturday.", "a": [["cleans"]]}]}, {"title": "Exercise 2", "sub": "", "hint": "Write the <b>negative</b> form. Use <b>present simple</b> or <b>present continuous</b>.", "items": [{"q": "We _______________ (not/eat) fast food every day.", "a": [["don't eat"]]}, {"q": "He _______________ (not/cook) dinner every night.", "a": [["doesn't cook"]]}, {"q": "She _______________ (not/watch) TV at the moment.", "a": [["isn't watching"]]}, {"q": "He _______________ (not/play) football on Sundays.", "a": [["doesn't play"]]}, {"q": "I _______________ (not/listen) to music in class.", "a": [["don't listen"]]}, {"q": "We _______________ (not/play) tennis today. It is raining.", "a": [["aren't playing"]]}, {"q": "He _______________ (not/wear) a coat today. It is hot.", "a": [["isn't wearing"]]}, {"q": "The children _______________ (not/sleep) now. They are playing.", "a": [["aren't sleeping"]]}, {"q": "My cat _______________ (not/like) milk.", "a": [["doesn't like"]]}, {"q": "I _______________ (not/watch) a film at the moment.", "a": [["am not watching", "'m not watching"]]}]}, {"title": "Exercise 3", "sub": "", "hint": "Write the <b>question</b>. Use <b>do / does</b> (present simple) or <b>am / is / are</b> (present continuous).", "items": [{"q": "_______________ (you/like) pizza?", "a": [["Do you like"]]}, {"q": "_______________ (she/study) now?", "a": [["Is she studying"]]}, {"q": "What time _______________ (he/get up) every day?", "a": [["does he get up"]]}, {"q": "Where _______________ (they/go) right now?", "a": [["are they going"]]}, {"q": "_______________ (your mother/work) in a hospital?", "a": [["Does your mother work"]]}, {"q": "What _______________ (you/do) at the moment?", "a": [["are you doing"]]}, {"q": "_______________ (the children/play) in the garden now?", "a": [["Are the children playing"]]}, {"q": "How often _______________ (you/visit) your grandparents?", "a": [["do you visit"]]}, {"q": "Who _______________ (she/talk) to?", "a": [["is she talking"]]}, {"q": "_______________ (Ali/play) football on Fridays?", "a": [["Does Ali play"]]}]}, {"title": "Exercise 4", "sub": "", "hint": "<b>Mixed.</b> Positive, negative or question? Present simple or continuous? Look at the <mark class=\"clue\">key words</mark>.", "items": [{"q": "We _______________ (play) football every Saturday.", "a": [["play"]]}, {"q": "Look! It _______________ (rain).", "a": [["is raining"]]}, {"q": "She always _______________ (brush) her teeth after breakfast.", "a": [["brushes"]]}, {"q": "Right now, I _______________ (not/sit) in the classroom.", "a": [["am not sitting", "'m not sitting"]]}, {"q": "_______________ (your brother/watch) cartoons at the moment?", "a": [["Is your brother watching"]]}, {"q": "They usually _______________ (go) to the park on Sundays.", "a": [["go"]]}, {"q": "The teacher _______________ (talk) to the students now.", "a": [["is talking"]]}, {"q": "Ben never _______________ (eat) fish.", "a": [["eats"]]}, {"q": "At 5 pm today, my sister _______________ (swim) in the pool.", "a": [["is swimming"]]}, {"q": "_______________ (dogs/like) bones?", "a": [["Do dogs like"]]}]}, {"title": "Exercise 5", "sub": "", "hint": "<b>Mixed.</b> Be careful with the <b>spelling</b>: -s / -es / -ies and -ing.", "items": [{"q": "She _______________ (watch) TV every evening.", "a": [["watches"]]}, {"q": "He _______________ (not/study) English on Mondays.", "a": [["doesn't study"]]}, {"q": "_______________ (the boys/run) in the garden now?", "a": [["Are the boys running"]]}, {"q": "My dad _______________ (fix) cars every day.", "a": [["fixes"]]}, {"q": "We _______________ (not/swim) in the sea at the moment.", "a": [["aren't swimming"]]}, {"q": "She _______________ (make) a cake right now.", "a": [["is making"]]}, {"q": "_______________ (the cat/sleep) on the sofa every afternoon?", "a": [["Does the cat sleep"]]}, {"q": "I _______________ (sit) on a bench at the moment.", "a": [["am sitting"]]}, {"q": "The teacher _______________ (go) to school by bus.", "a": [["goes"]]}, {"q": "They _______________ (dance) at the party now.", "a": [["are dancing"]]}]}, {"title": "Exercise 6", "sub": "", "hint": "<b>Mixed.</b> <b>Careful!</b> Stative verbs (know, like, love, want, need, have, understand, prefer, believe) use <b>present simple only</b>, even with <i>now</i>.", "items": [{"q": "I _______________ (know) her name.", "a": [["know"]]}, {"q": "She _______________ (not/want) a new phone.", "a": [["doesn't want"]]}, {"q": "_______________ (you/love) this song?", "a": [["Do you love"]]}, {"q": "He _______________ (have) a car.", "a": [["has"]]}, {"q": "I _______________ (need) help right now.", "a": [["need"]]}, {"q": "They _______________ (not/like) ice cream.", "a": [["don't like"]]}, {"q": "Right now, I _______________ (understand) the lesson.", "a": [["understand"]]}, {"q": "_______________ (your mum/prefer) tea or coffee?", "a": [["Does your mum prefer"]]}, {"q": "I _______________ (be) tired at the moment.", "a": [["am"]]}, {"q": "We _______________ (not/believe) you.", "a": [["don't believe"]]}]}, {"title": "Exercise 7", "sub": "", "hint": "<b>Mixed.</b> Complete the sentences about <b>usually</b> and <b>today</b>.", "items": [{"q": "My brother usually _______________ (play) chess, but today he _______________ (play) football.", "a": [["plays"], ["is playing"]]}, {"q": "Ali usually _______________ (take) the bus, but today he _______________ (not/take) it.", "a": [["takes"], ["isn't taking"]]}, {"q": "We usually _______________ (eat) lunch at school, but today we _______________ (eat) at home.", "a": [["eat"], ["are eating"]]}, {"q": "She often _______________ (wear) a hat, but today she _______________ (not/wear) one.", "a": [["wears"], ["isn't wearing"]]}, {"q": "They usually _______________ (watch) cartoons, but now they _______________ (watch) a film.", "a": [["watch"], ["are watching"]]}, {"q": "I normally _______________ (not/drink) juice, but today I _______________ (drink) it.", "a": [["don't drink"], ["am drinking"]]}, {"q": "My teacher usually _______________ (sit) at her desk, but today she _______________ (stand) by the window.", "a": [["sits"], ["is standing"]]}, {"q": "The shop usually _______________ (open) at 9, but this week it _______________ (open) at 10.", "a": [["opens"], ["is opening"]]}, {"q": "Our cat usually _______________ (not/sleep) in my bed, but today it _______________ (sleep) there.", "a": [["doesn't sleep"], ["is sleeping"]]}, {"q": "Lola usually _______________ (cook) dinner, but tonight her brother _______________ (cook).", "a": [["cooks"], ["is cooking"]]}]}, {"title": "Exercise 8", "sub": "", "hint": "<b>Mixed.</b> Find the <mark class=\"clue\">time expression</mark> and choose the correct tense.", "items": [{"q": "At 5 pm today, I _______________ (wait) for the bus.", "a": [["am waiting"]]}, {"q": "My grandfather _______________ (not/walk) in the park every morning.", "a": [["doesn't walk"]]}, {"q": "_______________ (you/learn) about animals this week?", "a": [["Are you learning"]]}, {"q": "She _______________ (visit) her aunt on Sundays.", "a": [["visits"]]}, {"q": "At the moment, the baby _______________ (cry).", "a": [["is crying"]]}, {"q": "Today it _______________ (not/snow) in the mountains.", "a": [["isn't snowing"]]}, {"q": "Bakers _______________ (get up) very early every day.", "a": [["get up"]]}, {"q": "_______________ (Lisa/talk) on the phone right now?", "a": [["Is Lisa talking"]]}, {"q": "The shop _______________ (close) at 6 pm every evening.", "a": [["closes"]]}, {"q": "This month, he _______________ (work) in a hospital.", "a": [["is working"]]}]}, {"title": "Exercise 9", "sub": "", "hint": "<b>Mixed review.</b> Present simple or present continuous?", "items": [{"q": "The sun _______________ (rise) in the east.", "a": [["rises"]]}, {"q": "Hurry up! The bus _______________ (come).", "a": [["is coming"]]}, {"q": "My parents _______________ (not/drive) to work. They take the bus.", "a": [["don't drive"]]}, {"q": "What _______________ (he/do) every Sunday?", "a": [["does he do"]]}, {"q": "Look at that boy! He _______________ (ride) a horse.", "a": [["is riding"]]}, {"q": "Water _______________ (not/boil) at 50 degrees.", "a": [["doesn't boil"]]}, {"q": "Be quiet! I _______________ (study) for my exam.", "a": [["am studying"]]}, {"q": "_______________ (your school/start) at 8:30 every day?", "a": [["Does your school start"]]}, {"q": "_______________ (you/read) a book at the moment?", "a": [["Are you reading"]]}, {"q": "She never _______________ (eat) breakfast, but today she _______________ (eat) a big one.", "a": [["eats"], ["is eating"]]}]}, {"title": "Exercise 10", "sub": "", "hint": "<b>Final review.</b> Present simple or present continuous?", "items": [{"q": "My uncle _______________ (live) in Samarkand.", "a": [["lives"]]}, {"q": "Don't call him now. He _______________ (sleep).", "a": [["is sleeping"]]}, {"q": "We _______________ (not/have) English lessons on Fridays.", "a": [["don't have"]]}, {"q": "Where _______________ (your sister/work)?", "a": [["does your sister work"]]}, {"q": "Look! They _______________ (carry) a big box.", "a": [["are carrying"]]}, {"q": "I _______________ (not/understand) this word.", "a": [["don't understand"]]}, {"q": "_______________ (it/snow) outside now?", "a": [["Is it snowing"]]}, {"q": "Birds _______________ (fly) south in winter.", "a": [["fly"]]}, {"q": "Mum _______________ (cook) lunch in the kitchen at the moment.", "a": [["is cooking"]]}, {"q": "He _______________ (not/study) today because he is ill.", "a": [["isn't studying"]]}]}];
+
+(function(){
+  var container = document.getElementById('tasksContainer');
+  var TOTAL = 0;
+  TASKS.forEach(function(t){ t.items.forEach(function(it){ TOTAL += it.a.length; }); });
+  var KEY = 'present-simple-continuous-progress-v2';
+
+  var state = { a: {}, c: {} };   // a: answers {"t-i-g": text}, c: checked items {"t-i": 1}
+  var storageOK = true;
+  function load(){
+    try { var raw = window.localStorage.getItem(KEY); if (raw) { var s = JSON.parse(raw); if (s && s.a && s.c) state = s; } }
+    catch (e) { storageOK = false; }
+  }
+  function save(){
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { storageOK = false; showStorageNote(); }
+  }
+  function wipe(){ state = { a: {}, c: {} }; try { window.localStorage.removeItem(KEY); } catch (e) {} }
+  function showStorageNote(){
+    var n = document.getElementById('saveNote');
+    if (n) n.innerHTML = '⚠ This browser is not letting the page save your progress (private mode?). Your answers will be lost if you close or reload the page.';
+  }
+
+  function norm(s){
+    s = (s || '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.,!?]+$/, '');
+    s = s.replace(/\bdid not\b/g, "didn't").replace(/\bwas not\b/g, "wasn't").replace(/\bwere not\b/g, "weren't").replace(/\bdo not\b/g, "don't").replace(/\bdoes not\b/g, "doesn't").replace(/\bis not\b/g, "isn't").replace(/\bare not\b/g, "aren't");
+    return s;
+  }
+  function gapOK(t, i, g){
+    var v = norm(state.a[t + '-' + i + '-' + g]);
+    if (!v) return false;
+    return TASKS[t].items[i].a[g].some(function(x){ return norm(x) === v; });
+  }
+  function displayAns(it){
+    return it.a.map(function(alts){ return alts.join(' / '); }).join(' … ');
+  }
+
+  /* ---------- build ---------- */
+  TASKS.forEach(function(task, tIdx){
+    var section = document.createElement('section');
+    section.className = 'block';
+    var count = 0; task.items.forEach(function(it){ count += it.a.length; });
+    var head = document.createElement('div');
+    head.className = 'block-head';
+    head.innerHTML = '<div><h2>' + task.title + '</h2></div><span class="block-count">' + count + ' answers</span>';
+    section.appendChild(head);
+    var hint = document.createElement('p');
+    hint.className = 'ex-hint';
+    hint.innerHTML = task.hint;
+    section.appendChild(hint);
+
+    task.items.forEach(function(it, iIdx){
+      var wrap = document.createElement('div');
+      wrap.className = 'g-item';
+      wrap.id = 'item-' + tIdx + '-' + iIdx;
+      if (it.pre) {
+        var pre = document.createElement('div'); pre.className = 'g-pre'; pre.textContent = it.pre; wrap.appendChild(pre);
+      }
+      var q = document.createElement('span');
+      q.className = 'q';
+      var num = document.createElement('span');
+      num.className = 'g-num'; num.textContent = (iIdx + 1);
+      q.appendChild(num);
+      var parts = it.q.split(/_{3,}/);
+      parts.forEach(function(part, pIdx){
+        // split off a following "(verb)" hint so it can be styled
+        var m = (pIdx > 0) ? part.match(/^(\s*)(\([^)]*\))(.*)$/s) : null;
+        if (m) {
+          var h = document.createElement('span'); h.className = 'g-hint'; h.textContent = m[2]; q.appendChild(h);
+          q.appendChild(document.createTextNode(m[3]));
+        } else {
+          q.appendChild(document.createTextNode(part));
+        }
+        if (pIdx < parts.length - 1) {
+          var inp = document.createElement('input');
+          inp.type = 'text'; inp.className = 'answer-input';
+          inp.setAttribute('data-t', tIdx); inp.setAttribute('data-i', iIdx); inp.setAttribute('data-g', pIdx);
+          inp.setAttribute('autocomplete', 'off'); inp.setAttribute('autocapitalize', 'none');
+          inp.setAttribute('autocorrect', 'off'); inp.setAttribute('spellcheck', 'false');
+          inp.setAttribute('aria-label', 'Answer ' + (iIdx + 1) + (parts.length > 2 ? ', gap ' + (pIdx + 1) : ''));
+          q.appendChild(inp);
+        }
+      });
+      wrap.appendChild(q);
+      var fb = document.createElement('span');
+      fb.className = 'g-feedback'; fb.id = 'fb-' + tIdx + '-' + iIdx;
+      wrap.appendChild(fb);
+      section.appendChild(wrap);
+    });
+
+    var controls = document.createElement('div');
+    controls.className = 'controls';
+    controls.innerHTML = '<button class="btn-check" data-check="' + tIdx + '">Check ' + task.title + '</button>' +
+                         '<button class="btn-ghost" data-reset="' + tIdx + '">Clear section</button>';
+    section.appendChild(controls);
+    container.appendChild(section);
+  });
+
+  /* ---------- helpers ---------- */
+  function inputs(t, i){ return document.querySelectorAll('#item-' + t + '-' + i + ' .answer-input'); }
+
+  function paintInputs(t, i){
+    inputs(t, i).forEach(function(inp){
+      var g = inp.getAttribute('data-g');
+      var v = state.a[t + '-' + i + '-' + g];
+      if (v !== undefined && inp.value !== v) inp.value = v;
+      if (v === undefined) inp.value = '';
+    });
+  }
+  function clearMarks(t, i){
+    inputs(t, i).forEach(function(inp){ inp.classList.remove('correct', 'incorrect'); });
+    var fb = document.getElementById('fb-' + t + '-' + i);
+    fb.textContent = ''; fb.className = 'g-feedback';
+  }
+  function markItem(t, i){
+    var it = TASKS[t].items[i];
+    clearMarks(t, i);
+    var any = false, allOK = true;
+    inputs(t, i).forEach(function(inp){
+      var g = parseInt(inp.getAttribute('data-g'), 10);
+      var v = state.a[t + '-' + i + '-' + g];
+      if (v && v.trim()) any = true;
+      var ok = gapOK(t, i, g);
+      if (!ok) allOK = false;
+      inp.classList.add(ok ? 'correct' : 'incorrect');
+    });
+    var fb = document.getElementById('fb-' + t + '-' + i);
+    if (allOK) { fb.textContent = 'Correct.'; fb.className = 'g-feedback correct'; }
+    else { fb.innerHTML = 'Not quite — correct answer: <strong>' + displayAns(it) + '</strong>'; fb.className = 'g-feedback incorrect'; }
+    return true;
+  }
+  function checkTask(t){
+    TASKS[t].items.forEach(function(it, i){
+      var anyText = false;
+      it.a.forEach(function(_, g){ if ((state.a[t + '-' + i + '-' + g] || '').trim()) anyText = true; });
+      if (anyText) { markItem(t, i); state.c[t + '-' + i] = 1; }
+    });
+    save();
+  }
+  function updateScore(){
+    var total = 0;
+    TASKS.forEach(function(task, t){ task.items.forEach(function(it, i){ it.a.forEach(function(_, g){ if (gapOK(t, i, g)) total++; }); }); });
+    document.getElementById('scoreTally').textContent = total + ' / ' + TOTAL;
+    document.getElementById('totalScore').textContent = total + ' / ' + TOTAL;
+    document.getElementById('progressFill').style.width = (total / TOTAL * 100) + '%';
+    document.getElementById('totalPercent').textContent = Math.round(total / TOTAL * 100) + '% correct';
+  }
+  function repaintAll(){
+    TASKS.forEach(function(task, t){
+      task.items.forEach(function(_, i){
+        paintInputs(t, i);
+        if (state.c[t + '-' + i]) markItem(t, i); else clearMarks(t, i);
+      });
+    });
+    updateScore();
+  }
+
+  /* ---------- events ---------- */
+  container.addEventListener('input', function(e){
+    var inp = e.target.closest('.answer-input');
+    if (!inp) return;
+    var t = parseInt(inp.getAttribute('data-t'), 10), i = parseInt(inp.getAttribute('data-i'), 10), g = parseInt(inp.getAttribute('data-g'), 10);
+    state.a[t + '-' + i + '-' + g] = inp.value;
+    delete state.c[t + '-' + i];
+    clearMarks(t, i);
+    save();
+    updateScore();
+  });
+  container.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' || !e.target.classList.contains('answer-input')) return;
+    e.preventDefault();
+    var all = Array.prototype.slice.call(container.querySelectorAll('.answer-input'));
+    var n = all[all.indexOf(e.target) + 1];
+    if (n) n.focus(); else e.target.blur();
+  });
+  container.addEventListener('click', function(e){
+    var checkBtn = e.target.closest('[data-check]');
+    if (checkBtn) { checkTask(parseInt(checkBtn.getAttribute('data-check'), 10)); updateScore(); return; }
+    var resetBtn = e.target.closest('[data-reset]');
+    if (resetBtn) {
+      var t = parseInt(resetBtn.getAttribute('data-reset'), 10);
+      TASKS[t].items.forEach(function(it, i){
+        it.a.forEach(function(_, g){ delete state.a[t + '-' + i + '-' + g]; });
+        delete state.c[t + '-' + i];
+        paintInputs(t, i); clearMarks(t, i);
+      });
+      save(); updateScore();
+    }
+  });
+  document.getElementById('checkAllBtn').addEventListener('click', function(){
+    TASKS.forEach(function(_, t){ checkTask(t); });
+    updateScore();
+    document.getElementById('tasksContainer').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  var restartBtn = document.getElementById('resetAllBtn'), restartTimer = null;
+  restartBtn.addEventListener('click', function(){
+    if (!restartBtn.getAttribute('data-armed')) {
+      restartBtn.setAttribute('data-armed', '1');
+      restartBtn.textContent = 'Tap again to erase everything';
+      restartTimer = setTimeout(disarm, 4000);
+      return;
+    }
+    disarm(); wipe(); repaintAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  function disarm(){ clearTimeout(restartTimer); restartBtn.removeAttribute('data-armed'); restartBtn.textContent = 'Restart'; }
+
+  load();
+  if (!storageOK) showStorageNote();
+  repaintAll();
+})();
+
+</script>
+
+</body>
+</html>

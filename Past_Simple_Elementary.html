@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Past Simple — Positive, Negative &amp; Questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#141416; --black-soft:#232327;
+    --yellow:#FFD530; --yellow-deep:#E7BC12;
+    --white:#FFFFFF; --paper:#F6F6F3; --panel:#FFFFFF;
+    --ink:#1B1B1D; --ink-soft:#5B5C60; --rule:#E4E3DC;
+    --good:#1E8F52; --good-bg:#E6F5EB;
+    --bad:#D1382F; --bad-bg:#FBEAE8;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Public Sans', sans-serif; line-height:1.55; font-size:16px;
+    padding: clamp(16px,4vw,48px) clamp(12px,3vw,20px) 80px;
+    -webkit-text-size-adjust:100%;
+  }
+  .sheet{ max-width:780px; margin:0 auto; background:var(--panel); border-radius:6px; overflow:hidden; box-shadow: 0 1px 0 rgba(20,20,22,.04), 0 24px 48px -30px rgba(20,20,22,.35); }
+
+  .masthead{ background:var(--black); color:var(--white); padding: clamp(24px,5vw,40px) clamp(20px,5vw,44px) clamp(20px,4vw,26px); position:relative; overflow:hidden; }
+  .dot-motif{ position:absolute; top:20px; right:24px; display:grid; grid-template-columns: repeat(3,7px); gap:6px; opacity:.9; }
+  .dot-motif span{ width:7px; height:7px; border-radius:50%; background:var(--yellow); }
+  .dot-motif span:nth-child(5){ background:var(--white); }
+  .eyebrow-row{ display:flex; justify-content:space-between; align-items:baseline; font-size:12.5px; color:rgba(255,255,255,.6); margin-bottom:14px; padding-right:50px; }
+  .eyebrow-row .brand{ color:var(--yellow); font-weight:600; }
+  .unit-label{ display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.08em; color:var(--black); background:var(--yellow); padding:5px 11px; border-radius:3px; margin-bottom:14px; }
+  h1{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(24px,6vw,36px); line-height:1.1; margin:0 0 8px; letter-spacing:-.01em; color:var(--white); }
+  .sub{ font-size:clamp(13.5px,3vw,15px); color:rgba(255,255,255,.72); margin:0; max-width:56ch; }
+
+  .progress-bar{ position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:14px; padding:12px clamp(16px,5vw,44px); background:var(--black-soft); border-bottom:2px solid var(--yellow); font-size:12.5px; color:rgba(255,255,255,.65); }
+  .progress-track{ flex:1; height:6px; background:rgba(255,255,255,.16); border-radius:3px; overflow:hidden; }
+  .progress-fill{ height:100%; width:0%; background:var(--yellow); transition:width .35s ease; }
+  .score-tally{ font-variant-numeric:tabular-nums; color:var(--white); font-weight:700; white-space:nowrap; font-size:13px; }
+
+  .rule-box{ margin: clamp(18px,4vw,28px) clamp(18px,5vw,44px) 0; background:var(--paper); border:1.5px solid var(--rule); border-left:4px solid var(--yellow); border-radius:0 6px 6px 0; padding: 18px 20px; font-size:14.5px; }
+  .rule-box h3{ font-family:'Fraunces',serif; font-size:17px; margin:0 0 10px; }
+  .rule-box .ex{ color:var(--ink-soft); font-style:italic; margin:4px 0 10px 0; }
+  .rule-box .form-line{ font-weight:700; margin:6px 0 14px; }
+  .rule-box .note-line{ margin-top:14px; font-size:13.5px; color:var(--ink-soft); }
+
+  section.block{ padding: clamp(20px,5vw,30px) clamp(18px,5vw,44px); border-bottom:1px solid var(--rule); }
+  section.block:last-of-type{ border-bottom:none; }
+  .block-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:14px; }
+  h2{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(18px,4vw,21px); margin:0; position:relative; padding-bottom:8px; }
+  h2::after{ content:""; position:absolute; left:0; bottom:0; width:34px; height:4px; background:var(--yellow); border-radius:2px; }
+  .block-count{ font-size:12.5px; color:var(--ink-soft); white-space:nowrap; padding-bottom:10px; }
+
+  .g-item{ padding:12px 0; border-bottom:1px dashed var(--rule); font-size:15.5px; line-height:2; }
+  .g-item:last-child{ border-bottom:none; }
+  .g-num{ font-family:'Fraunces',serif; color:var(--ink); background:var(--yellow); display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; font-size:13px; font-weight:700; margin-right:8px; vertical-align:middle; }
+  .g-hint{ color:var(--ink-soft); font-style:italic; font-size:13px; margin:0 2px; }
+  .answer-input{ border:1.5px solid var(--rule); background:var(--white); border-radius:5px; padding:7px 9px; font-family:inherit; font-size:15px; color:var(--ink); transition:border-color .15s, background .15s, box-shadow .15s; max-width:160px; width:140px; display:inline-block; margin:0 3px; text-align:center; }
+  .answer-input:focus{ outline:none; border-color:var(--black); box-shadow:0 0 0 3px rgba(255,213,48,.45); }
+  .answer-input.correct{ border-color:var(--good); background:var(--good-bg); }
+  .answer-input.incorrect{ border-color:var(--bad); background:var(--bad-bg); }
+  .g-feedback{ display:block; font-size:12.5px; margin-top:4px; color:var(--ink-soft); }
+  .g-feedback.correct{ color:var(--good); }
+  .g-feedback.incorrect{ color:var(--bad); }
+  .g-feedback strong{ color:var(--ink); font-weight:600; }
+
+  .controls{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  button{ font-family:'Public Sans',sans-serif; font-size:14px; font-weight:700; border-radius:5px; padding:12px 20px; cursor:pointer; border:1.5px solid transparent; transition:transform .08s, opacity .15s, background .15s; min-height:44px; }
+  button:active{ transform:translateY(1px); }
+  .btn-check{ background:var(--yellow); color:var(--black); }
+  .btn-check:hover{ background:var(--yellow-deep); }
+  .btn-ghost{ background:transparent; color:var(--ink-soft); border-color:var(--rule); }
+  .btn-ghost:hover{ color:var(--ink); border-color:var(--ink-soft); }
+
+  .summary{ padding: clamp(26px,5vw,34px) clamp(18px,5vw,44px) clamp(30px,6vw,44px); text-align:center; background:var(--black); color:var(--white); }
+  .summary-score{ font-family:'Fraunces',serif; font-size:clamp(34px,8vw,46px); font-weight:600; margin:6px 0 4px; color:var(--yellow); }
+  .summary-label{ color:rgba(255,255,255,.6); font-size:13px; margin-bottom:20px; }
+  .summary .controls{ justify-content:center; }
+  .summary .btn-ghost{ color:rgba(255,255,255,.7); border-color:rgba(255,255,255,.28); }
+  .summary .btn-ghost:hover{ color:var(--white); border-color:var(--white); }
+
+
+  .g-item .q{ display:block; }
+  .gap{ display:inline-block; min-width:70px; padding:0 6px; margin:0 3px; text-align:center; border-bottom:2px solid var(--ink); font-weight:700; line-height:1.4; }
+  .gap.filled{ background:rgba(255,213,48,.35); border-radius:3px 3px 0 0; }
+  .gap.correct{ border-color:var(--good); background:var(--good-bg); color:var(--good); }
+  .gap.incorrect{ border-color:var(--bad); background:var(--bad-bg); color:var(--bad); }
+  .opts{ display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+  button.opt{ background:var(--white); color:var(--ink); border:1.5px solid var(--rule); border-radius:5px; padding:8px 14px; font-size:14.5px; font-weight:600; min-height:44px; line-height:1.2; }
+  button.opt:hover{ border-color:var(--ink-soft); }
+  button.opt.selected{ background:var(--yellow); border-color:var(--black); color:var(--black); }
+  button.opt.correct{ background:var(--good-bg); border-color:var(--good); color:var(--good); }
+  button.opt.incorrect{ background:var(--bad-bg); border-color:var(--bad); color:var(--bad); }
+  @media (max-width:620px){ .opts button.opt{ flex:1 1 auto; } }
+
+  footer.note{ max-width:780px; margin:18px auto 0; font-size:12px; color:var(--ink-soft); text-align:center; padding:0 20px; }
+
+  @media (max-width:620px){
+    .controls{ flex-direction:column; }
+    .controls button{ width:100%; }
+    .answer-input{ width:110px; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+
+  /* ===== Explanation section ===== */
+  :root{
+    --will:#1E8F52; --will-bg:#E6F5EB;
+    --wont:#D1382F; --wont-bg:#FBEAE8;
+    --might:#1D6FD1; --might-bg:#E5F0FC;
+    --mnot:#8A3FC4; --mnot-bg:#F1E8FA;
+  }
+  .explain{ padding: clamp(20px,4vw,30px) clamp(18px,5vw,44px) 6px; border-bottom:1px solid var(--rule); }
+  .explain h3{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(18px,4vw,20px); margin:30px 0 12px; position:relative; padding-bottom:8px; }
+  .explain h3::after{ content:""; position:absolute; left:0; bottom:0; width:34px; height:4px; background:var(--yellow); border-radius:2px; }
+  .explain h3:first-of-type{ margin-top:0; }
+  .explain p{ margin:0 0 10px; font-size:15px; }
+  .explain .lead{ font-size:15.5px; }
+
+  mark{ background:none; padding:1px 7px; border-radius:4px; font-weight:700; white-space:nowrap; }
+  mark.will{ background:var(--will-bg); color:var(--will); box-shadow:inset 0 -2px 0 var(--will); }
+  mark.wont{ background:var(--wont-bg); color:var(--wont); box-shadow:inset 0 -2px 0 var(--wont); }
+  mark.might{ background:var(--might-bg); color:var(--might); box-shadow:inset 0 -2px 0 var(--might); }
+  mark.mnot{ background:var(--mnot-bg); color:var(--mnot); box-shadow:inset 0 -2px 0 var(--mnot); }
+  mark.verb{ background:rgba(255,213,48,.4); color:var(--ink); box-shadow:inset 0 -2px 0 var(--yellow-deep); }
+  mark.subj{ background:#EDEDE8; color:var(--ink); box-shadow:inset 0 -2px 0 #B9B8AE; }
+  mark.clue{ background:rgba(255,213,48,.55); color:var(--ink); font-weight:600; padding:0 4px; box-shadow:none; }
+
+  /* certainty scale */
+  .scale{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin:6px 0 0; }
+  .scale .cell{ color:#fff; padding:12px 8px 11px; text-align:center; }
+  .scale .cell:first-child{ border-radius:8px 0 0 8px; }
+  .scale .cell:nth-child(4){ border-radius:0 8px 8px 0; }
+  .scale .cell b{ display:block; font-size:clamp(15px,3.6vw,19px); font-family:'Fraunces',serif; font-weight:600; }
+  .scale .cell span{ display:block; font-size:12px; opacity:.92; margin-top:2px; }
+  .scale .c1{ background:var(--wont); } .scale .c2{ background:var(--mnot); }
+  .scale .c3{ background:var(--might); } .scale .c4{ background:var(--will); }
+  .scale-cap{ display:grid; grid-template-columns:1fr 2fr 1fr; gap:4px; margin-top:6px; font-size:12.5px; font-weight:600; text-align:center; color:var(--ink-soft); }
+  .scale-cap div{ border-top:3px solid var(--rule); padding-top:5px; }
+  .scale-cap .mid{ border-top-color:var(--yellow-deep); color:var(--ink); }
+
+  /* formula */
+  .formula{ display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:6px 0 14px; }
+  .formula .chip{ flex:1 1 120px; border-radius:6px; padding:9px 10px; text-align:center; font-size:14px; line-height:1.3; }
+  .formula .chip small{ display:block; font-size:11.5px; font-weight:500; opacity:.75; margin-top:2px; }
+  .formula .plus{ align-self:center; font-weight:800; color:var(--ink-soft); }
+  .chip.s{ background:#EDEDE8; font-weight:700; }
+  .chip.m{ background:var(--black); color:#fff; font-weight:700; }
+  .chip.m em{ font-style:normal; color:var(--yellow); }
+  .chip.v{ background:rgba(255,213,48,.45); font-weight:700; }
+  .chip.r{ background:var(--paper); border:1.5px solid var(--rule); font-weight:600; }
+
+  .tbl-wrap{ overflow-x:auto; margin:0 0 12px; }
+  table.forms{ width:100%; border-collapse:collapse; font-size:14.5px; min-width:460px; }
+  table.forms th{ text-align:left; background:var(--black); color:#fff; font-weight:600; padding:8px 10px; font-size:13px; }
+  table.forms td{ padding:10px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.forms td:first-child{ font-weight:700; white-space:nowrap; }
+
+  .callout{ border-radius:0 6px 6px 0; padding:12px 16px; font-size:14.5px; margin:12px 0; background:var(--paper); border:1.5px solid var(--rule); border-left:4px solid var(--yellow); }
+  .callout b.t{ display:block; margin-bottom:3px; }
+  .callout.bad{ border-left-color:var(--bad); }
+  .callout.bad .no{ color:var(--bad); font-weight:700; }
+  .callout .yes{ color:var(--good); font-weight:700; }
+  .callout ul{ margin:4px 0 0; padding-left:18px; }
+
+  /* meaning cards + keyword cards */
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .kcard{ border-radius:8px; border:1.5px solid var(--rule); border-top-width:5px; padding:14px 15px 14px; background:#fff; }
+  .kcard.will{ border-top-color:var(--will); } .kcard.wont{ border-top-color:var(--wont); }
+  .kcard.might{ border-top-color:var(--might); } .kcard.mnot{ border-top-color:var(--mnot); }
+  .kcard h4{ margin:0 0 2px; font-family:'Fraunces',serif; font-size:19px; font-weight:600; }
+  .kcard.will h4{ color:var(--will); } .kcard.wont h4{ color:var(--wont); }
+  .kcard.might h4{ color:var(--might); } .kcard.mnot h4{ color:var(--mnot); }
+  .kcard .mean{ font-size:13.5px; font-weight:600; color:var(--ink-soft); margin-bottom:9px; }
+  .kcard .lbl{ font-size:12px; font-weight:700; color:var(--ink-soft); margin:8px 0 5px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:5px; }
+  .chips span{ font-size:13px; padding:3px 9px; border-radius:99px; font-weight:600; }
+  .kcard.will .chips span{ background:var(--will-bg); color:#146A3B; }
+  .kcard.wont .chips span{ background:var(--wont-bg); color:#A22820; }
+  .kcard.might .chips span{ background:var(--might-bg); color:#134E96; }
+  .kcard.mnot .chips span{ background:var(--mnot-bg); color:#6A2D98; }
+  .kcard .eg{ font-size:13.5px; font-style:italic; margin-top:10px; padding-top:9px; border-top:1px dashed var(--rule); line-height:1.7; }
+  .kcard .eg mark{ font-style:normal; }
+
+  /* decision steps */
+  .steps{ list-style:none; margin:0; padding:0; counter-reset:s; }
+  .steps li{ counter-increment:s; position:relative; padding:10px 12px 10px 48px; margin-bottom:8px; background:var(--paper); border-radius:6px; font-size:14.5px; }
+  .steps li::before{ content:counter(s); position:absolute; left:12px; top:9px; width:26px; height:26px; border-radius:50%; background:var(--yellow); font-family:'Fraunces',serif; font-weight:700; text-align:center; line-height:26px; }
+  .pair{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .pair > div{ background:#fff; border-radius:8px; border:1.5px solid var(--rule); padding:11px 13px; font-size:14px; }
+  .pair b{ display:block; margin-bottom:3px; }
+  .explain-end{ height:22px; }
+
+  @media (max-width:620px){
+    .grid2, .pair{ grid-template-columns:1fr; }
+    .scale .cell span{ font-size:11px; }
+    .formula .plus{ display:none; }
+  }
+
+  /* ===== Past tenses additions ===== */
+  :root{ --ps:#1D6FD1; --ps-bg:#E5F0FC; --pc:#8A3FC4; --pc-bg:#F1E8FA; }
+  mark.ps{ background:var(--ps-bg); color:var(--ps); box-shadow:inset 0 -2px 0 var(--ps); }
+  mark.pc{ background:var(--pc-bg); color:var(--pc); box-shadow:inset 0 -2px 0 var(--pc); }
+  mark.aux{ background:rgba(255,213,48,.4); color:var(--ink); box-shadow:inset 0 -2px 0 var(--yellow-deep); }
+  .kcard.ps{ border-top-color:var(--ps); } .kcard.pc{ border-top-color:var(--pc); }
+  .kcard.ps h4{ color:var(--ps); } .kcard.pc h4{ color:var(--pc); }
+  .kcard.ps .chips span{ background:var(--ps-bg); color:#134E96; }
+  .kcard.pc .chips span{ background:var(--pc-bg); color:#6A2D98; }
+  .kcard .think{ font-size:13px; font-weight:700; margin-top:8px; }
+  .kcard.ps .think{ color:var(--ps); } .kcard.pc .think{ color:var(--pc); }
+  .kcard ul{ margin:6px 0 0; padding-left:18px; font-size:14px; }
+  .kcard li{ margin-bottom:4px; }
+  table.forms td:first-child{ white-space:normal; min-width:84px; }
+  table.forms th.ps{ background:var(--ps); } table.forms th.pc{ background:var(--pc); } table.forms th.blank{ background:var(--black); }
+  table.forms .pat{ display:block; font-weight:700; margin-bottom:3px; }
+  table.forms .eg{ display:block; color:var(--ink-soft); font-style:italic; font-size:14px; }
+
+  /* timeline */
+  .timeline{ margin:8px 0 14px; }
+  .tl-track{ position:relative; height:46px; background:var(--pc-bg); border:2px solid var(--pc); border-radius:8px; display:flex; align-items:center; padding:0 14px; color:var(--pc); font-weight:700; font-size:14px; }
+  .tl-track .arrow{ position:absolute; right:-2px; top:50%; width:0; height:0; border-left:12px solid var(--pc); border-top:8px solid transparent; border-bottom:8px solid transparent; transform:translateY(-50%) translateX(100%); }
+  .tl-event{ position:absolute; left:62%; top:-14px; bottom:-14px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .tl-event i{ display:block; width:4px; height:100%; background:var(--ps); border-radius:2px; }
+  .tl-note{ display:flex; justify-content:space-between; font-size:13px; margin-top:20px; font-weight:600; }
+  .tl-note span:first-child{ color:var(--pc); } .tl-note span:last-child{ color:var(--ps); width:38%; text-align:center; }
+  .tl-flag{ position:absolute; left:62%; transform:translateX(-50%); top:-34px; background:var(--ps); color:#fff; font-size:12.5px; font-weight:700; padding:3px 9px; border-radius:99px; white-space:nowrap; }
+
+  .ex-sub{ font-size:13.5px; font-weight:600; color:var(--ink-soft); margin-top:6px; }
+  .g-pre{ font-size:14.5px; font-weight:600; background:var(--paper); border-radius:6px; padding:6px 10px; line-height:1.5; margin-bottom:4px; }
+  table.forms mark{ white-space:normal; }
+  @media (max-width:620px){
+    table.forms{ min-width:0; font-size:12.5px; table-layout:fixed; }
+    table.forms th, table.forms td{ padding:7px 5px; overflow-wrap:break-word; }
+    table.forms td:first-child{ min-width:0; }
+    table.forms mark{ padding:0 2px; }
+  }
+
+  /* inline answer fields */
+  .answer-input{ width:150px; max-width:100%; }.g-hint{ font-style:normal; font-weight:700; color:var(--ink); }
+  .g-item .q{ line-height:2.3; }
+  .g-feedback{ margin-top:2px; }
+  .ex-hint{ font-size:14px; color:var(--ink-soft); margin:0 0 10px; }
+  @media (max-width:620px){
+    .answer-input{ width:130px; }
+    .tl-note span:last-child{ width:45%; }
+  }
+
+  .tabbar{ position:sticky; top:0; z-index:6; background:var(--black-soft); border-bottom:3px solid var(--yellow); }
+  .tabs{ display:flex; }
+  button.tab{ flex:1; background:transparent; color:rgba(255,255,255,.72); border:0; border-radius:0; padding:10px 6px; font-size:14px; line-height:1.25; min-height:52px; }
+  button.tab small{ display:block; font-size:11.5px; font-weight:600; opacity:.8; font-variant-numeric:tabular-nums; }
+  button.tab:hover{ color:#fff; }
+  button.tab.active{ background:var(--yellow); color:var(--black); }
+  .tabprog{ height:4px; background:rgba(255,255,255,.16); }
+  .tabprog div{ height:100%; width:0; background:var(--yellow); transition:width .35s; }
+  .page{ display:none; } .page.active{ display:block; }
+  .vgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:6px 14px; margin:6px 0 14px; font-size:14px; }
+  .vgrid div{ padding:5px 8px; background:var(--paper); border-radius:5px; }
+  .bank{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; padding:10px 12px; border:1.5px solid var(--ink); border-radius:6px; justify-content:center; }
+  .bank span, .bank button.bk{ font-weight:700; padding:2px 10px; background:rgba(255,213,48,.45); border-radius:99px; font-size:14px; }
+  .bank button.bk{ border:1.5px solid transparent; min-height:36px; color:var(--ink); cursor:pointer; font-family:inherit; }
+  .bank button.bk:hover{ border-color:var(--black); }
+  .bank button.bk.used{ text-decoration:line-through; text-decoration-thickness:2px; opacity:.45; background:var(--rule); }
+  .red{ color:#E4472E; }
+  .exw{ color:#E4472E; font-weight:700; text-decoration:line-through; text-decoration-thickness:2px; margin:0 2px; }
+  .bank button.bk.inl, button.bk.inl{ background:none; color:#E4472E; padding:0 3px; min-height:0; border:0; border-bottom:2px solid transparent; border-radius:0; font-size:inherit; font-weight:700; cursor:pointer; font-family:inherit; }
+  button.bk.inl:hover{ border-bottom-color:#E4472E; }
+  button.bk.inl.used{ text-decoration:line-through; text-decoration-thickness:2px; opacity:.5; background:none; }
+  .picknote{ display:block; margin-top:6px; font-size:13.5px; font-weight:500; }
+  .ex-intro{ font-size:14.5px; margin:0 0 10px; }
+  .g-post{ display:block; font-size:15px; color:var(--ink-soft); margin:2px 0 0 30px; }
+  .answer-input.full{ display:block; width:100%; max-width:100%; margin:6px 0 0; text-align:left; padding:9px 11px; }
+  .g-item .q-text{ font-weight:600; }
+  .g-hint{ font-style:normal; font-weight:700; color:var(--ink); }
+  .answer-input{ width:175px; max-width:100%; }
+  .block-head h2{ margin:0; }
+  .tbl-wrap{ overflow-x:auto; margin:0 0 12px; }
+  @media (max-width:620px){ .answer-input{ width:155px; } button.tab{ font-size:12.5px; padding:8px 2px; } }
+  .ex-hint mark{ white-space:normal; }
+
+  @media (max-width:620px){ table.forms{ min-width:0; font-size:12.5px; } table.forms th, table.forms td{ padding:7px 5px; } table.forms td:first-child{ min-width:0; } table.forms mark{ white-space:normal; padding:0 2px; } }
+</style>
+</head>
+<body>
+<noscript><div style="background:#D1382F; color:#fff; text-align:center; padding:16px 18px; font-family:'Public Sans', sans-serif; font-size:14px; font-weight:700; line-height:1.5;">⚠ This page can't check or clear your answers here — it needs to be opened in Safari or Chrome, not a file preview screen.<br><span style="font-weight:500;">Tap the Share icon and choose "Open in Safari," or ask your teacher for the live link.</span></div></noscript>
+<div class="sheet">
+  <div class="masthead">
+    <div class="dot-motif"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="eyebrow-row"><span><span class="brand">Inter Nation</span> · English Practice Sheet</span></div>
+    <div class="unit-label">GRAMMAR PRACTICE</div>
+    <h1>Past Simple</h1>
+    <p class="sub">Three pages: positive, negative and questions. Read the guide first, then do the exercises and check your answers. Your progress is saved on this device.</p>
+  </div>
+  <div class="tabbar" id="tabbar"><div class="tabs"><button class="tab active" data-tab="0">1 · Positive<small id="tabscore0">0 / 55</small></button><button class="tab" data-tab="1">2 · Negative<small id="tabscore1">0 / 60</small></button><button class="tab" data-tab="2">3 · Questions<small id="tabscore2">0 / 40</small></button></div><div class="tabprog"><div id="tabFill"></div></div></div>
+<div class="page active" id="page0">
+  <div class="explain">
+    <h3>1. The main idea</h3>
+    <p>We use the <b>past simple</b> to talk about <b>finished actions or states in the past</b>. The form is the same for all persons (I, you, he, she, it, we, they).</p>
+    <div class="grid2">
+      <div class="kcard ps"><h4>Regular verbs</h4><div class="mean">verb + <b>-ed</b></div>
+        <div class="eg" style="border:none;padding:0;margin:0">play → <mark class="ps">played</mark><br>post → <mark class="ps">posted</mark></div></div>
+      <div class="kcard pc"><h4>Irregular verbs</h4><div class="mean">a different form: learn them!</div>
+        <div class="eg" style="border:none;padding:0;margin:0">go → <mark class="pc">went</mark><br>eat → <mark class="pc">ate</mark></div></div>
+    </div>
+
+    <h3>2. Past simple: regular verbs</h3>
+    <div class="callout"><b class="t">Examples</b><ul>
+      <li>He <mark class="ps">played</mark> football when he was at school.</li>
+      <li>She <mark class="ps">lived</mark> in Vietnam ten years ago.</li>
+      <li>I sometimes <mark class="ps">studied</mark> all night at university.</li>
+      <li>They <mark class="ps">stopped</mark> for coffee at a small restaurant.</li>
+      <li>We <mark class="ps">listened</mark> to the radio last night.</li></ul></div>
+    <div class="tbl-wrap"><table class="forms">
+      <tr><th class="blank">Positive (+)</th><th class="ps"></th><th class="ps"></th></tr>
+      <tr><td>I<br>You<br>He / She / It<br>We<br>They</td><td><b><mark class="ps">worked</mark></b></td><td>yesterday.</td></tr>
+    </table></div>
+    <div class="tbl-wrap"><table class="forms">
+      <tr><th class="blank">Spelling rule</th><th class="ps">Example</th></tr>
+      <tr><td>Most verbs: add <b>-ed</b></td><td>post → <mark class="ps">posted</mark><br>play → <mark class="ps">played</mark></td></tr>
+      <tr><td>Verbs that end in <b>-e</b>: add <b>-d</b></td><td>move → <mark class="ps">moved</mark><br>live → <mark class="ps">lived</mark></td></tr>
+      <tr><td>Consonant + <b>-y</b>: delete -y, add <b>-ied</b></td><td>marry → <mark class="ps">married</mark><br>study → <mark class="ps">studied</mark></td></tr>
+      <tr><td>One vowel + one consonant: <b>double</b> the consonant, add -ed</td><td>stop → <mark class="ps">stopped</mark><br>plan → <mark class="ps">planned</mark></td></tr>
+      <tr><td>Two-syllable verbs: double only when the <b>last syllable is stressed</b></td><td>pre<u>fer</u> → <mark class="ps">preferred</mark><br>(but <u>an</u>swer → <mark class="ps">answered</mark>)</td></tr>
+    </table></div>
+    <div class="callout"><b class="t">Use</b>
+      We use the past simple for finished actions or states: <i>She <mark class="ps">finished</mark> work at 7 p.m.</i><br>
+      We often say <b>when</b> the action happened: <i>I <mark class="ps">returned</mark> your book <mark class="clue">yesterday afternoon</mark>. They <mark class="ps">moved</mark> to Egypt <mark class="clue">in 2005</mark>.</i></div>
+
+    <h3>3. Past simple: irregular verbs</h3>
+    <p>Irregular verbs are <b>not</b> formed by adding <i>-ed</i>. There are no general rules, so we need to learn them.</p>
+    <div class="callout"><b class="t">Examples</b><ul>
+      <li>I <mark class="pc">came</mark> home at seven thirty last night.</li>
+      <li>You <mark class="pc">did</mark> the housework very quickly yesterday.</li>
+      <li>She <mark class="pc">made</mark> dinner for ten people last Saturday.</li>
+      <li>He <mark class="pc">ate</mark> a lot at lunchtime.</li>
+      <li>We <mark class="pc">drove</mark> to Germany in 2012.</li></ul></div>
+    <div class="tbl-wrap"><table class="forms">
+      <tr><th class="blank"></th><th class="blank">Example 1</th><th class="blank">Example 2</th><th class="blank">Example 3</th></tr>
+      <tr><td>Regular</td><td>walk → <mark class="ps">walked</mark></td><td>plan → <mark class="ps">planned</mark></td><td>move → <mark class="ps">moved</mark></td></tr>
+      <tr><td>Irregular</td><td>go → <mark class="pc">went</mark></td><td>eat → <mark class="pc">ate</mark></td><td>write → <mark class="pc">wrote</mark></td></tr>
+    </table></div>
+    <div class="callout"><b class="t">Use</b> We use the past simple to talk about finished actions and states in the past: <i>He <mark class="pc">left</mark> the house <mark class="clue">an hour ago</mark>. I <mark class="pc">had</mark> Salsa lessons <mark class="clue">last year</mark>.</i></div>
+    <p><b>Common irregular verbs</b></p>
+    <div class="vgrid"><div>be → <mark class="ps">was / were</mark></div><div>begin → <mark class="ps">began</mark></div><div>bring → <mark class="ps">brought</mark></div><div>buy → <mark class="ps">bought</mark></div><div>come → <mark class="ps">came</mark></div><div>do → <mark class="ps">did</mark></div><div>drink → <mark class="ps">drank</mark></div><div>drive → <mark class="ps">drove</mark></div><div>eat → <mark class="ps">ate</mark></div><div>fall → <mark class="ps">fell</mark></div><div>feel → <mark class="ps">felt</mark></div><div>find → <mark class="ps">found</mark></div><div>forget → <mark class="ps">forgot</mark></div><div>get → <mark class="ps">got</mark></div><div>give → <mark class="ps">gave</mark></div><div>go → <mark class="ps">went</mark></div><div>have → <mark class="ps">had</mark></div><div>hear → <mark class="ps">heard</mark></div><div>know → <mark class="ps">knew</mark></div><div>leave → <mark class="ps">left</mark></div><div>lose → <mark class="ps">lost</mark></div><div>make → <mark class="ps">made</mark></div><div>meet → <mark class="ps">met</mark></div><div>put → <mark class="ps">put</mark></div><div>read → <mark class="ps">read</mark></div><div>run → <mark class="ps">ran</mark></div><div>say → <mark class="ps">said</mark></div><div>see → <mark class="ps">saw</mark></div><div>sell → <mark class="ps">sold</mark></div><div>sing → <mark class="ps">sang</mark></div><div>sit → <mark class="ps">sat</mark></div><div>sleep → <mark class="ps">slept</mark></div><div>speak → <mark class="ps">spoke</mark></div><div>swim → <mark class="ps">swam</mark></div><div>take → <mark class="ps">took</mark></div><div>tell → <mark class="ps">told</mark></div><div>think → <mark class="ps">thought</mark></div><div>understand → <mark class="ps">understood</mark></div><div>wake → <mark class="ps">woke</mark></div><div>wear → <mark class="ps">wore</mark></div><div>write → <mark class="ps">wrote</mark></div></div>
+
+    <h3>4. Time words for the past simple</h3>
+    <div class="grid2">
+      <div class="kcard ps"><h4>Time words</h4><div class="lbl">Key words</div>
+        <div class="chips"><span>yesterday</span><span>last night</span><span>last week</span><span>last year</span><span>last winter</span><span>last Friday</span></div></div>
+      <div class="kcard pc"><h4>More time words</h4><div class="lbl">Key words</div>
+        <div class="chips"><span>ten minutes ago</span><span>an hour ago</span><span>in 1999</span><span>in July</span><span>for three days</span><span>when I was a child</span></div></div>
+    </div>
+
+    <h3>5. Quick check</h3>
+    <ol class="steps">
+      <li>Is it a <b>finished</b> action in the past? Look for a time word. → <mark class="ps">past simple</mark></li>
+      <li>Is the verb <b>regular</b>? → add <b>-ed / -d / -ied</b> or double the consonant</li>
+      <li>Is the verb <b>irregular</b>? → use the special form (go → went)</li>
+      <li>The form is the <b>same for all persons</b>: I went, he went, they went</li>
+    </ol>
+    <div class="explain-end"></div>
+  </div>
+  <div id="tasks0"></div>
+  <div class="summary">
+    <div class="summary-label">Score: page 1</div>
+    <div class="summary-score" id="pageScore0">0 / 55</div>
+    <div class="summary-label" id="pagePct0">0% correct</div>
+    <div class="controls"><button class="btn-check" data-checkpage="0">Check whole page</button><button class="btn-ghost" data-resetpage="0">Restart page</button></div>
+  </div>
+</div>
+<div class="page" id="page1">
+  <div class="explain">
+    <h3>1. The main idea</h3>
+    <p>To make the <b>past simple negative</b> we use <b>didn’t</b> + the verb in its <b>basic form</b> (infinitive without <i>to</i>).</p>
+    <div class="formula">
+      <div class="chip s">subject<small>I / you / he / she / it / we / they</small></div><div class="plus">+</div>
+      <div class="chip m"><em>didn’t</em><small>did not</small></div><div class="plus">+</div>
+      <div class="chip v">base verb<small>go, play, eat, have…</small></div><div class="plus">+</div>
+      <div class="chip r">rest of the sentence</div>
+    </div>
+    <div class="callout"><b class="t">Examples</b><ul>
+      <li>I <mark class="wont">didn’t drive</mark> to Bristol at the weekend.</li>
+      <li>The lesson <mark class="wont">didn’t finish</mark> at three o’clock.</li>
+      <li>We <mark class="wont">didn’t write</mark> lots of emails yesterday.</li></ul></div>
+
+    <h3>2. Positive → negative</h3>
+    <div class="tbl-wrap"><table class="forms">
+      <tr><th class="ps">Positive (+)</th><th class="blank" style="background:var(--wont)">Negative (–)</th></tr>
+      <tr><td style="white-space:normal">I <mark class="ps">felt</mark> sad when I left home.</td><td>I <mark class="wont">didn’t feel</mark> sad when I left home.</td></tr>
+      <tr><td style="white-space:normal">She <mark class="ps">walked</mark> at the age of nine months.</td><td>She <mark class="wont">didn’t walk</mark> at the age of nine months.</td></tr>
+      <tr><td style="white-space:normal">The match <mark class="ps">started</mark> at 7 p.m.</td><td>The match <mark class="wont">didn’t start</mark> at 7 p.m.</td></tr>
+      <tr><td style="white-space:normal">We <mark class="ps">went</mark> to work yesterday.</td><td>We <mark class="wont">didn’t go</mark> to work yesterday.</td></tr>
+      <tr><td style="white-space:normal">They <mark class="ps">had</mark> a happy life.</td><td>They <mark class="wont">didn’t have</mark> a happy life.</td></tr>
+    </table></div>
+    <p>We usually use the <b>contracted form</b> (<i>didn’t</i>), but we sometimes use the full form (<i>did not</i>) in formal writing.</p>
+
+    <h3>3. Careful!</h3>
+    <div class="callout bad"><b class="t">The negative is formed in the same way for regular and irregular verbs.</b>
+      After <i>didn’t</i> the verb does <b>not</b> change. It is always the base verb.<br>
+      <span class="yes">✔ I didn’t play tennis yesterday.</span><br>
+      <span class="yes">✔ I didn’t eat yesterday.</span><br>
+      <span class="no">✘ I didn’t ate yesterday.</span><br>
+      <span class="no">✘ I didn’t played tennis.</span></div>
+    <div class="grid2">
+      <div class="kcard ps"><h4>Positive</h4><div class="mean">the verb changes</div><div class="eg" style="border:none;padding:0;margin:0">went, ate, played, had</div></div>
+      <div class="kcard wont"><h4>Negative</h4><div class="mean">didn’t + base verb</div><div class="eg" style="border:none;padding:0;margin:0">didn’t go, didn’t eat, didn’t play, didn’t have</div></div>
+    </div>
+
+    <h3>4. Quick check</h3>
+    <ol class="steps">
+      <li>Write the subject: <b>I, you, he, she, it, we, they</b></li>
+      <li>Add <b>didn’t</b> (it is the same for all persons)</li>
+      <li>Write the verb in its <b>basic form</b>: <i>go, not went</i></li>
+      <li>Check: is there only <b>one</b> past form in the sentence? <i>didn’t</i> shows the past.</li>
+    </ol>
+    <div class="explain-end"></div>
+  </div>
+  <div id="tasks1"></div>
+  <div class="summary">
+    <div class="summary-label">Score: page 2</div>
+    <div class="summary-score" id="pageScore1">0 / 60</div>
+    <div class="summary-label" id="pagePct1">0% correct</div>
+    <div class="controls"><button class="btn-check" data-checkpage="1">Check whole page</button><button class="btn-ghost" data-resetpage="1">Restart page</button></div>
+  </div>
+</div>
+<div class="page" id="page2">
+  <div class="explain">
+    <h3>1. Yes/No questions</h3>
+    <p>We form past simple <i>yes/no</i> questions with <b>Did</b> + subject + base verb (infinitive without <i>to</i>).</p>
+    <div class="formula">
+      <div class="chip m"><em>Did</em></div><div class="plus">+</div>
+      <div class="chip s">subject<small>you, she, they…</small></div><div class="plus">+</div>
+      <div class="chip v">base verb<small>meet, enjoy, go…</small></div><div class="plus">+</div>
+      <div class="chip r">…?</div>
+    </div>
+    <div class="callout"><b class="t">Examples</b>
+      <b>A</b> <mark class="aux">Did</mark> you <mark class="ps">meet</mark> any local people?<br><b>B</b> Yes, we <b>did</b>.<br>
+      <b>A</b> <mark class="aux">Did</mark> she <mark class="ps">enjoy</mark> her last holiday?<br><b>B</b> No, she <b>didn’t</b>.</div>
+
+    <h3>2. Short answers</h3>
+    <p>When we answer <i>yes/no</i> questions, we usually use <b>short answers</b> with <i>did</i> or <i>didn’t</i>. We don’t use the full verb.</p>
+    <div class="tbl-wrap"><table class="forms">
+      <tr><th class="ps">Yes, …</th><th class="blank" style="background:var(--wont)">No, …</th></tr>
+      <tr><td style="white-space:normal">Yes, I <b>did</b>.<br>Yes, you / we / they <b>did</b>.<br>Yes, he / she / it <b>did</b>.</td><td>No, I <b>didn’t</b>.<br>No, you / we / they <b>didn’t</b>.<br>No, he / she / it <b>didn’t</b>.</td></tr>
+    </table></div>
+    <div class="callout bad">
+      <b>A</b> Did you swim in the sea? &nbsp; <b>B</b> <span class="yes">Yes, I did.</span> <span class="no">✘ Yes, I swam.</span><br>
+      <b>A</b> Did he visit the whole island? &nbsp; <b>B</b> <span class="yes">No, he didn’t.</span> <span class="no">✘ No, he didn’t visit.</span></div>
+    <div class="callout"><b class="t">Tip</b> We can also answer with just <i>yes</i> or <i>no</i>: <i>Did you go on a tour? Yes. / Did you see the temple? No.</i></div>
+
+    <h3>3. Wh- questions</h3>
+    <p>We form <i>Wh-</i> questions with a <b>question word</b> + <b>did</b> + subject + base verb.</p>
+    <div class="formula">
+      <div class="chip r">question word<small>What, Where, When…</small></div><div class="plus">+</div>
+      <div class="chip m"><em>did</em></div><div class="plus">+</div>
+      <div class="chip s">subject</div><div class="plus">+</div>
+      <div class="chip v">base verb</div>
+    </div>
+    <div class="callout"><b class="t">Examples</b>
+      <b>A</b> Why <mark class="aux">did</mark> they <mark class="ps">take</mark> the train? <b>B</b> Because it was cheaper.<br>
+      <b>A</b> How far <mark class="aux">did</mark> we <mark class="ps">walk</mark>? <b>B</b> Six kilometres.<br>
+      <b>A</b> What <mark class="aux">did</mark> you <mark class="ps">do</mark> there? <b>B</b> I went sightseeing.<br>
+      <b>A</b> When <mark class="aux">did</mark> she <mark class="ps">get</mark> back? <b>B</b> At about three o’clock.<br>
+      <b>A</b> How many museums <mark class="aux">did</mark> we <mark class="ps">visit</mark>? <b>B</b> Nine.<br>
+      <b>A</b> What time <mark class="aux">did</mark> he <mark class="ps">leave</mark>? <b>B</b> At about ten thirty.</div>
+    <div class="kcard ps"><h4>Question words</h4><div class="chips">
+      <span>What</span><span>Where</span><span>When</span><span>Who</span><span>Why</span><span>How</span><span>How many</span><span>How far</span><span>What time</span></div></div>
+
+    <h3>4. Careful!</h3>
+    <div class="callout bad"><b class="t">After did we use the base verb.</b>
+      <span class="yes">✔ Did you go to the park?</span><br>
+      <span class="no">✘ Did you went to the park?</span></div>
+
+    <h3>5. Quick check</h3>
+    <ol class="steps">
+      <li>Start with <b>Did</b> (yes/no) or <b>question word + did</b> (Wh-)</li>
+      <li>Then the <b>subject</b>: you, she, the children…</li>
+      <li>Then the <b>base verb</b>: <i>go, not went</i></li>
+      <li>Short answer: <b>Yes, … did. / No, … didn’t.</b></li>
+    </ol>
+    <div class="explain-end"></div>
+  </div>
+  <div id="tasks2"></div>
+  <div class="summary">
+    <div class="summary-label">Score: page 3</div>
+    <div class="summary-score" id="pageScore2">0 / 40</div>
+    <div class="summary-label" id="pagePct2">0% correct</div>
+    <div class="controls"><button class="btn-check" data-checkpage="2">Check whole page</button><button class="btn-ghost" data-resetpage="2">Restart page</button></div>
+  </div>
+</div>
+
+</div>
+<footer class="note">Past Simple — for individual practice. Your answers are saved on this device until you press Restart.<br><span id="saveNote" style="opacity:.8;">If the buttons don’t respond, open this page in Safari or Chrome (Share → Open in Browser) rather than a file preview screen.</span></footer>
+<script>
+var PAGES = [{"tasks": [{"title": "Exercise 1", "hint": "Write the <b>past simple</b> of the <b>regular</b> verb in (brackets). Check the spelling: -ed, -d, -ied or double consonant.", "items": [{"q": "Daisy _______________ (listen) to the radio last night.", "a": [["listened"]]}, {"q": "We _______________ (live) in London ten years ago.", "a": [["lived"]]}, {"q": "She _______________ (study) all night for the exam.", "a": [["studied"]]}, {"q": "The bus _______________ (stop) at the station.", "a": [["stopped"]]}, {"q": "I _______________ (play) football with my friends yesterday.", "a": [["played"]]}, {"q": "They _______________ (move) to Egypt in 2005.", "a": [["moved"]]}, {"q": "He _______________ (marry) his best friend in 2015.", "a": [["married"]]}, {"q": "The lesson _______________ (finish) at three o’clock.", "a": [["finished"]]}, {"q": "My mother _______________ (cook) dinner for ten people last Saturday.", "a": [["cooked"]]}, {"q": "We _______________ (plan) a party last week.", "a": [["planned"]]}]}, {"title": "Exercise 2", "hint": "Complete the text with the <b>past simple</b> form of the <b>irregular</b> verb in (brackets).", "items": [{"q": "Daisy _______________ (bring) some chocolates to the birthday party.", "a": [["brought"]]}, {"q": "I _______________ (hear) a new song on the radio.", "a": [["heard"]]}, {"q": "Peter _______________ (read) three books last week.", "a": [["read"]]}, {"q": "The Smiths _______________ (speak) Italian to the waitress.", "a": [["spoke"]]}, {"q": "Peter _______________ (understand) during the class.", "a": [["understood"]]}, {"q": "My mother _______________ (forget) to buy some milk.", "a": [["forgot"]]}, {"q": "Susan _______________ (have) a baby in August.", "a": [["had"]]}, {"q": "We _______________ (lose) our keys last Friday.", "a": [["lost"]]}, {"q": "They _______________ (swim) 500 m yesterday afternoon.", "a": [["swam"]]}, {"q": "I _______________ (give) my mother a CD for her birthday.", "a": [["gave"]]}]}, {"title": "Exercise 3", "hint": "<b>Regular or irregular?</b> Write the past simple of the verb in (brackets).", "items": [{"q": "Our teacher _______________ (write) a long email yesterday.", "a": [["wrote"]]}, {"q": "The children _______________ (jump) in the water.", "a": [["jumped"]]}, {"q": "We _______________ (see) a big elephant at the zoo.", "a": [["saw"]]}, {"q": "I _______________ (wash) my hands before lunch.", "a": [["washed"]]}, {"q": "Dad _______________ (buy) a new car last month.", "a": [["bought"]]}, {"q": "The film _______________ (start) at eight o’clock.", "a": [["started"]]}, {"q": "She _______________ (cry) because she lost her toy.", "a": [["cried"]]}, {"q": "They _______________ (take) a lot of photos in Paris.", "a": [["took"]]}, {"q": "My friend _______________ (visit) me two days ago.", "a": [["visited"]]}, {"q": "He _______________ (drink) a glass of milk and _______________ (go) to bed.", "a": [["drank"], ["went"]]}]}, {"title": "Exercise 4", "hint": "Complete the text about a weekend with the <b>past simple</b>.", "items": [{"q": "Last Saturday, I _______________ (wake) up at seven o’clock.", "a": [["woke"]]}, {"q": "I _______________ (have) breakfast with my family.", "a": [["had"]]}, {"q": "After breakfast, I _______________ (clean) my room.", "a": [["cleaned"]]}, {"q": "Then my brother and I _______________ (go) to the park.", "a": [["went"]]}, {"q": "We _______________ (play) football for two hours.", "a": [["played"]]}, {"q": "At noon, we _______________ (buy) an ice cream.", "a": [["bought"]]}, {"q": "In the afternoon, I _______________ (visit) my grandmother.", "a": [["visited"]]}, {"q": "She _______________ (make) a delicious cake.", "a": [["made"]]}, {"q": "We _______________ (talk) and _______________ (laugh) a lot.", "a": [["talked"], ["laughed"]]}, {"q": "In the evening, I _______________ (watch) a film and _______________ (sleep) early.", "a": [["watched"], ["slept"]]}], "intro": "<b>My weekend</b>"}, {"title": "Exercise 5", "hint": "<b>Review.</b> Write the past simple of the verb in (brackets).", "items": [{"q": "The baby _______________ (try) to stand up.", "a": [["tried"]]}, {"q": "He _______________ (sit) on the sofa and _______________ (read) the newspaper.", "a": [["sat"], ["read"]]}, {"q": "My sister _______________ (carry) a heavy bag.", "a": [["carried"]]}, {"q": "We _______________ (sing) a song at the party.", "a": [["sang"]]}, {"q": "The shop _______________ (open) at nine o’clock.", "a": [["opened"]]}, {"q": "I _______________ (put) my keys on the table.", "a": [["put"]]}, {"q": "They _______________ (run) to the bus stop.", "a": [["ran"]]}, {"q": "She _______________ (drop) her phone and _______________ (pick) it up.", "a": [["dropped"], ["picked"]]}, {"q": "Our dog _______________ (sleep) under the tree.", "a": [["slept"]]}, {"q": "We _______________ (get) to school at eight o’clock.", "a": [["got"]]}]}]}, {"tasks": [{"title": "Exercise 1", "hint": "Complete the conversation with the <b class=\"red\">PAST SIMPLE</b> in <b class=\"red\">NEGATIVE</b> form using the given verbs: {bank}<br><span class=\"picknote\">Tap a verb to put it in the next gap. It is crossed out when used (tap it again to take it back). Then add <b>didn’t</b> before the verb.</span>", "items": [{"q": "Sara: “I _______________ my grandmother because she was ill.”", "a": [["didn't visit"]]}, {"q": "Dan: “So you _______________ dinner for her?”", "a": [["didn't cook"]]}, {"q": "Sara: “No. And I _______________ my clothes.”", "a": [["didn't wash"]]}, {"q": "Dan: “It was sunny! You _______________ your bike in the park?”", "a": [["didn't ride"]]}, {"q": "Sara: “No, I _______________ even my books. Silly me!”", "a": [["didn't open"]]}], "bank": ["wash", "open", "visit", "ride", "cook"], "caret": "start", "intro": "<i>Ex: It was late, so he <u>didn’t clean</u> his room.</i>", "inline": true, "exword": "clean"}, {"title": "Exercise 2", "hint": "Complete the conversation with the <b>past simple negative</b>, using the verbs in the box. Use each verb once.<br><span class=\"picknote\">Tap a verb to put it in the next gap. It is crossed out when used (tap it again to take it back). Then add <b>didn’t</b> before the verb.</span>", "items": [{"q": "Mia: “Hi Ben! I _______________ to school yesterday because I was ill.”", "a": [["didn't go"]]}, {"q": "Mia: “I felt very sick, so I _______________ anything all morning.”", "a": [["didn't eat"]]}, {"q": "Ben: “Poor you! So you _______________ TV all day?”", "a": [["didn't watch"]]}, {"q": "Mia: “No, I _______________ any games on my phone either.”", "a": [["didn't play"]]}, {"q": "Ben: “And you _______________ any medicine?”", "a": [["didn't buy"]]}], "bank": ["go", "eat", "watch", "play", "buy"], "caret": "start"}, {"title": "Exercise 3", "hint": "Complete the sentences with the verbs in the box with the <b>PAST SIMPLE NEGATIVE</b> form. Use each verb once.<br><span class=\"picknote\">Tap a verb to put it in the next gap. It is crossed out when used (tap it again to take it back). Then add <b>didn’t</b> before the verb.</span>", "items": [{"q": "I _______________ at the restaurant on time because of the traffic jam.", "a": [["didn't arrive"]]}, {"q": "Emily _______________ the game yesterday; her team didn’t play well.", "a": [["didn't win"]]}, {"q": "We _______________ breakfast at home; we went to a café instead.", "a": [["didn't eat"]]}, {"q": "I _______________ a new shirt on Sunday because I already have too many.", "a": [["didn't buy"]]}, {"q": "Ben _______________ the party early because it was fun.", "a": [["didn't leave"]]}, {"q": "We _______________ our grandparents about the surprise visit; we wanted to keep it a secret.", "a": [["didn't tell"]]}, {"q": "My friend _______________ me with the chemistry homework because I understood it.", "a": [["didn't help"]]}, {"q": "Amalia _______________ her keys yesterday; she cannot enter her house.", "a": [["didn't find"]]}, {"q": "I _______________ my teacher’s questions, so I was nervous.", "a": [["didn't understand"]]}, {"q": "Robin _______________ a letter yesterday; he is going to do it after school.", "a": [["didn't write"]]}], "bank": ["arrive", "understand", "find", "win", "eat", "buy", "write", "leave", "tell", "help"], "caret": "start"}, {"title": "Exercise 4", "hint": "Complete the conversation with the <b>past simple negative</b>, using the verbs in the box. Use each verb once.<br><span class=\"picknote\">Tap a verb to put it in the next gap. It is crossed out when used (tap it again to take it back). Then add <b>didn’t</b> before the verb.</span>", "items": [{"q": "Dan _______________ to school on Sunday.", "a": [["didn't go"]]}, {"q": "We _______________ a party last week.", "a": [["didn't have"]]}, {"q": "I _______________ a letter to my friend.", "a": [["didn't write"]]}, {"q": "She _______________ her homework yesterday.", "a": [["didn't do"]]}, {"q": "They _______________ breakfast this morning.", "a": [["didn't eat"]]}], "bank": ["go", "have", "write", "do", "eat"], "caret": "start", "intro": "Example: It was Saturday, so he <u>didn’t work</u>."}, {"title": "Exercise 5", "hint": "Complete the sentences with the verbs in the box with the <b>PAST SIMPLE NEGATIVE</b> form. Use each verb once.<br><span class=\"picknote\">Tap a verb to put it in the next gap. It is crossed out when used (tap it again to take it back). Then add <b>didn’t</b> before the verb.</span>", "items": [{"q": "I _______________ my umbrella to school, so I got wet.", "a": [["didn't bring"]]}, {"q": "Anna _______________ to the party because she was ill.", "a": [["didn't come"]]}, {"q": "We _______________ coffee at breakfast; we drank tea.", "a": [["didn't drink"]]}, {"q": "Tom _______________ his keys, so he opened the door easily.", "a": [["didn't forget"]]}, {"q": "My uncle _______________ me a present because he was very busy.", "a": [["didn't give"]]}, {"q": "I _______________ my friends at the cinema; they stayed at home.", "a": [["didn't meet"]]}, {"q": "The boys _______________ football because it was raining.", "a": [["didn't play"]]}, {"q": "She _______________ to the bus stop, so she missed the bus.", "a": [["didn't run"]]}, {"q": "We _______________ any animals in the forest.", "a": [["didn't see"]]}, {"q": "The baby _______________ well last night, so we were tired.", "a": [["didn't sleep"]]}], "bank": ["sleep", "give", "see", "bring", "run", "forget", "come", "drink", "play", "meet"], "caret": "start"}, {"title": "Exercise 6", "hint": "Complete the text about a holiday with the <b class=\"red\">PAST SIMPLE</b> in <b class=\"red\">NEGATIVE</b> form using the given verbs: {bank}<br><span class=\"picknote\">Tap a verb to put it in the next gap. It is crossed out when used (tap it again to take it back). Then add <b>didn’t</b> before the verb.</span>", "items": [{"q": "We _______________ any souvenirs.", "a": [["didn't buy"]]}, {"q": "I _______________ in the sea because it was cold.", "a": [["didn't swim"]]}, {"q": "My dad _______________ many photos.", "a": [["didn't take"]]}, {"q": "We _______________ to the museum.", "a": [["didn't go"]]}, {"q": "My mum _______________ any postcards.", "a": [["didn't send"]]}], "bank": ["swim", "send", "go", "buy", "take"], "caret": "start", "intro": "<i>Ex: We <u>didn’t stay</u> in a big hotel.</i>", "inline": true, "exword": "stay"}, {"title": "Exercise 7", "hint": "Complete the sentences with the verbs in the box with the <b>PAST SIMPLE NEGATIVE</b> form. Use each verb once.<br><span class=\"picknote\">Tap a verb to put it in the next gap. It is crossed out when used (tap it again to take it back). Then add <b>didn’t</b> before the verb.</span>", "items": [{"q": "Lola _______________ a question in class because she was shy.", "a": [["didn't ask"]]}, {"q": "Mum _______________ a cake on Sunday; we bought one.", "a": [["didn't bake"]]}, {"q": "He _______________ me last night, so I was worried.", "a": [["didn't call"]]}, {"q": "They _______________ the windows, so the house was dirty.", "a": [["didn't clean"]]}, {"q": "My dad _______________ dinner yesterday; we ordered pizza.", "a": [["didn't cook"]]}, {"q": "My mother _______________ to work; she took the bus.", "a": [["didn't drive"]]}, {"q": "She _______________ the door because she was afraid.", "a": [["didn't open"]]}, {"q": "We _______________ English in the café; we spoke Uzbek.", "a": [["didn't speak"]]}, {"q": "The bus _______________ at our street, so we walked home.", "a": [["didn't stop"]]}, {"q": "We _______________ for Ben because we were late.", "a": [["didn't wait"]]}], "bank": ["cook", "open", "wait", "ask", "speak", "clean", "bake", "stop", "drive", "call"], "caret": "start"}, {"title": "Exercise 8", "hint": "Complete the sentences with the verbs in the box with the <b>PAST SIMPLE NEGATIVE</b> form. Use each verb once.<br><span class=\"picknote\">Tap a verb to put it in the next gap. It is crossed out when used (tap it again to take it back). Then add <b>didn’t</b> before the verb.</span>", "items": [{"q": "I _______________ the ball, so we lost a point.", "a": [["didn't catch"]]}, {"q": "He _______________ well yesterday, so he stayed in bed.", "a": [["didn't feel"]]}, {"q": "She _______________ a good mark in the test.", "a": [["didn't get"]]}, {"q": "We _______________ the phone ring because of the loud music.", "a": [["didn't hear"]]}, {"q": "They _______________ the secret; they told everybody.", "a": [["didn't keep"]]}, {"q": "Our team _______________ the game; we won 3–0.", "a": [["didn't lose"]]}, {"q": "My sister _______________ dinner last night; Dad cooked.", "a": [["didn't make"]]}, {"q": "I _______________ for the ticket because it was free.", "a": [["didn't pay"]]}, {"q": "We _______________ a taxi to the station; we walked.", "a": [["didn't take"]]}, {"q": "He _______________ a coat because it was a warm day.", "a": [["didn't wear"]]}], "bank": ["make", "wear", "pay", "feel", "lose", "catch", "hear", "take", "keep", "get"], "caret": "start"}]}, {"tasks": [{"title": "Exercise 1", "hint": "Complete the conversation with the past simple <b>Wh- questions</b>. Use each question word from the box once.<br><span class=\"picknote\">Tap a question word to put it in the next gap. It is crossed out when used (tap it again to take it back). Then finish the question with <b>did</b> + subject.</span>", "items": [{"q": "Liam: _______________ go last Saturday?", "a": [["Where did you"]], "post": "Sophie: I visited the park near my house."}, {"q": "Liam: _______________ go there?", "a": [["When did you", "What time did you"]], "post": "Sophie: I went in the morning."}, {"q": "Liam: _______________ do at the park?", "a": [["What did you"]], "post": "Sophie: I had a picnic and played games."}, {"q": "Liam: _______________ go with?", "a": [["Who did you"]], "post": "Sophie: I went with my family."}, {"q": "Liam: _______________ get there?", "a": [["How did you"]], "post": "Sophie: We took a bus."}], "bank": ["Where", "What", "Who", "How", "When"], "caret": "end", "intro": "Example: <i>Where did you go?</i> = Question word + <b>did</b> + you + base verb."}, {"title": "Exercise 2", "hint": "Complete the conversation with the past simple <b>Wh- questions</b>. Use each question word from the box once.<br><span class=\"picknote\">Tap a question word to put it in the next gap. It is crossed out when used (tap it again to take it back). Then finish the question with <b>did</b> + subject.</span>", "items": [{"q": "Noah: _______________ go with on your beach trip?", "a": [["Who did you"]], "post": "Emma: I went with my cousin."}, {"q": "Noah: _______________ get there?", "a": [["How did you"]], "post": "Emma: We drove there in a car."}, {"q": "Noah: _______________ visit for your holiday?", "a": [["Where did you"]], "post": "Emma: I visited a sunny beach on the coast."}, {"q": "Noah: _______________ do at the beach?", "a": [["What did you"]], "post": "Emma: I swam in the ocean and built sandcastles."}, {"q": "Noah: _______________ take your trip?", "a": [["When did you"]], "post": "Emma: I went in July."}], "bank": ["Where", "What", "Who", "How", "When"], "caret": "end", "intro": "Example: <i>Where did you go?</i> = Question word + <b>did</b> + you + base verb."}, {"title": "Exercise 3", "hint": "Complete the conversation with the past simple <b>Wh- questions</b>. Use each question word from the box once.<br><span class=\"picknote\">Tap a question word to put it in the next gap. It is crossed out when used (tap it again to take it back). Then finish the question with <b>did</b> + subject.</span>", "items": [{"q": "Anna: _______________ go last night?", "a": [["Where did you"]], "post": "Ben: I went to Tom’s birthday party."}, {"q": "Anna: _______________ go with?", "a": [["Who did you"]], "post": "Ben: I went with my sister."}, {"q": "Anna: _______________ get there?", "a": [["How did you"]], "post": "Ben: We took a taxi."}, {"q": "Anna: _______________ do at the party?", "a": [["What did you"]], "post": "Ben: We danced and played games."}, {"q": "Anna: _______________ leave the party?", "a": [["When did you", "What time did you"]], "post": "Ben: At eleven o’clock."}], "bank": ["Where", "What", "Who", "How", "When"], "caret": "end", "intro": "Example: <i>Where did you go?</i> = Question word + <b>did</b> + you + base verb."}, {"title": "Exercise 4", "hint": "Complete the conversation with the past simple <b>Wh- questions</b>. Use each question word from the box once.<br><span class=\"picknote\">Tap a question word to put it in the next gap. It is crossed out when used (tap it again to take it back). Then finish the question with <b>did</b> + subject.</span>", "items": [{"q": "Dan: _______________ go on holiday?", "a": [["Where did you"]], "post": "Sara: I went to Italy."}, {"q": "Dan: _______________ go there?", "a": [["When did you"]], "post": "Sara: In July."}, {"q": "Dan: _______________ go with?", "a": [["Who did you"]], "post": "Sara: With my cousins."}, {"q": "Dan: _______________ travel there?", "a": [["How did you"]], "post": "Sara: By plane."}, {"q": "Dan: _______________ eat in Italy?", "a": [["What did you"]], "post": "Sara: Pizza and ice cream every day."}], "bank": ["Where", "What", "Who", "How", "When"], "caret": "end", "intro": "Example: <i>Where did you go?</i> = Question word + <b>did</b> + you + base verb."}, {"title": "Exercise 5", "hint": "Complete the conversation with the past simple <b>Wh- questions</b>. Use each question word from the box once.<br><span class=\"picknote\">Tap a question word to put it in the next gap. It is crossed out when used (tap it again to take it back). Then finish the question with <b>did</b> + subject.</span>", "items": [{"q": "Mum: _______________ get up this morning?", "a": [["When did you", "What time did you"]], "post": "Tim: At seven o’clock."}, {"q": "Mum: _______________ have for breakfast?", "a": [["What did you"]], "post": "Tim: Bread and tea."}, {"q": "Mum: _______________ go to school?", "a": [["How did you"]], "post": "Tim: By bus."}, {"q": "Mum: _______________ meet at the bus stop?", "a": [["Who did you"]], "post": "Tim: My friend Ali."}, {"q": "Mum: _______________ eat lunch?", "a": [["Where did you"]], "post": "Tim: In the school canteen."}], "bank": ["Where", "What", "Who", "How", "When"], "caret": "end", "intro": "Example: <i>Where did you go?</i> = Question word + <b>did</b> + you + base verb."}, {"title": "Exercise 6", "hint": "Complete the conversation with the past simple <b>Wh- questions</b>. Use each question word from the box once.<br><span class=\"picknote\">Tap a question word to put it in the next gap. It is crossed out when used (tap it again to take it back). Then finish the question with <b>did</b> + subject.</span>", "items": [{"q": "Emma: _______________ see last night?", "a": [["What did you"]], "post": "Noah: A funny film."}, {"q": "Emma: _______________ go to the cinema?", "a": [["Where did you"]], "post": "Noah: The new cinema in the centre."}, {"q": "Emma: _______________ go with?", "a": [["Who did you"]], "post": "Noah: My brother."}, {"q": "Emma: _______________ get there?", "a": [["How did you"]], "post": "Noah: We walked."}, {"q": "Emma: _______________ the film start?", "a": [["When did", "What time did"]], "post": "Noah: At seven thirty."}], "bank": ["Where", "What", "Who", "How", "When"], "caret": "end", "intro": "Example: <i>Where did you go?</i> = Question word + <b>did</b> + you + base verb."}, {"title": "Exercise 7", "hint": "Complete the conversation with the past simple <b>Wh- questions</b>. Use each question word from the box once.<br><span class=\"picknote\">Tap a question word to put it in the next gap. It is crossed out when used (tap it again to take it back). Then finish the question with <b>did</b> + subject.</span>", "items": [{"q": "Lisa: _______________ buy that bag?", "a": [["Where did you"]], "post": "Omar: At the new shop in the centre."}, {"q": "Lisa: _______________ buy it?", "a": [["When did you"]], "post": "Omar: Last Friday."}, {"q": "Lisa: _______________ go with?", "a": [["Who did you"]], "post": "Omar: With my mum."}, {"q": "Lisa: _______________ pay for it?", "a": [["How did you"]], "post": "Omar: With my card."}, {"q": "Lisa: _______________ buy for your sister?", "a": [["What did you"]], "post": "Omar: A pair of shoes."}], "bank": ["Where", "What", "Who", "How", "When"], "caret": "end", "intro": "Example: <i>Where did you go?</i> = Question word + <b>did</b> + you + base verb."}, {"title": "Exercise 8", "hint": "Complete the conversation with the past simple <b>Wh- questions</b>. Use each question word from the box once.<br><span class=\"picknote\">Tap a question word to put it in the next gap. It is crossed out when used (tap it again to take it back). Then finish the question with <b>did</b> + subject.</span>", "items": [{"q": "Reporter: _______________ play last year?", "a": [["Where did you"]], "post": "Player: In Spain."}, {"q": "Reporter: _______________ start football?", "a": [["When did you"]], "post": "Player: When I was six."}, {"q": "Reporter: _______________ play with at first?", "a": [["Who did you"]], "post": "Player: With my brothers."}, {"q": "Reporter: _______________ learn so fast?", "a": [["How did you"]], "post": "Player: I trained every day."}, {"q": "Reporter: _______________ win?", "a": [["What did you"]], "post": "Player: The big cup."}], "bank": ["Where", "What", "Who", "How", "When"], "caret": "end", "intro": "Example: <i>Where did you go?</i> = Question word + <b>did</b> + you + base verb."}]}];
+(function(){
+  var KEY='past-simple-three-pages-v2';
+  var state={a:{},c:{},pk:{},page:0}, storageOK=true;
+  function load(){ try{ var r=window.localStorage.getItem(KEY); if(r){ var s=JSON.parse(r); if(s&&s.a&&s.c){ state=s; if(!state.pk) state.pk={}; if(typeof state.page!=='number') state.page=0; } } }catch(e){ storageOK=false; } }
+  function save(){ try{ window.localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){ storageOK=false; showNote(); } }
+  function showNote(){ var n=document.getElementById('saveNote'); if(n) n.innerHTML='⚠ This browser is not letting the page save your progress (private mode?). Your answers will be lost if you close or reload the page.'; }
+  function norm(s){
+    s=(s||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”]/g,'"').replace(/,/g,'').replace(/\s+/g,' ').trim();
+    s=s.replace(/\bdid not\b/g,"didn't").replace(/\bdidnt\b/g,"didn't");
+    return s.replace(/[.!?]+$/,'').trim();
+  }
+  function K(p,t,i,g){ return p+'-'+t+'-'+i+'-'+g; }
+  function gapOK(p,t,i,g){ var v=norm(state.a[K(p,t,i,g)]); if(!v) return false; return PAGES[p].tasks[t].items[i].a[g].some(function(x){ return norm(x)===v; }); }
+  function displayAns(it){ return it.a.map(function(alts){ return alts[0]; }).join(' … '); }
+  function pageTotal(p){ var n=0; PAGES[p].tasks.forEach(function(t){ t.items.forEach(function(it){ n+=it.a.length; }); }); return n; }
+
+  /* build */
+  PAGES.forEach(function(page,p){
+    var container=document.getElementById('tasks'+p);
+    page.tasks.forEach(function(task,t){
+      var section=document.createElement('section'); section.className='block';
+      var count=0; task.items.forEach(function(it){ count+=it.a.length; });
+      var head=document.createElement('div'); head.className='block-head';
+      head.innerHTML='<h2>'+task.title+'</h2><span class="block-count">'+count+' answers</span>';
+      section.appendChild(head);
+      var hint=document.createElement('p'); hint.className='ex-hint';
+      function chipsHTML(cls){ return task.bank.map(function(w,k){ return '<button type="button" class="bk'+cls+'" data-bank="'+p+'-'+t+'-'+k+'">'+w+'</button>'; }).join(' '); }
+      if(task.inline){ hint.innerHTML=task.hint.replace('{bank}','<span class="exw">'+task.exword+'</span> '+chipsHTML(' inl')); }
+      else hint.innerHTML=task.hint;
+      section.appendChild(hint);
+      if(task.bank && !task.inline){ var b=document.createElement('div'); b.className='bank'; b.innerHTML=chipsHTML(''); section.appendChild(b); }
+      if(task.intro){ var im=document.createElement('p'); im.className='ex-intro'; im.innerHTML=task.intro; section.appendChild(im); }
+      task.items.forEach(function(it,i){
+        var wrap=document.createElement('div'); wrap.className='g-item'; wrap.id='item-'+p+'-'+t+'-'+i;
+        var q=document.createElement('span'); q.className='q';
+        var num=document.createElement('span'); num.className='g-num'; num.textContent=(i+1); q.appendChild(num);
+        function mkInput(g,full){
+          var inp=document.createElement('input'); inp.type='text'; inp.className='answer-input'+(full?' full':'');
+          inp.setAttribute('data-p',p); inp.setAttribute('data-t',t); inp.setAttribute('data-i',i); inp.setAttribute('data-g',g);
+          inp.setAttribute('autocomplete','off'); inp.setAttribute('autocapitalize','none'); inp.setAttribute('autocorrect','off'); inp.setAttribute('spellcheck','false');
+          inp.setAttribute('aria-label','Answer '+(i+1)+(it.a.length>1?', gap '+(g+1):''));
+          return inp;
+        }
+        if(it.full){
+          var tx=document.createElement('span'); tx.className='q-text'; tx.textContent=it.q; q.appendChild(tx);
+          wrap.appendChild(q); wrap.appendChild(mkInput(0,true));
+        } else {
+          var parts=it.q.split(/_{3,}/);
+          parts.forEach(function(part,pIdx){
+            var m=(pIdx>0)?part.match(/^(\s*)(\([^)]*\))([\s\S]*)$/):null;
+            if(m){ var h=document.createElement('span'); h.className='g-hint'; h.textContent=m[2]; q.appendChild(h); q.appendChild(document.createTextNode(m[3])); }
+            else q.appendChild(document.createTextNode(part));
+            if(pIdx<parts.length-1) q.appendChild(mkInput(pIdx,false));
+          });
+          wrap.appendChild(q);
+        }
+        var fb=document.createElement('span'); fb.className='g-feedback'; fb.id='fb-'+p+'-'+t+'-'+i; wrap.appendChild(fb);
+        if(it.post){ var po=document.createElement('span'); po.className='g-post'; po.textContent=it.post; wrap.appendChild(po); }
+        section.appendChild(wrap);
+      });
+      var controls=document.createElement('div'); controls.className='controls';
+      controls.innerHTML='<button class="btn-check" data-check="'+p+'-'+t+'">Check '+task.title+'</button><button class="btn-ghost" data-reset="'+p+'-'+t+'">Clear section</button>';
+      section.appendChild(controls); container.appendChild(section);
+    });
+  });
+
+  function inputs(p,t,i){ return document.querySelectorAll('#item-'+p+'-'+t+'-'+i+' .answer-input'); }
+  function paint(p,t,i){ inputs(p,t,i).forEach(function(inp){ var g=inp.getAttribute('data-g'); var v=state.a[K(p,t,i,g)]; if(v===undefined) inp.value=''; else if(inp.value!==v) inp.value=v; }); }
+  function clearMarks(p,t,i){ inputs(p,t,i).forEach(function(inp){ inp.classList.remove('correct','incorrect'); }); var fb=document.getElementById('fb-'+p+'-'+t+'-'+i); fb.textContent=''; fb.className='g-feedback'; }
+  function markItem(p,t,i){
+    var it=PAGES[p].tasks[t].items[i]; clearMarks(p,t,i); var allOK=true;
+    inputs(p,t,i).forEach(function(inp){ var g=parseInt(inp.getAttribute('data-g'),10); var ok=gapOK(p,t,i,g); if(!ok) allOK=false; inp.classList.add(ok?'correct':'incorrect'); });
+    var fb=document.getElementById('fb-'+p+'-'+t+'-'+i);
+    if(allOK){ fb.textContent='Correct.'; fb.className='g-feedback correct'; }
+    else { fb.innerHTML='Not quite — correct answer: <strong></strong>'; fb.querySelector('strong').textContent=displayAns(it); fb.className='g-feedback incorrect'; }
+  }
+  function checkTask(p,t){
+    PAGES[p].tasks[t].items.forEach(function(it,i){
+      var any=false; it.a.forEach(function(_,g){ if((state.a[K(p,t,i,g)]||'').trim()) any=true; });
+      if(any){ markItem(p,t,i); state.c[p+'-'+t+'-'+i]=1; }
+    });
+    save();
+  }
+  function pageScore(p){ var n=0; PAGES[p].tasks.forEach(function(task,t){ task.items.forEach(function(it,i){ it.a.forEach(function(_,g){ if(gapOK(p,t,i,g)) n++; }); }); }); return n; }
+  function refreshBanks(){
+    document.querySelectorAll('.bk').forEach(function(btn){
+      var a=btn.getAttribute('data-bank').split('-'),p=+a[0],t=+a[1],k=+a[2],used=false,w=norm(PAGES[p].tasks[t].bank[k]);
+      Object.keys(state.pk).forEach(function(key){ if(key.indexOf(p+'-'+t+'-')===0 && state.pk[key]===k && norm(state.a[key]).indexOf(w)>=0) used=true; });
+      btn.classList.toggle('used',used);
+    });
+  }
+  var lastFocus={};
+  function pick(p,t,k){
+    var task=PAGES[p].tasks[t], w=task.bank[k], btn=document.querySelector('[data-bank="'+p+'-'+t+'-'+k+'"]');
+    if(btn.classList.contains('used')){
+      Object.keys(state.pk).forEach(function(key){ if(key.indexOf(p+'-'+t+'-')===0 && state.pk[key]===k){ delete state.a[key]; delete state.pk[key]; var q=key.split('-'); delete state.c[q[0]+'-'+q[1]+'-'+q[2]]; paint(+q[0],+q[1],+q[2]); clearMarks(+q[0],+q[1],+q[2]); } });
+      save(); updateScore(); return;
+    }
+    var sec=btn.closest('section'), all=Array.prototype.slice.call(sec.querySelectorAll('.answer-input')), target=lastFocus[p+'-'+t];
+    if(!target || target.value.trim()) target=all.filter(function(x){ return !x.value.trim(); })[0];
+    if(!target) return;
+    var i=+target.getAttribute('data-i'), g=+target.getAttribute('data-g'), key=K(p,t,i,g);
+    target.value=w; state.a[key]=w; state.pk[key]=k; delete state.c[p+'-'+t+'-'+i]; clearMarks(p,t,i);
+    target.focus(); var pos=(task.caret==='start')?0:w.length; try{ target.setSelectionRange(pos,pos); }catch(e){}
+    if(task.caret!=='start'){ target.value=w+' '; state.a[key]=w+' '; try{ target.setSelectionRange(w.length+1,w.length+1); }catch(e){} }
+    save(); updateScore();
+  }
+  function updateScore(){
+    refreshBanks();
+    PAGES.forEach(function(_,p){
+      var s=pageScore(p), T=pageTotal(p);
+      document.getElementById('tabscore'+p).textContent=s+' / '+T;
+      document.getElementById('pageScore'+p).textContent=s+' / '+T;
+      document.getElementById('pagePct'+p).textContent=Math.round(s/T*100)+'% correct';
+    });
+    var a=state.page; document.getElementById('tabFill').style.width=(pageScore(a)/pageTotal(a)*100)+'%';
+  }
+  function repaintAll(){
+    PAGES.forEach(function(page,p){ page.tasks.forEach(function(task,t){ task.items.forEach(function(_,i){ paint(p,t,i); if(state.c[p+'-'+t+'-'+i]) markItem(p,t,i); else clearMarks(p,t,i); }); }); });
+    updateScore();
+  }
+  function showPage(p,scroll){
+    state.page=p;
+    document.querySelectorAll('.page').forEach(function(el,k){ el.classList.toggle('active',k===p); });
+    document.querySelectorAll('.tab').forEach(function(el,k){ el.classList.toggle('active',k===p); });
+    updateScore(); save();
+    if(scroll) window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  /* events */
+  document.querySelectorAll('.tab').forEach(function(b){ b.addEventListener('click',function(){ showPage(parseInt(b.getAttribute('data-tab'),10),true); }); });
+  document.addEventListener('input',function(e){
+    var inp=e.target.closest&&e.target.closest('.answer-input'); if(!inp) return;
+    var p=+inp.getAttribute('data-p'),t=+inp.getAttribute('data-t'),i=+inp.getAttribute('data-i'),g=+inp.getAttribute('data-g');
+    state.a[K(p,t,i,g)]=inp.value; delete state.c[p+'-'+t+'-'+i]; clearMarks(p,t,i); save(); updateScore();
+  });
+  document.addEventListener('focusin',function(e){ var inp=e.target; if(inp.classList&&inp.classList.contains('answer-input')) lastFocus[inp.getAttribute('data-p')+'-'+inp.getAttribute('data-t')]=inp; });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'||!e.target.classList||!e.target.classList.contains('answer-input')) return;
+    e.preventDefault();
+    var all=Array.prototype.slice.call(e.target.closest('.page').querySelectorAll('.answer-input'));
+    var n=all[all.indexOf(e.target)+1]; if(n) n.focus(); else e.target.blur();
+  });
+  document.addEventListener('click',function(e){
+    var bk=e.target.closest('[data-bank]');
+    if(bk){ var bb=bk.getAttribute('data-bank').split('-'); pick(+bb[0],+bb[1],+bb[2]); return; }
+    var c=e.target.closest('[data-check]');
+    if(c){ var a=c.getAttribute('data-check').split('-'); checkTask(+a[0],+a[1]); updateScore(); return; }
+    var r=e.target.closest('[data-reset]');
+    if(r){ var b=r.getAttribute('data-reset').split('-'),p=+b[0],t=+b[1]; clearTask(p,t); save(); updateScore(); return; }
+    var cp=e.target.closest('[data-checkpage]');
+    if(cp){ var p2=+cp.getAttribute('data-checkpage'); PAGES[p2].tasks.forEach(function(_,t){ checkTask(p2,t); }); updateScore(); document.getElementById('tasks'+p2).scrollIntoView({behavior:'smooth'}); return; }
+    var rp=e.target.closest('[data-resetpage]');
+    if(rp){
+      if(!rp.getAttribute('data-armed')){ rp.setAttribute('data-armed','1'); rp.textContent='Tap again to erase this page'; setTimeout(function(){ rp.removeAttribute('data-armed'); rp.textContent='Restart page'; },4000); return; }
+      rp.removeAttribute('data-armed'); rp.textContent='Restart page';
+      var p3=+rp.getAttribute('data-resetpage'); PAGES[p3].tasks.forEach(function(_,t){ clearTask(p3,t); }); save(); updateScore(); window.scrollTo({top:0,behavior:'smooth'});
+    }
+  });
+  function clearTask(p,t){ Object.keys(state.pk).forEach(function(key){ if(key.indexOf(p+'-'+t+'-')===0) delete state.pk[key]; }); PAGES[p].tasks[t].items.forEach(function(it,i){ it.a.forEach(function(_,g){ delete state.a[K(p,t,i,g)]; }); delete state.c[p+'-'+t+'-'+i]; paint(p,t,i); clearMarks(p,t,i); }); }
+
+  load(); if(!storageOK) showNote();
+  if(state.page<0||state.page>=PAGES.length) state.page=0;
+  repaintAll(); showPage(state.page,false);
+})();
+</script>
+</body>
+</html>

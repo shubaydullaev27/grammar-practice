@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Countable &amp; Uncountable Nouns — Grammar Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#141416; --black-soft:#232327;
+    --yellow:#FFD530; --yellow-deep:#E7BC12;
+    --white:#FFFFFF; --paper:#F6F6F3; --panel:#FFFFFF;
+    --ink:#1B1B1D; --ink-soft:#5B5C60; --rule:#E4E3DC;
+    --good:#1E8F52; --good-bg:#E6F5EB;
+    --bad:#D1382F; --bad-bg:#FBEAE8;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Public Sans', sans-serif; line-height:1.55; font-size:16px;
+    padding: clamp(16px,4vw,48px) clamp(12px,3vw,20px) 80px;
+    -webkit-text-size-adjust:100%;
+  }
+  .sheet{ max-width:780px; margin:0 auto; background:var(--panel); border-radius:6px; overflow:hidden; box-shadow: 0 1px 0 rgba(20,20,22,.04), 0 24px 48px -30px rgba(20,20,22,.35); }
+
+  .masthead{ background:var(--black); color:var(--white); padding: clamp(24px,5vw,40px) clamp(20px,5vw,44px) clamp(20px,4vw,26px); position:relative; overflow:hidden; }
+  .dot-motif{ position:absolute; top:20px; right:24px; display:grid; grid-template-columns: repeat(3,7px); gap:6px; opacity:.9; }
+  .dot-motif span{ width:7px; height:7px; border-radius:50%; background:var(--yellow); }
+  .dot-motif span:nth-child(5){ background:var(--white); }
+  .eyebrow-row{ display:flex; justify-content:space-between; align-items:baseline; font-size:12.5px; color:rgba(255,255,255,.6); margin-bottom:14px; padding-right:50px; }
+  .eyebrow-row .brand{ color:var(--yellow); font-weight:600; }
+  .unit-label{ display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.08em; color:var(--black); background:var(--yellow); padding:5px 11px; border-radius:3px; margin-bottom:14px; }
+  h1{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(24px,6vw,36px); line-height:1.1; margin:0 0 8px; letter-spacing:-.01em; color:var(--white); }
+  .sub{ font-size:clamp(13.5px,3vw,15px); color:rgba(255,255,255,.72); margin:0; max-width:56ch; }
+
+  .progress-bar{ position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:14px; padding:12px clamp(16px,5vw,44px); background:var(--black-soft); border-bottom:2px solid var(--yellow); font-size:12.5px; color:rgba(255,255,255,.65); }
+  .progress-track{ flex:1; height:6px; background:rgba(255,255,255,.16); border-radius:3px; overflow:hidden; }
+  .progress-fill{ height:100%; width:0%; background:var(--yellow); transition:width .35s ease; }
+  .score-tally{ font-variant-numeric:tabular-nums; color:var(--white); font-weight:700; white-space:nowrap; font-size:13px; }
+
+  .rule-box{ margin: clamp(18px,4vw,28px) clamp(18px,5vw,44px) 0; background:var(--paper); border:1.5px solid var(--rule); border-left:4px solid var(--yellow); border-radius:0 6px 6px 0; padding: 18px 20px; font-size:14.5px; }
+  .rule-box h3{ font-family:'Fraunces',serif; font-size:17px; margin:0 0 10px; }
+  .rule-box .ex{ color:var(--ink-soft); font-style:italic; margin:4px 0 10px 0; }
+  .rule-box .form-line{ font-weight:700; margin:6px 0 14px; }
+  .rule-box .note-line{ margin-top:14px; font-size:13.5px; color:var(--ink-soft); }
+
+  section.block{ padding: clamp(20px,5vw,30px) clamp(18px,5vw,44px); border-bottom:1px solid var(--rule); }
+  section.block:last-of-type{ border-bottom:none; }
+  .block-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:14px; }
+  h2{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(18px,4vw,21px); margin:0; position:relative; padding-bottom:8px; }
+  h2::after{ content:""; position:absolute; left:0; bottom:0; width:34px; height:4px; background:var(--yellow); border-radius:2px; }
+  .block-count{ font-size:12.5px; color:var(--ink-soft); white-space:nowrap; padding-bottom:10px; }
+
+  .g-item{ padding:12px 0; border-bottom:1px dashed var(--rule); font-size:15.5px; line-height:2; }
+  .g-item:last-child{ border-bottom:none; }
+  .g-num{ font-family:'Fraunces',serif; color:var(--ink); background:var(--yellow); display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; font-size:13px; font-weight:700; margin-right:8px; vertical-align:middle; }
+  .g-hint{ color:var(--ink-soft); font-style:italic; font-size:13px; margin:0 2px; }
+  .answer-input{ border:1.5px solid var(--rule); background:var(--white); border-radius:5px; padding:7px 9px; font-family:inherit; font-size:15px; color:var(--ink); transition:border-color .15s, background .15s, box-shadow .15s; max-width:160px; width:140px; display:inline-block; margin:0 3px; text-align:center; }
+  .answer-input:focus{ outline:none; border-color:var(--black); box-shadow:0 0 0 3px rgba(255,213,48,.45); }
+  .answer-input.correct{ border-color:var(--good); background:var(--good-bg); }
+  .answer-input.incorrect{ border-color:var(--bad); background:var(--bad-bg); }
+  .g-feedback{ display:block; font-size:12.5px; margin-top:4px; color:var(--ink-soft); }
+  .g-feedback.correct{ color:var(--good); }
+  .g-feedback.incorrect{ color:var(--bad); }
+  .g-feedback strong{ color:var(--ink); font-weight:600; }
+
+  .controls{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  button{ font-family:'Public Sans',sans-serif; font-size:14px; font-weight:700; border-radius:5px; padding:12px 20px; cursor:pointer; border:1.5px solid transparent; transition:transform .08s, opacity .15s, background .15s; min-height:44px; }
+  button:active{ transform:translateY(1px); }
+  .btn-check{ background:var(--yellow); color:var(--black); }
+  .btn-check:hover{ background:var(--yellow-deep); }
+  .btn-ghost{ background:transparent; color:var(--ink-soft); border-color:var(--rule); }
+  .btn-ghost:hover{ color:var(--ink); border-color:var(--ink-soft); }
+
+  .summary{ padding: clamp(26px,5vw,34px) clamp(18px,5vw,44px) clamp(30px,6vw,44px); text-align:center; background:var(--black); color:var(--white); }
+  .summary-score{ font-family:'Fraunces',serif; font-size:clamp(34px,8vw,46px); font-weight:600; margin:6px 0 4px; color:var(--yellow); }
+  .summary-label{ color:rgba(255,255,255,.6); font-size:13px; margin-bottom:20px; }
+  .summary .controls{ justify-content:center; }
+  .summary .btn-ghost{ color:rgba(255,255,255,.7); border-color:rgba(255,255,255,.28); }
+  .summary .btn-ghost:hover{ color:var(--white); border-color:var(--white); }
+
+
+  .g-item .q{ display:block; }
+  .gap{ display:inline-block; min-width:70px; padding:0 6px; margin:0 3px; text-align:center; border-bottom:2px solid var(--ink); font-weight:700; line-height:1.4; }
+  .gap.filled{ background:rgba(255,213,48,.35); border-radius:3px 3px 0 0; }
+  .gap.correct{ border-color:var(--good); background:var(--good-bg); color:var(--good); }
+  .gap.incorrect{ border-color:var(--bad); background:var(--bad-bg); color:var(--bad); }
+  .opts{ display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+  button.opt{ background:var(--white); color:var(--ink); border:1.5px solid var(--rule); border-radius:5px; padding:8px 14px; font-size:14.5px; font-weight:600; min-height:44px; line-height:1.2; }
+  button.opt:hover{ border-color:var(--ink-soft); }
+  button.opt.selected{ background:var(--yellow); border-color:var(--black); color:var(--black); }
+  button.opt.correct{ background:var(--good-bg); border-color:var(--good); color:var(--good); }
+  button.opt.incorrect{ background:var(--bad-bg); border-color:var(--bad); color:var(--bad); }
+  @media (max-width:620px){ .opts button.opt{ flex:1 1 auto; } }
+
+  footer.note{ max-width:780px; margin:18px auto 0; font-size:12px; color:var(--ink-soft); text-align:center; padding:0 20px; }
+
+  @media (max-width:620px){
+    .controls{ flex-direction:column; }
+    .controls button{ width:100%; }
+    .answer-input{ width:110px; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+
+  /* ===== Explanation section ===== */
+  :root{
+    --will:#1E8F52; --will-bg:#E6F5EB;
+    --wont:#D1382F; --wont-bg:#FBEAE8;
+    --might:#1D6FD1; --might-bg:#E5F0FC;
+    --mnot:#8A3FC4; --mnot-bg:#F1E8FA;
+  }
+  .explain{ padding: clamp(20px,4vw,30px) clamp(18px,5vw,44px) 6px; border-bottom:1px solid var(--rule); }
+  .explain h3{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(18px,4vw,20px); margin:30px 0 12px; position:relative; padding-bottom:8px; }
+  .explain h3::after{ content:""; position:absolute; left:0; bottom:0; width:34px; height:4px; background:var(--yellow); border-radius:2px; }
+  .explain h3:first-of-type{ margin-top:0; }
+  .explain p{ margin:0 0 10px; font-size:15px; }
+  .explain .lead{ font-size:15.5px; }
+
+  mark{ background:none; padding:1px 7px; border-radius:4px; font-weight:700; white-space:nowrap; }
+  mark.will{ background:var(--will-bg); color:var(--will); box-shadow:inset 0 -2px 0 var(--will); }
+  mark.wont{ background:var(--wont-bg); color:var(--wont); box-shadow:inset 0 -2px 0 var(--wont); }
+  mark.might{ background:var(--might-bg); color:var(--might); box-shadow:inset 0 -2px 0 var(--might); }
+  mark.mnot{ background:var(--mnot-bg); color:var(--mnot); box-shadow:inset 0 -2px 0 var(--mnot); }
+  mark.verb{ background:rgba(255,213,48,.4); color:var(--ink); box-shadow:inset 0 -2px 0 var(--yellow-deep); }
+  mark.subj{ background:#EDEDE8; color:var(--ink); box-shadow:inset 0 -2px 0 #B9B8AE; }
+  mark.clue{ background:rgba(255,213,48,.55); color:var(--ink); font-weight:600; padding:0 4px; box-shadow:none; }
+
+  /* certainty scale */
+  .scale{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin:6px 0 0; }
+  .scale .cell{ color:#fff; padding:12px 8px 11px; text-align:center; }
+  .scale .cell:first-child{ border-radius:8px 0 0 8px; }
+  .scale .cell:nth-child(4){ border-radius:0 8px 8px 0; }
+  .scale .cell b{ display:block; font-size:clamp(15px,3.6vw,19px); font-family:'Fraunces',serif; font-weight:600; }
+  .scale .cell span{ display:block; font-size:12px; opacity:.92; margin-top:2px; }
+  .scale .c1{ background:var(--wont); } .scale .c2{ background:var(--mnot); }
+  .scale .c3{ background:var(--might); } .scale .c4{ background:var(--will); }
+  .scale-cap{ display:grid; grid-template-columns:1fr 2fr 1fr; gap:4px; margin-top:6px; font-size:12.5px; font-weight:600; text-align:center; color:var(--ink-soft); }
+  .scale-cap div{ border-top:3px solid var(--rule); padding-top:5px; }
+  .scale-cap .mid{ border-top-color:var(--yellow-deep); color:var(--ink); }
+
+  /* formula */
+  .formula{ display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:6px 0 14px; }
+  .formula .chip{ flex:1 1 120px; border-radius:6px; padding:9px 10px; text-align:center; font-size:14px; line-height:1.3; }
+  .formula .chip small{ display:block; font-size:11.5px; font-weight:500; opacity:.75; margin-top:2px; }
+  .formula .plus{ align-self:center; font-weight:800; color:var(--ink-soft); }
+  .chip.s{ background:#EDEDE8; font-weight:700; }
+  .chip.m{ background:var(--black); color:#fff; font-weight:700; }
+  .chip.m em{ font-style:normal; color:var(--yellow); }
+  .chip.v{ background:rgba(255,213,48,.45); font-weight:700; }
+  .chip.r{ background:var(--paper); border:1.5px solid var(--rule); font-weight:600; }
+
+  .tbl-wrap{ overflow-x:auto; margin:0 0 12px; }
+  table.forms{ width:100%; border-collapse:collapse; font-size:14.5px; min-width:460px; }
+  table.forms th{ text-align:left; background:var(--black); color:#fff; font-weight:600; padding:8px 10px; font-size:13px; }
+  table.forms td{ padding:10px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.forms td:first-child{ font-weight:700; white-space:nowrap; }
+
+  .callout{ border-radius:0 6px 6px 0; padding:12px 16px; font-size:14.5px; margin:12px 0; background:var(--paper); border:1.5px solid var(--rule); border-left:4px solid var(--yellow); }
+  .callout b.t{ display:block; margin-bottom:3px; }
+  .callout.bad{ border-left-color:var(--bad); }
+  .callout.bad .no{ color:var(--bad); font-weight:700; }
+  .callout .yes{ color:var(--good); font-weight:700; }
+  .callout ul{ margin:4px 0 0; padding-left:18px; }
+
+  /* meaning cards + keyword cards */
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .kcard{ border-radius:8px; border:1.5px solid var(--rule); border-top-width:5px; padding:14px 15px 14px; background:#fff; }
+  .kcard.will{ border-top-color:var(--will); } .kcard.wont{ border-top-color:var(--wont); }
+  .kcard.might{ border-top-color:var(--might); } .kcard.mnot{ border-top-color:var(--mnot); }
+  .kcard h4{ margin:0 0 2px; font-family:'Fraunces',serif; font-size:19px; font-weight:600; }
+  .kcard.will h4{ color:var(--will); } .kcard.wont h4{ color:var(--wont); }
+  .kcard.might h4{ color:var(--might); } .kcard.mnot h4{ color:var(--mnot); }
+  .kcard .mean{ font-size:13.5px; font-weight:600; color:var(--ink-soft); margin-bottom:9px; }
+  .kcard .lbl{ font-size:12px; font-weight:700; color:var(--ink-soft); margin:8px 0 5px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:5px; }
+  .chips span{ font-size:13px; padding:3px 9px; border-radius:99px; font-weight:600; }
+  .kcard.will .chips span{ background:var(--will-bg); color:#146A3B; }
+  .kcard.wont .chips span{ background:var(--wont-bg); color:#A22820; }
+  .kcard.might .chips span{ background:var(--might-bg); color:#134E96; }
+  .kcard.mnot .chips span{ background:var(--mnot-bg); color:#6A2D98; }
+  .kcard .eg{ font-size:13.5px; font-style:italic; margin-top:10px; padding-top:9px; border-top:1px dashed var(--rule); line-height:1.7; }
+  .kcard .eg mark{ font-style:normal; }
+
+  /* decision steps */
+  .steps{ list-style:none; margin:0; padding:0; counter-reset:s; }
+  .steps li{ counter-increment:s; position:relative; padding:10px 12px 10px 48px; margin-bottom:8px; background:var(--paper); border-radius:6px; font-size:14.5px; }
+  .steps li::before{ content:counter(s); position:absolute; left:12px; top:9px; width:26px; height:26px; border-radius:50%; background:var(--yellow); font-family:'Fraunces',serif; font-weight:700; text-align:center; line-height:26px; }
+  .pair{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .pair > div{ background:#fff; border-radius:8px; border:1.5px solid var(--rule); padding:11px 13px; font-size:14px; }
+  .pair b{ display:block; margin-bottom:3px; }
+  .explain-end{ height:22px; }
+
+  @media (max-width:620px){
+    .grid2, .pair{ grid-template-columns:1fr; }
+    .scale .cell span{ font-size:11px; }
+    .formula .plus{ display:none; }
+  }
+
+  /* ===== Past tenses additions ===== */
+  :root{ --ps:#1D6FD1; --ps-bg:#E5F0FC; --pc:#8A3FC4; --pc-bg:#F1E8FA; }
+  mark.ps{ background:var(--ps-bg); color:var(--ps); box-shadow:inset 0 -2px 0 var(--ps); }
+  mark.pc{ background:var(--pc-bg); color:var(--pc); box-shadow:inset 0 -2px 0 var(--pc); }
+  mark.aux{ background:rgba(255,213,48,.4); color:var(--ink); box-shadow:inset 0 -2px 0 var(--yellow-deep); }
+  .kcard.ps{ border-top-color:var(--ps); } .kcard.pc{ border-top-color:var(--pc); }
+  .kcard.ps h4{ color:var(--ps); } .kcard.pc h4{ color:var(--pc); }
+  .kcard.ps .chips span{ background:var(--ps-bg); color:#134E96; }
+  .kcard.pc .chips span{ background:var(--pc-bg); color:#6A2D98; }
+  .kcard .think{ font-size:13px; font-weight:700; margin-top:8px; }
+  .kcard.ps .think{ color:var(--ps); } .kcard.pc .think{ color:var(--pc); }
+  .kcard ul{ margin:6px 0 0; padding-left:18px; font-size:14px; }
+  .kcard li{ margin-bottom:4px; }
+  table.forms td:first-child{ white-space:normal; min-width:84px; }
+  table.forms th.ps{ background:var(--ps); } table.forms th.pc{ background:var(--pc); } table.forms th.blank{ background:var(--black); }
+  table.forms .pat{ display:block; font-weight:700; margin-bottom:3px; }
+  table.forms .eg{ display:block; color:var(--ink-soft); font-style:italic; font-size:14px; }
+
+  /* timeline */
+  .timeline{ margin:8px 0 14px; }
+  .tl-track{ position:relative; height:46px; background:var(--pc-bg); border:2px solid var(--pc); border-radius:8px; display:flex; align-items:center; padding:0 14px; color:var(--pc); font-weight:700; font-size:14px; }
+  .tl-track .arrow{ position:absolute; right:-2px; top:50%; width:0; height:0; border-left:12px solid var(--pc); border-top:8px solid transparent; border-bottom:8px solid transparent; transform:translateY(-50%) translateX(100%); }
+  .tl-event{ position:absolute; left:62%; top:-14px; bottom:-14px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .tl-event i{ display:block; width:4px; height:100%; background:var(--ps); border-radius:2px; }
+  .tl-note{ display:flex; justify-content:space-between; font-size:13px; margin-top:20px; font-weight:600; }
+  .tl-note span:first-child{ color:var(--pc); } .tl-note span:last-child{ color:var(--ps); width:38%; text-align:center; }
+  .tl-flag{ position:absolute; left:62%; transform:translateX(-50%); top:-34px; background:var(--ps); color:#fff; font-size:12.5px; font-weight:700; padding:3px 9px; border-radius:99px; white-space:nowrap; }
+
+  .ex-sub{ font-size:13.5px; font-weight:600; color:var(--ink-soft); margin-top:6px; }
+  .g-pre{ font-size:14.5px; font-weight:600; background:var(--paper); border-radius:6px; padding:6px 10px; line-height:1.5; margin-bottom:4px; }
+  table.forms mark{ white-space:normal; }
+  @media (max-width:620px){
+    table.forms{ min-width:0; font-size:12.5px; table-layout:fixed; }
+    table.forms th, table.forms td{ padding:7px 5px; overflow-wrap:break-word; }
+    table.forms td:first-child{ min-width:0; }
+    table.forms mark{ padding:0 2px; }
+  }
+
+  /* inline answer fields */
+  .answer-input{ width:150px; max-width:100%; }.g-hint{ font-style:normal; font-weight:700; color:var(--ink); }
+  .g-item .q{ line-height:2.3; }
+  .g-feedback{ margin-top:2px; }
+  .ex-hint{ font-size:14px; color:var(--ink-soft); margin:0 0 10px; }
+  @media (max-width:620px){
+    .answer-input{ width:130px; }
+    .tl-note span:last-child{ width:45%; }
+  }
+
+  .tabbar{ position:sticky; top:0; z-index:6; background:var(--black-soft); border-bottom:3px solid var(--yellow); }
+  .tabs{ display:flex; }
+  button.tab{ flex:1; background:transparent; color:rgba(255,255,255,.72); border:0; border-radius:0; padding:10px 6px; font-size:14px; line-height:1.25; min-height:52px; }
+  button.tab small{ display:block; font-size:11.5px; font-weight:600; opacity:.8; font-variant-numeric:tabular-nums; }
+  button.tab:hover{ color:#fff; }
+  button.tab.active{ background:var(--yellow); color:var(--black); }
+  .tabprog{ height:4px; background:rgba(255,255,255,.16); }
+  .tabprog div{ height:100%; width:0; background:var(--yellow); transition:width .35s; }
+  .page{ display:none; } .page.active{ display:block; }
+  .vgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:6px 14px; margin:6px 0 14px; font-size:14px; }
+  .vgrid div{ padding:5px 8px; background:var(--paper); border-radius:5px; }
+  .bank{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; padding:10px 12px; border:1.5px solid var(--ink); border-radius:6px; justify-content:center; }
+  .bank span, .bank button.bk{ font-weight:700; padding:2px 10px; background:rgba(255,213,48,.45); border-radius:99px; font-size:14px; }
+  .bank button.bk{ border:1.5px solid transparent; min-height:36px; color:var(--ink); cursor:pointer; font-family:inherit; }
+  .bank button.bk:hover{ border-color:var(--black); }
+  .bank button.bk.used{ text-decoration:line-through; text-decoration-thickness:2px; opacity:.45; background:var(--rule); }
+  .red{ color:#E4472E; }
+  .exw{ color:#E4472E; font-weight:700; text-decoration:line-through; text-decoration-thickness:2px; margin:0 2px; }
+  .bank button.bk.inl, button.bk.inl{ background:none; color:#E4472E; padding:0 3px; min-height:0; border:0; border-bottom:2px solid transparent; border-radius:0; font-size:inherit; font-weight:700; cursor:pointer; font-family:inherit; }
+  button.bk.inl:hover{ border-bottom-color:#E4472E; }
+  button.bk.inl.used{ text-decoration:line-through; text-decoration-thickness:2px; opacity:.5; background:none; }
+  .picknote{ display:block; margin-top:6px; font-size:13.5px; font-weight:500; }
+  .ex-intro{ font-size:14.5px; margin:0 0 10px; }
+  .g-post{ display:block; font-size:15px; color:var(--ink-soft); margin:2px 0 0 30px; }
+  .answer-input.full{ display:block; width:100%; max-width:100%; margin:6px 0 0; text-align:left; padding:9px 11px; }
+  .g-item .q-text{ font-weight:600; }
+  .g-hint{ font-style:normal; font-weight:700; color:var(--ink); }
+  .answer-input{ width:175px; max-width:100%; }
+  .block-head h2{ margin:0; }
+  .tbl-wrap{ overflow-x:auto; margin:0 0 12px; }
+  @media (max-width:620px){ .answer-input{ width:155px; } button.tab{ font-size:12.5px; padding:8px 2px; } }
+  .ex-hint mark{ white-space:normal; }
+
+  @media (max-width:620px){ table.forms{ min-width:0; font-size:12.5px; } table.forms th, table.forms td{ padding:7px 5px; } table.forms td:first-child{ min-width:0; } table.forms mark{ white-space:normal; padding:0 2px; } }
+
+  .g-item .opts{ margin:8px 0 0 30px; }
+  .g-item .gap{ min-width:90px; }
+  button.opt{ min-width:110px; text-align:left; }
+  .optl{ opacity:.6; font-weight:700; margin-right:6px; }
+  button.opt.selected .optl{ opacity:1; }
+  .scale-note{ font-size:13px; color:var(--ink-soft); margin-top:8px; }
+  @media (max-width:620px){ .g-item .opts{ margin-left:0; } .scale .cell b{ font-size:13px; } }
+</style>
+</head>
+<body>
+<noscript><div style="background:#D1382F; color:#fff; text-align:center; padding:16px 18px; font-family:'Public Sans', sans-serif; font-size:14px; font-weight:700; line-height:1.5;">⚠ This page can't check or clear your answers here — it needs to be opened in Safari or Chrome, not a file preview screen.<br><span style="font-weight:500;">Tap the Share icon and choose "Open in Safari," or ask your teacher for the live link.</span></div></noscript>
+<div class="sheet">
+  <div class="masthead">
+    <div class="dot-motif"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="eyebrow-row"><span><span class="brand">Inter Nation</span> · English Practice Sheet</span></div>
+    <div class="unit-label">GRAMMAR PRACTICE</div>
+    <h1>Countable &amp; Uncountable Nouns: a/an, some, any</h1>
+    <p class="sub">Read the guide, then choose or type the correct answer. Check your answers exercise by exercise. Your progress is saved on this device.</p>
+  </div>
+  <div class="progress-bar"><span>Progress</span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span class="score-tally" id="scoreTally">0 / 100</span></div>
+  <div class="explain">
+    <h3>1. Countable and uncountable nouns</h3>
+    <p>There are <b>two types</b> of nouns in English: countable and uncountable.</p>
+    <div class="grid2">
+      <div class="kcard ps"><h4>Countable</h4><div class="mean">things you can count: singular or plural. We use <b>a / an</b> with them.</div>
+        <div class="eg" style="border:none;padding:0;margin:0"><mark class="ps">a</mark> lemon → two lemons<br><mark class="ps">an</mark> olive → lots of olives</div></div>
+      <div class="kcard pc"><h4>Uncountable</h4><div class="mean">things you usually can’t count. <b>No a / an</b>, never plural.</div>
+        <div class="eg" style="border:none;padding:0;margin:0">rice <span style="color:var(--bad)">✘ a rice</span><br>lots of bread <span style="color:var(--bad)">✘ lots of breads</span></div></div>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="kcard ps"><div class="lbl">Countable (examples)</div><div class="chips"><span>a lemon</span><span>an olive</span><span>an egg</span><span>a pear</span><span>a banana</span><span>an apple</span><span>a tomato</span><span>a notebook</span><span>a ticket</span></div></div>
+      <div class="kcard pc"><div class="lbl">Uncountable (examples)</div><div class="chips"><span>rice</span><span>bread</span><span>jam</span><span>honey</span><span>water</span><span>milk</span><span>sugar</span><span>cheese</span><span>money</span></div></div>
+    </div>
+    <div class="callout"><b class="t">Some nouns can be countable or uncountable, but the meaning is different.</b>
+      <i>We don’t have <mark class="pc">time</mark>.</i> (Time we measure using a clock.)<br>
+      <i>We went there four <mark class="ps">times</mark> last week.</i> (We can count each visit.)</div>
+
+    <h3>2. a / an</h3>
+    <p>We use <b>a / an</b> with <b>singular countable</b> nouns only.</p>
+    <div class="tbl-wrap"><table class="forms">
+      <tr><th class="ps">a</th><th class="pc">an</th></tr>
+      <tr><td style="white-space:normal">before a <b>consonant sound</b><br>a pear, a lemon, a banana<br><i>a university</i> (sounds like “you”)</td><td style="white-space:normal">before a <b>vowel sound</b> (a, e, i, o, u)<br>an olive, an egg, an apple<br><i>an hour</i> (the h is silent)</td></tr>
+    </table></div>
+
+    <h3>3. some / any</h3>
+    <div class="tbl-wrap"><table class="forms">
+      <tr><th class="blank"></th><th class="blank"></th><th class="ps">Countable</th><th class="pc" style="white-space:nowrap;font-size:11px;padding-left:6px;padding-right:6px">Uncountable</th></tr>
+      <tr><td>(+)</td><td>I’d like</td><td><mark class="ps">a</mark> pear.<br><mark class="aux">some</mark> pears.</td><td><mark class="aux">some</mark> jam.</td></tr>
+      <tr><td>(–)</td><td>I don’t want</td><td><mark class="ps">an</mark> olive.<br><mark class="wont">any</mark> olives.</td><td><mark class="wont">any</mark> bread.</td></tr>
+      <tr><td>(?)</td><td>Do you have</td><td><mark class="ps">a</mark> lemon?<br><mark class="wont">any</mark> lemons?</td><td><mark class="wont">any</mark> honey?</td></tr>
+    </table></div>
+    <div class="grid2">
+      <div class="kcard might"><h4>some</h4><div class="mean">plural countable or uncountable nouns in <b>positive</b> sentences</div>
+        <div class="eg" style="border:none;padding:0;margin:0">some pears, some jam</div></div>
+      <div class="kcard wont"><h4>any</h4><div class="mean">plural countable or uncountable nouns in <b>negative sentences</b> and <b>questions</b></div>
+        <div class="eg" style="border:none;padding:0;margin:0">any olives, any bread</div></div>
+    </div>
+    <div class="callout"><b class="t">We also use some in questions to offer something or to ask for something.</b>
+      <i>Would you like <mark class="aux">some</mark> noodles / <mark class="aux">some</mark> coffee?</i> (offer)<br>
+      <i>Can I have <mark class="aux">some</mark> eggs / <mark class="aux">some</mark> cake?</i> (request)</div>
+    <div class="callout"><b class="t">Drinks</b>
+      Drinks are usually uncountable: <i>I’d like some tea.</i> But we often say <i>a tea</i> as a quick way of saying <i>a cup of tea</i>. Also, <i>two coffees</i> (= two cups of coffee), <i>three orange juices</i> (= three glasses of orange juice).</div>
+
+    <h3>4. Quick check</h3>
+    <ol class="steps">
+      <li>Can you <b>count</b> it? Yes → countable (<i>a lemon, two lemons</i>). No → uncountable (<i>rice, bread</i>).</li>
+      <li><b>Singular countable</b> → <mark class="ps">a / an</mark> (<i>an</i> before a vowel sound)</li>
+      <li><b>Plural countable or uncountable</b>, positive sentence → <mark class="aux">some</mark></li>
+      <li><b>Plural countable or uncountable</b>, negative sentence or question → <mark class="wont">any</mark><br>(but <mark class="aux">some</mark> in offers and requests)</li>
+    </ol>
+    <div class="explain-end"></div>
+  </div>
+  <div id="tasksContainer"></div>
+  <div class="summary">
+    <div class="summary-label">Total score</div>
+    <div class="summary-score" id="totalScore">0 / 100</div>
+    <div class="summary-label" id="totalPercent">0% correct</div>
+    <div class="controls"><button class="btn-check" id="checkAllBtn">Check everything</button><button class="btn-ghost" id="resetAllBtn">Restart</button></div>
+  </div>
+</div>
+<footer class="note">Countable &amp; uncountable nouns — for individual practice. Your answers are saved on this device until you press Restart.<br><span id="saveNote" style="opacity:.8;">If the buttons don’t respond, open this page in Safari or Chrome (Share → Open in Browser) rather than a file preview screen.</span></footer>
+<script>
+var TASKS = [{"title": "Exercise 1", "hint": "Write <b>a</b> or <b>an</b>.", "items": [{"q": "I’d like _______________ pear.", "a": [["a"]]}, {"q": "She has _______________ orange in her bag.", "a": [["an"]]}, {"q": "There is _______________ olive on the plate.", "a": [["an"]]}, {"q": "Can I have _______________ lemon, please?", "a": [["a"]]}, {"q": "He is eating _______________ egg.", "a": [["an"]]}, {"q": "We need _______________ umbrella.", "a": [["an"]]}, {"q": "She wants _______________ banana.", "a": [["a"]]}, {"q": "It takes _______________ hour.", "a": [["an"]]}, {"q": "My sister is _______________ university student.", "a": [["a"]]}, {"q": "He has _______________ old bike.", "a": [["an"]]}]}, {"title": "Exercise 2", "hint": "<b>Countable or uncountable?</b> Choose the correct answer <b>a or b</b>.", "items": [{"q": "The noun “lemon” is _______________.", "o": ["countable", "uncountable"], "c": 0}, {"q": "The noun “rice” is _______________.", "o": ["countable", "uncountable"], "c": 1}, {"q": "The noun “olive” is _______________.", "o": ["countable", "uncountable"], "c": 0}, {"q": "The noun “bread” is _______________.", "o": ["uncountable", "countable"], "c": 0}, {"q": "The noun “egg” is _______________.", "o": ["uncountable", "countable"], "c": 1}, {"q": "The noun “honey” is _______________.", "o": ["uncountable", "countable"], "c": 0}, {"q": "The noun “pear” is _______________.", "o": ["uncountable", "countable"], "c": 1}, {"q": "The noun “jam” is _______________.", "o": ["uncountable", "countable"], "c": 0}, {"q": "The noun “water” is _______________.", "o": ["countable", "uncountable"], "c": 1}, {"q": "The noun “banana” is _______________.", "o": ["uncountable", "countable"], "c": 1}]}, {"title": "Exercise 3", "hint": "Choose the correct answer <b>a, b or c</b>. Countable nouns can be plural. Uncountable nouns are <b>never</b> plural.", "items": [{"q": "I’d like _______________.", "o": ["a rice", "some rices", "some rice"], "c": 2}, {"q": "We bought lots of _______________.", "o": ["breads", "bread", "a bread"], "c": 1}, {"q": "There are _______________ on the table.", "o": ["two lemons", "two lemon", "a lemons"], "c": 0}, {"q": "He had _______________ for breakfast.", "o": ["an egg", "an eggs", "some egg"], "c": 0}, {"q": "She wants _______________.", "o": ["a jam", "some jams", "some jam"], "c": 2}, {"q": "I don’t have _______________.", "o": ["an honey", "any honey", "any honeys"], "c": 1}, {"q": "Do you have _______________?", "o": ["any olive", "an olives", "any olives"], "c": 2}, {"q": "There is _______________ in the fridge.", "o": ["some cheese", "a cheeses", "some cheeses"], "c": 0}, {"q": "I’d like _______________ and some bananas.", "o": ["a pears", "a pear", "some pear"], "c": 1}, {"q": "We don’t need _______________.", "o": ["any sugar", "a sugar", "any sugars"], "c": 0}]}, {"title": "Exercise 4", "hint": "Write <b>some</b> or <b>any</b>.", "items": [{"q": "I’d like _______________ jam.", "a": [["some"]]}, {"q": "There aren’t _______________ olives.", "a": [["any"]]}, {"q": "Do you have _______________ honey?", "a": [["any"]]}, {"q": "We have _______________ lemons.", "a": [["some"]]}, {"q": "Is there _______________ bread?", "a": [["any"]]}, {"q": "He doesn’t want _______________ rice.", "a": [["any"]]}, {"q": "There are _______________ eggs in the fridge.", "a": [["some"]]}, {"q": "I haven’t got _______________ money.", "a": [["any"]]}, {"q": "She bought _______________ pears.", "a": [["some"]]}, {"q": "Are there _______________ oranges on the table?", "a": [["any"]]}]}, {"title": "Exercise 5", "hint": "Complete the sentences with <b>a/an</b>, <b>some</b> or <b>any</b>.", "items": [{"q": "There aren’t _______________ tickets for the movie left.", "a": [["any"]]}, {"q": "There are _______________ bananas on the table.", "a": [["some"]]}, {"q": "He isn’t wearing _______________ hat.", "a": [["a"]]}, {"q": "Is there _______________ cinnamon in your coffee?", "a": [["any"]]}, {"q": "Can I have _______________ rice?", "a": [["some"]]}, {"q": "I’d like _______________ apple, please.", "a": [["an"]]}, {"q": "There isn’t _______________ milk in the fridge.", "a": [["any"]]}, {"q": "We have _______________ pasta for dinner.", "a": [["some"]]}, {"q": "Does she have _______________ sister?", "a": [["a"]]}, {"q": "Are there _______________ chairs in the room?", "a": [["any"]]}]}, {"title": "Exercise 6", "hint": "Complete the sentences with <b>a/an</b>, <b>some</b> or <b>any</b>.", "items": [{"q": "Are there _______________ notebooks on the bookshelf?", "a": [["any"]]}, {"q": "There aren’t _______________ big supermarkets in my town.", "a": [["any"]]}, {"q": "Sasha has got _______________ good CDs.", "a": [["some"]]}, {"q": "Are there _______________ blankets in your bedroom?", "a": [["any"]]}, {"q": "Have you got _______________ Uzbek dictionary?", "a": [["an"]]}, {"q": "I’ve got _______________ new laptop.", "a": [["a"]]}, {"q": "Would you like _______________ tea?", "a": [["some"]]}, {"q": "There aren’t _______________ foreign teachers in my university.", "a": [["any"]]}, {"q": "My brother hasn’t got _______________ apartment.", "a": [["an"]]}, {"q": "There are _______________ roses in the backyard.", "a": [["some"]]}]}, {"title": "Exercise 7", "hint": "<b>Offers and requests.</b> We use <b>some</b> in questions when we offer something or ask for something. Write <b>a/an</b>, <b>some</b> or <b>any</b>.", "items": [{"q": "Would you like _______________ noodles?", "a": [["some"]]}, {"q": "Can I have _______________ cake?", "a": [["some"]]}, {"q": "Is there _______________ cake in the kitchen?", "a": [["any"]]}, {"q": "Do you have _______________ honey?", "a": [["any"]]}, {"q": "Would you like _______________ tea?", "a": [["some"]]}, {"q": "Can I have _______________ water, please?", "a": [["some"]]}, {"q": "Are there _______________ eggs in the fridge?", "a": [["any"]]}, {"q": "Can I have _______________ apple?", "a": [["an"]]}, {"q": "Do you have _______________ lemons?", "a": [["any"]]}, {"q": "Would you like _______________ orange?", "a": [["an"]]}]}, {"title": "Exercise 8", "hint": "Complete the sentences with <b>a/an</b>, <b>some</b> or <b>any</b>.", "items": [{"q": "We haven’t got _______________ sugar.", "a": [["any"]]}, {"q": "There is _______________ umbrella by the door.", "a": [["an"]]}, {"q": "Would you like _______________ juice?", "a": [["some"]]}, {"q": "Are there _______________ shops near your house?", "a": [["any"]]}, {"q": "I have _______________ new phone.", "a": [["a"]]}, {"q": "She doesn’t eat _______________ meat.", "a": [["any"]]}, {"q": "There are _______________ apples in the basket.", "a": [["some"]]}, {"q": "Is there _______________ hotel in this street?", "a": [["a"]]}, {"q": "My mother is buying _______________ vegetables.", "a": [["some"]]}, {"q": "Do you want _______________ egg for lunch?", "a": [["an"]]}]}, {"title": "Exercise 9", "hint": "Complete the sentences with <b>a/an</b>, <b>some</b> or <b>any</b>.", "items": [{"q": "There isn’t _______________ coffee in the cup.", "a": [["any"]]}, {"q": "Tom has got _______________ interesting book.", "a": [["an"]]}, {"q": "We need _______________ tomatoes for the salad.", "a": [["some"]]}, {"q": "Is there _______________ bus to the city centre?", "a": [["a"]]}, {"q": "Can I have _______________ glass of water, please?", "a": [["a"]]}, {"q": "There aren’t _______________ students in the classroom.", "a": [["any"]]}, {"q": "They have _______________ beautiful garden.", "a": [["a"]]}, {"q": "Would you like _______________ sandwiches?", "a": [["some"]]}, {"q": "I haven’t got _______________ free time.", "a": [["any"]]}, {"q": "She is wearing _______________ white dress.", "a": [["a"]]}]}, {"title": "Exercise 10", "hint": "Complete the sentences with <b>a/an</b>, <b>some</b> or <b>any</b>.", "items": [{"q": "Do you have _______________ questions?", "a": [["any"]]}, {"q": "There is _______________ cheese in the sandwich.", "a": [["some"]]}, {"q": "My father works in _______________ office.", "a": [["an"]]}, {"q": "Are there _______________ cars in the car park?", "a": [["any"]]}, {"q": "I’d like _______________ cup of tea, please.", "a": [["a"]]}, {"q": "There aren’t _______________ clouds in the sky.", "a": [["any"]]}, {"q": "We have _______________ homework today.", "a": [["some"]]}, {"q": "Is there _______________ elephant in the zoo?", "a": [["an"]]}, {"q": "Can I have _______________ biscuits?", "a": [["some"]]}, {"q": "He hasn’t got _______________ car.", "a": [["a"]]}]}];
+(function(){
+  var container=document.getElementById('tasksContainer');
+  var KEY='countable-some-any-progress-v1', TOTAL=0;
+  TASKS.forEach(function(t){ t.items.forEach(function(it){ TOTAL+= it.o ? 1 : it.a.length; }); });
+  var state={a:{},c:{}}, storageOK=true;
+  function load(){ try{ var r=window.localStorage.getItem(KEY); if(r){ var s=JSON.parse(r); if(s&&s.a&&s.c) state=s; } }catch(e){ storageOK=false; } }
+  function save(){ try{ window.localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){ storageOK=false; showNote(); } }
+  function wipe(){ state={a:{},c:{}}; try{ window.localStorage.removeItem(KEY); }catch(e){} }
+  function showNote(){ var n=document.getElementById('saveNote'); if(n) n.innerHTML='⚠ This browser is not letting the page save your progress (private mode?). Your answers will be lost if you close or reload the page.'; }
+  function norm(s){
+    s=(s||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g,' ').trim();
+    s=s.replace(/\bhave not\b/g,"haven't").replace(/\bhas not\b/g,"hasn't").replace(/\bis not\b/g,"isn't").replace(/\bare not\b/g,"aren't").replace(/\bshould not\b/g,"shouldn't").replace(/\bdo not\b/g,"don't").replace(/\bdoes not\b/g,"doesn't").replace(/\bshouldnt\b/g,"shouldn't").replace(/\bdont\b/g,"don't").replace(/\bdoesnt\b/g,"doesn't");
+    return s.replace(/[.!?]+$/,'').trim();
+  }
+  function K(t,i,g){ return t+'-'+i+'-'+g; }
+  function gapOK(t,i,g){
+    var it=TASKS[t].items[i];
+    if(it.o){ var v=state.a[K(t,i,0)]; return v!==undefined && v===it.c; }
+    var v2=norm(state.a[K(t,i,g)]); if(!v2) return false;
+    return it.a[g].some(function(x){ return norm(x)===v2; });
+  }
+  function nGaps(it){ return it.o?1:it.a.length; }
+  function displayAns(it){ return it.o ? it.o[it.c] : it.a.map(function(alts){ return alts[0]; }).join(' … '); }
+  var LET=['a','b','c','d'];
+
+  TASKS.forEach(function(task,t){
+    var section=document.createElement('section'); section.className='block';
+    var count=0; task.items.forEach(function(it){ count+=nGaps(it); });
+    var head=document.createElement('div'); head.className='block-head';
+    head.innerHTML='<h2>'+task.title+'</h2><span class="block-count">'+count+' answers</span>'; section.appendChild(head);
+    var hint=document.createElement('p'); hint.className='ex-hint'; hint.innerHTML=task.hint; section.appendChild(hint);
+    task.items.forEach(function(it,i){
+      var wrap=document.createElement('div'); wrap.className='g-item'; wrap.id='item-'+t+'-'+i;
+      var q=document.createElement('span'); q.className='q';
+      var num=document.createElement('span'); num.className='g-num'; num.textContent=(i+1); q.appendChild(num);
+      if(it.o){
+        var parts=it.q.split(/_{3,}/);
+        q.appendChild(document.createTextNode(parts[0]));
+        var gap=document.createElement('span'); gap.className='gap'; gap.id='gap-'+t+'-'+i; gap.innerHTML='&nbsp;'; q.appendChild(gap);
+        q.appendChild(document.createTextNode(parts[1]||''));
+        wrap.appendChild(q);
+        var opts=document.createElement('div'); opts.className='opts'; opts.setAttribute('role','radiogroup');
+        it.o.forEach(function(txt,k){
+          var b=document.createElement('button'); b.type='button'; b.className='opt'; b.setAttribute('data-t',t); b.setAttribute('data-i',i); b.setAttribute('data-k',k);
+          b.innerHTML='<span class="optl">'+LET[k]+')</span>'; b.appendChild(document.createTextNode(txt)); opts.appendChild(b);
+        });
+        wrap.appendChild(opts);
+      } else if(it.full){
+        var tx=document.createElement('span'); tx.className='q-text'; tx.style.fontWeight='600'; tx.textContent=it.q; q.appendChild(tx); wrap.appendChild(q);
+        wrap.appendChild(mkInput(t,i,0,true,it));
+      } else {
+        var ps=it.q.split(/_{3,}/);
+        ps.forEach(function(part,pIdx){
+          var m=(pIdx>0)?part.match(/^(\s*)(\([^)]*\))([\s\S]*)$/):null;
+          if(m){ var h=document.createElement('span'); h.className='g-hint'; h.textContent=m[2]; q.appendChild(h); q.appendChild(document.createTextNode(m[3])); }
+          else q.appendChild(document.createTextNode(part));
+          if(pIdx<ps.length-1) q.appendChild(mkInput(t,i,pIdx,false,it));
+        });
+        wrap.appendChild(q);
+      }
+      var fb=document.createElement('span'); fb.className='g-feedback'; fb.id='fb-'+t+'-'+i; wrap.appendChild(fb);
+      section.appendChild(wrap);
+    });
+    var controls=document.createElement('div'); controls.className='controls';
+    controls.innerHTML='<button class="btn-check" data-check="'+t+'">Check '+task.title+'</button><button class="btn-ghost" data-reset="'+t+'">Clear section</button>';
+    section.appendChild(controls); container.appendChild(section);
+  });
+  function mkInput(t,i,g,full,it){
+    var inp=document.createElement('input'); inp.type='text'; inp.className='answer-input'+(full?' full':'');
+    inp.setAttribute('data-t',t); inp.setAttribute('data-i',i); inp.setAttribute('data-g',g);
+    inp.setAttribute('autocomplete','off'); inp.setAttribute('autocapitalize','none'); inp.setAttribute('autocorrect','off'); inp.setAttribute('spellcheck','false');
+    inp.setAttribute('aria-label','Answer '+(i+1)); return inp;
+  }
+
+  function items(t,i){ return document.getElementById('item-'+t+'-'+i); }
+  function paint(t,i){
+    var it=TASKS[t].items[i], el=items(t,i);
+    if(it.o){
+      var v=state.a[K(t,i,0)];
+      el.querySelectorAll('.opt').forEach(function(b){ b.classList.toggle('selected', v!==undefined && +b.getAttribute('data-k')===v); });
+      var gap=document.getElementById('gap-'+t+'-'+i);
+      if(v!==undefined){ gap.textContent=it.o[v]; gap.classList.add('filled'); } else { gap.innerHTML='&nbsp;'; gap.classList.remove('filled'); }
+    } else {
+      el.querySelectorAll('.answer-input').forEach(function(inp){ var g=inp.getAttribute('data-g'); var v2=state.a[K(t,i,g)]; if(v2===undefined) inp.value=''; else if(inp.value!==v2) inp.value=v2; });
+    }
+  }
+  function clearMarks(t,i){
+    var el=items(t,i), it=TASKS[t].items[i];
+    el.querySelectorAll('.answer-input').forEach(function(x){ x.classList.remove('correct','incorrect'); });
+    el.querySelectorAll('.opt').forEach(function(b){ b.classList.remove('correct','incorrect'); });
+    if(it.o){ var gap=document.getElementById('gap-'+t+'-'+i); gap.classList.remove('correct','incorrect'); }
+    var fb=document.getElementById('fb-'+t+'-'+i); fb.textContent=''; fb.className='g-feedback';
+  }
+  function markItem(t,i){
+    var it=TASKS[t].items[i], el=items(t,i); clearMarks(t,i); var allOK=true;
+    if(it.o){
+      var ok=gapOK(t,i,0); allOK=ok; var v=state.a[K(t,i,0)];
+      var gap=document.getElementById('gap-'+t+'-'+i); gap.classList.add(ok?'correct':'incorrect');
+      el.querySelectorAll('.opt').forEach(function(b){ var k=+b.getAttribute('data-k'); if(k===v) b.classList.add(ok?'correct':'incorrect'); });
+    } else {
+      el.querySelectorAll('.answer-input').forEach(function(inp){ var g=+inp.getAttribute('data-g'); var ok2=gapOK(t,i,g); if(!ok2) allOK=false; inp.classList.add(ok2?'correct':'incorrect'); });
+    }
+    var fb=document.getElementById('fb-'+t+'-'+i);
+    if(allOK){ fb.textContent='Correct.'; fb.className='g-feedback correct'; }
+    else { fb.innerHTML='Not quite — correct answer: <strong></strong>'; fb.querySelector('strong').textContent=displayAns(it); fb.className='g-feedback incorrect'; }
+  }
+  function answered(t,i){ var it=TASKS[t].items[i]; if(it.o) return state.a[K(t,i,0)]!==undefined; var any=false; it.a.forEach(function(_,g){ if((state.a[K(t,i,g)]||'').trim()) any=true; }); return any; }
+  function checkTask(t){ TASKS[t].items.forEach(function(it,i){ if(answered(t,i)){ markItem(t,i); state.c[t+'-'+i]=1; } }); save(); }
+  function updateScore(){
+    var total=0; TASKS.forEach(function(task,t){ task.items.forEach(function(it,i){ for(var g=0; g<nGaps(it); g++) if(gapOK(t,i,g)) total++; }); });
+    document.getElementById('scoreTally').textContent=total+' / '+TOTAL;
+    document.getElementById('totalScore').textContent=total+' / '+TOTAL;
+    document.getElementById('progressFill').style.width=(total/TOTAL*100)+'%';
+    document.getElementById('totalPercent').textContent=Math.round(total/TOTAL*100)+'% correct';
+  }
+  function repaintAll(){ TASKS.forEach(function(task,t){ task.items.forEach(function(_,i){ paint(t,i); if(state.c[t+'-'+i]) markItem(t,i); else clearMarks(t,i); }); }); updateScore(); }
+
+  container.addEventListener('input',function(e){
+    var inp=e.target.closest('.answer-input'); if(!inp) return;
+    var t=+inp.getAttribute('data-t'),i=+inp.getAttribute('data-i'),g=+inp.getAttribute('data-g');
+    state.a[K(t,i,g)]=inp.value; delete state.c[t+'-'+i]; clearMarks(t,i); save(); updateScore();
+  });
+  container.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'||!e.target.classList.contains('answer-input')) return; e.preventDefault();
+    var all=Array.prototype.slice.call(container.querySelectorAll('.answer-input')); var n=all[all.indexOf(e.target)+1]; if(n) n.focus(); else e.target.blur();
+  });
+  container.addEventListener('click',function(e){
+    var ob=e.target.closest('.opt');
+    if(ob){
+      var t=+ob.getAttribute('data-t'),i=+ob.getAttribute('data-i'),k=+ob.getAttribute('data-k');
+      if(state.a[K(t,i,0)]===k) delete state.a[K(t,i,0)]; else state.a[K(t,i,0)]=k;
+      delete state.c[t+'-'+i]; clearMarks(t,i); paint(t,i); save(); updateScore(); return;
+    }
+    var c=e.target.closest('[data-check]'); if(c){ checkTask(+c.getAttribute('data-check')); updateScore(); return; }
+    var r=e.target.closest('[data-reset]');
+    if(r){ var t2=+r.getAttribute('data-reset'); TASKS[t2].items.forEach(function(it,i){ for(var g=0; g<nGaps(it); g++) delete state.a[K(t2,i,g)]; delete state.c[t2+'-'+i]; paint(t2,i); clearMarks(t2,i); }); save(); updateScore(); }
+  });
+  document.getElementById('checkAllBtn').addEventListener('click',function(){ TASKS.forEach(function(_,t){ checkTask(t); }); updateScore(); container.scrollIntoView({behavior:'smooth'}); });
+  var rb=document.getElementById('resetAllBtn'), rt=null;
+  function disarm(){ clearTimeout(rt); rb.removeAttribute('data-armed'); rb.textContent='Restart'; }
+  rb.addEventListener('click',function(){
+    if(!rb.getAttribute('data-armed')){ rb.setAttribute('data-armed','1'); rb.textContent='Tap again to erase everything'; rt=setTimeout(disarm,4000); return; }
+    disarm(); wipe(); repaintAll(); window.scrollTo({top:0,behavior:'smooth'});
+  });
+  load(); if(!storageOK) showNote(); repaintAll();
+})();
+</script>
+</body>
+</html>
