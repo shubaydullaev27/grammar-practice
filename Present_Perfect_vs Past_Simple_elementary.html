@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Present Perfect vs Past Simple — Grammar Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#141416; --black-soft:#232327;
+    --yellow:#FFD530; --yellow-deep:#E7BC12;
+    --white:#FFFFFF; --paper:#F6F6F3; --panel:#FFFFFF;
+    --ink:#1B1B1D; --ink-soft:#5B5C60; --rule:#E4E3DC;
+    --good:#1E8F52; --good-bg:#E6F5EB;
+    --bad:#D1382F; --bad-bg:#FBEAE8;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Public Sans', sans-serif; line-height:1.55; font-size:16px;
+    padding: clamp(16px,4vw,48px) clamp(12px,3vw,20px) 80px;
+    -webkit-text-size-adjust:100%;
+  }
+  .sheet{ max-width:780px; margin:0 auto; background:var(--panel); border-radius:6px; overflow:hidden; box-shadow: 0 1px 0 rgba(20,20,22,.04), 0 24px 48px -30px rgba(20,20,22,.35); }
+
+  .masthead{ background:var(--black); color:var(--white); padding: clamp(24px,5vw,40px) clamp(20px,5vw,44px) clamp(20px,4vw,26px); position:relative; overflow:hidden; }
+  .dot-motif{ position:absolute; top:20px; right:24px; display:grid; grid-template-columns: repeat(3,7px); gap:6px; opacity:.9; }
+  .dot-motif span{ width:7px; height:7px; border-radius:50%; background:var(--yellow); }
+  .dot-motif span:nth-child(5){ background:var(--white); }
+  .eyebrow-row{ display:flex; justify-content:space-between; align-items:baseline; font-size:12.5px; color:rgba(255,255,255,.6); margin-bottom:14px; padding-right:50px; }
+  .eyebrow-row .brand{ color:var(--yellow); font-weight:600; }
+  .unit-label{ display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.08em; color:var(--black); background:var(--yellow); padding:5px 11px; border-radius:3px; margin-bottom:14px; }
+  h1{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(24px,6vw,36px); line-height:1.1; margin:0 0 8px; letter-spacing:-.01em; color:var(--white); }
+  .sub{ font-size:clamp(13.5px,3vw,15px); color:rgba(255,255,255,.72); margin:0; max-width:56ch; }
+
+  .progress-bar{ position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:14px; padding:12px clamp(16px,5vw,44px); background:var(--black-soft); border-bottom:2px solid var(--yellow); font-size:12.5px; color:rgba(255,255,255,.65); }
+  .progress-track{ flex:1; height:6px; background:rgba(255,255,255,.16); border-radius:3px; overflow:hidden; }
+  .progress-fill{ height:100%; width:0%; background:var(--yellow); transition:width .35s ease; }
+  .score-tally{ font-variant-numeric:tabular-nums; color:var(--white); font-weight:700; white-space:nowrap; font-size:13px; }
+
+  .rule-box{ margin: clamp(18px,4vw,28px) clamp(18px,5vw,44px) 0; background:var(--paper); border:1.5px solid var(--rule); border-left:4px solid var(--yellow); border-radius:0 6px 6px 0; padding: 18px 20px; font-size:14.5px; }
+  .rule-box h3{ font-family:'Fraunces',serif; font-size:17px; margin:0 0 10px; }
+  .rule-box .ex{ color:var(--ink-soft); font-style:italic; margin:4px 0 10px 0; }
+  .rule-box .form-line{ font-weight:700; margin:6px 0 14px; }
+  .rule-box .note-line{ margin-top:14px; font-size:13.5px; color:var(--ink-soft); }
+
+  section.block{ padding: clamp(20px,5vw,30px) clamp(18px,5vw,44px); border-bottom:1px solid var(--rule); }
+  section.block:last-of-type{ border-bottom:none; }
+  .block-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:14px; }
+  h2{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(18px,4vw,21px); margin:0; position:relative; padding-bottom:8px; }
+  h2::after{ content:""; position:absolute; left:0; bottom:0; width:34px; height:4px; background:var(--yellow); border-radius:2px; }
+  .block-count{ font-size:12.5px; color:var(--ink-soft); white-space:nowrap; padding-bottom:10px; }
+
+  .g-item{ padding:12px 0; border-bottom:1px dashed var(--rule); font-size:15.5px; line-height:2; }
+  .g-item:last-child{ border-bottom:none; }
+  .g-num{ font-family:'Fraunces',serif; color:var(--ink); background:var(--yellow); display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; font-size:13px; font-weight:700; margin-right:8px; vertical-align:middle; }
+  .g-hint{ color:var(--ink-soft); font-style:italic; font-size:13px; margin:0 2px; }
+  .answer-input{ border:1.5px solid var(--rule); background:var(--white); border-radius:5px; padding:7px 9px; font-family:inherit; font-size:15px; color:var(--ink); transition:border-color .15s, background .15s, box-shadow .15s; max-width:160px; width:140px; display:inline-block; margin:0 3px; text-align:center; }
+  .answer-input:focus{ outline:none; border-color:var(--black); box-shadow:0 0 0 3px rgba(255,213,48,.45); }
+  .answer-input.correct{ border-color:var(--good); background:var(--good-bg); }
+  .answer-input.incorrect{ border-color:var(--bad); background:var(--bad-bg); }
+  .g-feedback{ display:block; font-size:12.5px; margin-top:4px; color:var(--ink-soft); }
+  .g-feedback.correct{ color:var(--good); }
+  .g-feedback.incorrect{ color:var(--bad); }
+  .g-feedback strong{ color:var(--ink); font-weight:600; }
+
+  .controls{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  button{ font-family:'Public Sans',sans-serif; font-size:14px; font-weight:700; border-radius:5px; padding:12px 20px; cursor:pointer; border:1.5px solid transparent; transition:transform .08s, opacity .15s, background .15s; min-height:44px; }
+  button:active{ transform:translateY(1px); }
+  .btn-check{ background:var(--yellow); color:var(--black); }
+  .btn-check:hover{ background:var(--yellow-deep); }
+  .btn-ghost{ background:transparent; color:var(--ink-soft); border-color:var(--rule); }
+  .btn-ghost:hover{ color:var(--ink); border-color:var(--ink-soft); }
+
+  .summary{ padding: clamp(26px,5vw,34px) clamp(18px,5vw,44px) clamp(30px,6vw,44px); text-align:center; background:var(--black); color:var(--white); }
+  .summary-score{ font-family:'Fraunces',serif; font-size:clamp(34px,8vw,46px); font-weight:600; margin:6px 0 4px; color:var(--yellow); }
+  .summary-label{ color:rgba(255,255,255,.6); font-size:13px; margin-bottom:20px; }
+  .summary .controls{ justify-content:center; }
+  .summary .btn-ghost{ color:rgba(255,255,255,.7); border-color:rgba(255,255,255,.28); }
+  .summary .btn-ghost:hover{ color:var(--white); border-color:var(--white); }
+
+
+  .g-item .q{ display:block; }
+  .gap{ display:inline-block; min-width:70px; padding:0 6px; margin:0 3px; text-align:center; border-bottom:2px solid var(--ink); font-weight:700; line-height:1.4; }
+  .gap.filled{ background:rgba(255,213,48,.35); border-radius:3px 3px 0 0; }
+  .gap.correct{ border-color:var(--good); background:var(--good-bg); color:var(--good); }
+  .gap.incorrect{ border-color:var(--bad); background:var(--bad-bg); color:var(--bad); }
+  .opts{ display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+  button.opt{ background:var(--white); color:var(--ink); border:1.5px solid var(--rule); border-radius:5px; padding:8px 14px; font-size:14.5px; font-weight:600; min-height:44px; line-height:1.2; }
+  button.opt:hover{ border-color:var(--ink-soft); }
+  button.opt.selected{ background:var(--yellow); border-color:var(--black); color:var(--black); }
+  button.opt.correct{ background:var(--good-bg); border-color:var(--good); color:var(--good); }
+  button.opt.incorrect{ background:var(--bad-bg); border-color:var(--bad); color:var(--bad); }
+  @media (max-width:620px){ .opts button.opt{ flex:1 1 auto; } }
+
+  footer.note{ max-width:780px; margin:18px auto 0; font-size:12px; color:var(--ink-soft); text-align:center; padding:0 20px; }
+
+  @media (max-width:620px){
+    .controls{ flex-direction:column; }
+    .controls button{ width:100%; }
+    .answer-input{ width:110px; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+
+  /* ===== Explanation section ===== */
+  :root{
+    --will:#1E8F52; --will-bg:#E6F5EB;
+    --wont:#D1382F; --wont-bg:#FBEAE8;
+    --might:#1D6FD1; --might-bg:#E5F0FC;
+    --mnot:#8A3FC4; --mnot-bg:#F1E8FA;
+  }
+  .explain{ padding: clamp(20px,4vw,30px) clamp(18px,5vw,44px) 6px; border-bottom:1px solid var(--rule); }
+  .explain h3{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(18px,4vw,20px); margin:30px 0 12px; position:relative; padding-bottom:8px; }
+  .explain h3::after{ content:""; position:absolute; left:0; bottom:0; width:34px; height:4px; background:var(--yellow); border-radius:2px; }
+  .explain h3:first-of-type{ margin-top:0; }
+  .explain p{ margin:0 0 10px; font-size:15px; }
+  .explain .lead{ font-size:15.5px; }
+
+  mark{ background:none; padding:1px 7px; border-radius:4px; font-weight:700; white-space:nowrap; }
+  mark.will{ background:var(--will-bg); color:var(--will); box-shadow:inset 0 -2px 0 var(--will); }
+  mark.wont{ background:var(--wont-bg); color:var(--wont); box-shadow:inset 0 -2px 0 var(--wont); }
+  mark.might{ background:var(--might-bg); color:var(--might); box-shadow:inset 0 -2px 0 var(--might); }
+  mark.mnot{ background:var(--mnot-bg); color:var(--mnot); box-shadow:inset 0 -2px 0 var(--mnot); }
+  mark.verb{ background:rgba(255,213,48,.4); color:var(--ink); box-shadow:inset 0 -2px 0 var(--yellow-deep); }
+  mark.subj{ background:#EDEDE8; color:var(--ink); box-shadow:inset 0 -2px 0 #B9B8AE; }
+  mark.clue{ background:rgba(255,213,48,.55); color:var(--ink); font-weight:600; padding:0 4px; box-shadow:none; }
+
+  /* certainty scale */
+  .scale{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin:6px 0 0; }
+  .scale .cell{ color:#fff; padding:12px 8px 11px; text-align:center; }
+  .scale .cell:first-child{ border-radius:8px 0 0 8px; }
+  .scale .cell:nth-child(4){ border-radius:0 8px 8px 0; }
+  .scale .cell b{ display:block; font-size:clamp(15px,3.6vw,19px); font-family:'Fraunces',serif; font-weight:600; }
+  .scale .cell span{ display:block; font-size:12px; opacity:.92; margin-top:2px; }
+  .scale .c1{ background:var(--wont); } .scale .c2{ background:var(--mnot); }
+  .scale .c3{ background:var(--might); } .scale .c4{ background:var(--will); }
+  .scale-cap{ display:grid; grid-template-columns:1fr 2fr 1fr; gap:4px; margin-top:6px; font-size:12.5px; font-weight:600; text-align:center; color:var(--ink-soft); }
+  .scale-cap div{ border-top:3px solid var(--rule); padding-top:5px; }
+  .scale-cap .mid{ border-top-color:var(--yellow-deep); color:var(--ink); }
+
+  /* formula */
+  .formula{ display:flex; flex-wrap:wrap; align-items:stretch; gap:6px; margin:6px 0 14px; }
+  .formula .chip{ flex:1 1 120px; border-radius:6px; padding:9px 10px; text-align:center; font-size:14px; line-height:1.3; }
+  .formula .chip small{ display:block; font-size:11.5px; font-weight:500; opacity:.75; margin-top:2px; }
+  .formula .plus{ align-self:center; font-weight:800; color:var(--ink-soft); }
+  .chip.s{ background:#EDEDE8; font-weight:700; }
+  .chip.m{ background:var(--black); color:#fff; font-weight:700; }
+  .chip.m em{ font-style:normal; color:var(--yellow); }
+  .chip.v{ background:rgba(255,213,48,.45); font-weight:700; }
+  .chip.r{ background:var(--paper); border:1.5px solid var(--rule); font-weight:600; }
+
+  .tbl-wrap{ overflow-x:auto; margin:0 0 12px; }
+  table.forms{ width:100%; border-collapse:collapse; font-size:14.5px; min-width:460px; }
+  table.forms th{ text-align:left; background:var(--black); color:#fff; font-weight:600; padding:8px 10px; font-size:13px; }
+  table.forms td{ padding:10px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  table.forms td:first-child{ font-weight:700; white-space:nowrap; }
+
+  .callout{ border-radius:0 6px 6px 0; padding:12px 16px; font-size:14.5px; margin:12px 0; background:var(--paper); border:1.5px solid var(--rule); border-left:4px solid var(--yellow); }
+  .callout b.t{ display:block; margin-bottom:3px; }
+  .callout.bad{ border-left-color:var(--bad); }
+  .callout.bad .no{ color:var(--bad); font-weight:700; }
+  .callout .yes{ color:var(--good); font-weight:700; }
+  .callout ul{ margin:4px 0 0; padding-left:18px; }
+
+  /* meaning cards + keyword cards */
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .kcard{ border-radius:8px; border:1.5px solid var(--rule); border-top-width:5px; padding:14px 15px 14px; background:#fff; }
+  .kcard.will{ border-top-color:var(--will); } .kcard.wont{ border-top-color:var(--wont); }
+  .kcard.might{ border-top-color:var(--might); } .kcard.mnot{ border-top-color:var(--mnot); }
+  .kcard h4{ margin:0 0 2px; font-family:'Fraunces',serif; font-size:19px; font-weight:600; }
+  .kcard.will h4{ color:var(--will); } .kcard.wont h4{ color:var(--wont); }
+  .kcard.might h4{ color:var(--might); } .kcard.mnot h4{ color:var(--mnot); }
+  .kcard .mean{ font-size:13.5px; font-weight:600; color:var(--ink-soft); margin-bottom:9px; }
+  .kcard .lbl{ font-size:12px; font-weight:700; color:var(--ink-soft); margin:8px 0 5px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:5px; }
+  .chips span{ font-size:13px; padding:3px 9px; border-radius:99px; font-weight:600; }
+  .kcard.will .chips span{ background:var(--will-bg); color:#146A3B; }
+  .kcard.wont .chips span{ background:var(--wont-bg); color:#A22820; }
+  .kcard.might .chips span{ background:var(--might-bg); color:#134E96; }
+  .kcard.mnot .chips span{ background:var(--mnot-bg); color:#6A2D98; }
+  .kcard .eg{ font-size:13.5px; font-style:italic; margin-top:10px; padding-top:9px; border-top:1px dashed var(--rule); line-height:1.7; }
+  .kcard .eg mark{ font-style:normal; }
+
+  /* decision steps */
+  .steps{ list-style:none; margin:0; padding:0; counter-reset:s; }
+  .steps li{ counter-increment:s; position:relative; padding:10px 12px 10px 48px; margin-bottom:8px; background:var(--paper); border-radius:6px; font-size:14.5px; }
+  .steps li::before{ content:counter(s); position:absolute; left:12px; top:9px; width:26px; height:26px; border-radius:50%; background:var(--yellow); font-family:'Fraunces',serif; font-weight:700; text-align:center; line-height:26px; }
+  .pair{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .pair > div{ background:#fff; border-radius:8px; border:1.5px solid var(--rule); padding:11px 13px; font-size:14px; }
+  .pair b{ display:block; margin-bottom:3px; }
+  .explain-end{ height:22px; }
+
+  @media (max-width:620px){
+    .grid2, .pair{ grid-template-columns:1fr; }
+    .scale .cell span{ font-size:11px; }
+    .formula .plus{ display:none; }
+  }
+
+  /* ===== Past tenses additions ===== */
+  :root{ --ps:#1D6FD1; --ps-bg:#E5F0FC; --pc:#8A3FC4; --pc-bg:#F1E8FA; }
+  mark.ps{ background:var(--ps-bg); color:var(--ps); box-shadow:inset 0 -2px 0 var(--ps); }
+  mark.pc{ background:var(--pc-bg); color:var(--pc); box-shadow:inset 0 -2px 0 var(--pc); }
+  mark.aux{ background:rgba(255,213,48,.4); color:var(--ink); box-shadow:inset 0 -2px 0 var(--yellow-deep); }
+  .kcard.ps{ border-top-color:var(--ps); } .kcard.pc{ border-top-color:var(--pc); }
+  .kcard.ps h4{ color:var(--ps); } .kcard.pc h4{ color:var(--pc); }
+  .kcard.ps .chips span{ background:var(--ps-bg); color:#134E96; }
+  .kcard.pc .chips span{ background:var(--pc-bg); color:#6A2D98; }
+  .kcard .think{ font-size:13px; font-weight:700; margin-top:8px; }
+  .kcard.ps .think{ color:var(--ps); } .kcard.pc .think{ color:var(--pc); }
+  .kcard ul{ margin:6px 0 0; padding-left:18px; font-size:14px; }
+  .kcard li{ margin-bottom:4px; }
+  table.forms td:first-child{ white-space:normal; min-width:84px; }
+  table.forms th.ps{ background:var(--ps); } table.forms th.pc{ background:var(--pc); } table.forms th.blank{ background:var(--black); }
+  table.forms .pat{ display:block; font-weight:700; margin-bottom:3px; }
+  table.forms .eg{ display:block; color:var(--ink-soft); font-style:italic; font-size:14px; }
+
+  /* timeline */
+  .timeline{ margin:8px 0 14px; }
+  .tl-track{ position:relative; height:46px; background:var(--pc-bg); border:2px solid var(--pc); border-radius:8px; display:flex; align-items:center; padding:0 14px; color:var(--pc); font-weight:700; font-size:14px; }
+  .tl-track .arrow{ position:absolute; right:-2px; top:50%; width:0; height:0; border-left:12px solid var(--pc); border-top:8px solid transparent; border-bottom:8px solid transparent; transform:translateY(-50%) translateX(100%); }
+  .tl-event{ position:absolute; left:62%; top:-14px; bottom:-14px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .tl-event i{ display:block; width:4px; height:100%; background:var(--ps); border-radius:2px; }
+  .tl-note{ display:flex; justify-content:space-between; font-size:13px; margin-top:20px; font-weight:600; }
+  .tl-note span:first-child{ color:var(--pc); } .tl-note span:last-child{ color:var(--ps); width:38%; text-align:center; }
+  .tl-flag{ position:absolute; left:62%; transform:translateX(-50%); top:-34px; background:var(--ps); color:#fff; font-size:12.5px; font-weight:700; padding:3px 9px; border-radius:99px; white-space:nowrap; }
+
+  .ex-sub{ font-size:13.5px; font-weight:600; color:var(--ink-soft); margin-top:6px; }
+  .g-pre{ font-size:14.5px; font-weight:600; background:var(--paper); border-radius:6px; padding:6px 10px; line-height:1.5; margin-bottom:4px; }
+  table.forms mark{ white-space:normal; }
+  @media (max-width:620px){
+    table.forms{ min-width:0; font-size:12.5px; table-layout:fixed; }
+    table.forms th, table.forms td{ padding:7px 5px; overflow-wrap:break-word; }
+    table.forms td:first-child{ min-width:0; }
+    table.forms mark{ padding:0 2px; }
+  }
+
+  /* inline answer fields */
+  .answer-input{ width:150px; max-width:100%; }.g-hint{ font-style:normal; font-weight:700; color:var(--ink); }
+  .g-item .q{ line-height:2.3; }
+  .g-feedback{ margin-top:2px; }
+  .ex-hint{ font-size:14px; color:var(--ink-soft); margin:0 0 10px; }
+  @media (max-width:620px){
+    .answer-input{ width:130px; }
+    .tl-note span:last-child{ width:45%; }
+  }
+
+  .tabbar{ position:sticky; top:0; z-index:6; background:var(--black-soft); border-bottom:3px solid var(--yellow); }
+  .tabs{ display:flex; }
+  button.tab{ flex:1; background:transparent; color:rgba(255,255,255,.72); border:0; border-radius:0; padding:10px 6px; font-size:14px; line-height:1.25; min-height:52px; }
+  button.tab small{ display:block; font-size:11.5px; font-weight:600; opacity:.8; font-variant-numeric:tabular-nums; }
+  button.tab:hover{ color:#fff; }
+  button.tab.active{ background:var(--yellow); color:var(--black); }
+  .tabprog{ height:4px; background:rgba(255,255,255,.16); }
+  .tabprog div{ height:100%; width:0; background:var(--yellow); transition:width .35s; }
+  .page{ display:none; } .page.active{ display:block; }
+  .vgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:6px 14px; margin:6px 0 14px; font-size:14px; }
+  .vgrid div{ padding:5px 8px; background:var(--paper); border-radius:5px; }
+  .bank{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; padding:10px 12px; border:1.5px solid var(--ink); border-radius:6px; justify-content:center; }
+  .bank span, .bank button.bk{ font-weight:700; padding:2px 10px; background:rgba(255,213,48,.45); border-radius:99px; font-size:14px; }
+  .bank button.bk{ border:1.5px solid transparent; min-height:36px; color:var(--ink); cursor:pointer; font-family:inherit; }
+  .bank button.bk:hover{ border-color:var(--black); }
+  .bank button.bk.used{ text-decoration:line-through; text-decoration-thickness:2px; opacity:.45; background:var(--rule); }
+  .red{ color:#E4472E; }
+  .exw{ color:#E4472E; font-weight:700; text-decoration:line-through; text-decoration-thickness:2px; margin:0 2px; }
+  .bank button.bk.inl, button.bk.inl{ background:none; color:#E4472E; padding:0 3px; min-height:0; border:0; border-bottom:2px solid transparent; border-radius:0; font-size:inherit; font-weight:700; cursor:pointer; font-family:inherit; }
+  button.bk.inl:hover{ border-bottom-color:#E4472E; }
+  button.bk.inl.used{ text-decoration:line-through; text-decoration-thickness:2px; opacity:.5; background:none; }
+  .picknote{ display:block; margin-top:6px; font-size:13.5px; font-weight:500; }
+  .ex-intro{ font-size:14.5px; margin:0 0 10px; }
+  .g-post{ display:block; font-size:15px; color:var(--ink-soft); margin:2px 0 0 30px; }
+  .answer-input.full{ display:block; width:100%; max-width:100%; margin:6px 0 0; text-align:left; padding:9px 11px; }
+  .g-item .q-text{ font-weight:600; }
+  .g-hint{ font-style:normal; font-weight:700; color:var(--ink); }
+  .answer-input{ width:175px; max-width:100%; }
+  .block-head h2{ margin:0; }
+  .tbl-wrap{ overflow-x:auto; margin:0 0 12px; }
+  @media (max-width:620px){ .answer-input{ width:155px; } button.tab{ font-size:12.5px; padding:8px 2px; } }
+  .ex-hint mark{ white-space:normal; }
+
+  @media (max-width:620px){ table.forms{ min-width:0; font-size:12.5px; } table.forms th, table.forms td{ padding:7px 5px; } table.forms td:first-child{ min-width:0; } table.forms mark{ white-space:normal; padding:0 2px; } }
+
+  .g-item .opts{ margin:8px 0 0 30px; }
+  .g-item .gap{ min-width:90px; }
+  button.opt{ min-width:110px; text-align:left; }
+  .optl{ opacity:.6; font-weight:700; margin-right:6px; }
+  button.opt.selected .optl{ opacity:1; }
+  .g-text .q{ display:block; line-height:2.6; }
+  .g-text .answer-input{ width:130px; }
+  sup.gn{ font-size:11px; font-weight:800; margin:0 3px 0 5px; color:#555; }
+  .g-text{ display:block; }
+  /* ---- explanation visuals ---- */
+  .hero{ background:var(--black); border-radius:14px; padding:18px 16px 8px; margin:4px 0 18px; border-bottom:5px solid var(--yellow); }
+  .hero-t{ color:#fff; font-size:17px; text-align:center; margin-bottom:4px; line-height:1.4; }
+  .hero-t span{ color:var(--yellow); font-weight:800; }
+  svg.tl,svg.sc,svg.scale2{ width:100%; height:auto; display:block; }
+  svg text{ font-family:'Public Sans',system-ui,sans-serif; }
+  .pulse{ transform-origin:520px 108px; transform-box:view-box; animation:pls 2s ease-out infinite; opacity:.5; }
+  @keyframes pls{ 0%{ transform:scale(.8); opacity:.7;} 100%{ transform:scale(2.2); opacity:0;} }
+  .arc{ stroke-dasharray:700; stroke-dashoffset:0; transition:stroke-dashoffset 1.8s ease .2s; }
+  .js .rv:not(.in) .arc{ stroke-dashoffset:700; }
+  .rv{ transition:opacity .6s ease, transform .6s ease; }
+  .js .rv:not(.in){ opacity:0; transform:translateY(16px); }
+  .fm{ display:flex; flex-direction:column; gap:8px; margin:8px 0 14px; }
+  .frow{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .fl{ width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:800; color:#fff; flex:none; font-size:17px; }
+  .fl.plus{ background:var(--will); } .fl.minus{ background:var(--wont); } .fl.q{ background:var(--ps); }
+  .fp{ padding:7px 12px; border-radius:8px; font-weight:700; font-size:14.5px; border:2px solid transparent; }
+  .fp.s{ background:#EDEDE8; color:var(--ink); }
+  .fp.a{ background:rgba(255,213,48,.55); border-color:var(--yellow-deep); color:var(--ink); }
+  .fp.a.n{ background:var(--wont-bg); border-color:var(--wont); color:var(--wont); }
+  .fp.v{ background:var(--ps-bg); border-color:var(--ps); color:var(--ps); }
+  .frow .fp::before{ content:none; }
+  .frow .fp + .fp{ position:relative; margin-left:6px; }
+  .frow .fp + .fp::after{ content:"+"; position:absolute; left:-13px; top:50%; transform:translateY(-50%); font-weight:800; color:var(--ink-soft); font-size:13px; }
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:6px; }
+  .ex3{ border-radius:10px; padding:10px 12px 8px; background:#fff; border:1.5px solid var(--rule); border-left-width:6px; position:relative; }
+  .ex3.plus{ border-left-color:var(--will); } .ex3.minus{ border-left-color:var(--wont); } .ex3.q{ border-left-color:var(--ps); }
+  .ex3 .tag{ font-weight:800; font-size:18px; line-height:1; margin-bottom:4px; }
+  .ex3.plus .tag{ color:var(--will);} .ex3.minus .tag{ color:var(--wont);} .ex3.q .tag{ color:var(--ps);}
+  .ex3 .s{ font-size:14px; margin:3px 0; font-style:italic; } .ex3 u{ text-decoration:none; font-weight:800; font-style:normal; background:rgba(255,213,48,.55); padding:0 3px; border-radius:3px; }
+  .kcard .cap{ font-size:13.5px; line-height:1.55; margin-top:6px; }
+  .kcard svg.sc{ margin:4px 0 0; }
+  .why{ display:flex; gap:12px; align-items:flex-start; background:#fff; border:1.5px solid var(--rule); border-radius:10px; padding:12px 14px; font-size:14.5px; }
+  .why .ic{ flex:none; width:38px; height:38px; border-radius:50%; background:var(--ps); color:#fff; font-weight:800; font-size:20px; display:flex; align-items:center; justify-content:center; }
+  .why .ic.st{ background:var(--yellow); color:var(--black); }
+  .yn{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0 4px; }
+  .yn > div{ border-radius:10px; padding:12px 14px; font-size:15px; font-weight:600; }
+  .yn .ok{ background:var(--good-bg); color:var(--good); border:1.5px solid var(--good); }
+  .yn .no{ background:var(--bad-bg); color:var(--bad); border:1.5px solid var(--bad); }
+  .yn small{ display:block; font-weight:600; font-size:12px; margin-top:4px; }
+  .yn .mk{ font-size:18px; font-weight:800; margin-right:4px; }
+  .swap{ background:var(--paper); border:1.5px solid var(--rule); border-radius:12px; padding:14px; text-align:center; margin-bottom:12px; }
+  .srow{ display:flex; gap:8px; justify-content:center; }
+  .srow .w{ padding:8px 16px; border-radius:8px; background:#fff; border:2px solid var(--rule); font-weight:800; font-size:17px; }
+  .srow .w.h{ background:rgba(255,213,48,.55); border-color:var(--yellow-deep); }
+  .sarr{ margin:8px 0; font-size:13px; font-weight:700; color:var(--ink-soft); }
+  .sarr span{ display:inline-flex; width:30px; height:30px; border-radius:50%; background:var(--black); color:var(--yellow); align-items:center; justify-content:center; font-size:17px; margin-right:6px; vertical-align:middle; }
+  .chat{ display:flex; flex-direction:column; gap:7px; margin-bottom:12px; }
+  .chat .b{ max-width:78%; padding:9px 14px; border-radius:16px; font-size:14.5px; }
+  .chat .a{ background:#EDEDE8; border-bottom-left-radius:4px; align-self:flex-start; font-weight:600; }
+  .chat .r{ align-self:flex-end; border-bottom-right-radius:4px; color:#fff; margin-bottom:6px; }
+  .chat .r.yes{ background:var(--will); } .chat .r.no{ background:var(--wont); }
+  th.aux2{ background:var(--will) !important; }
+  .hero2{ background:var(--paper); border:1.5px solid var(--rule); border-radius:12px; padding:12px 10px 4px; margin-bottom:12px; }
+  @media (max-width:620px){ .grid3{ grid-template-columns:1fr; } .yn{ grid-template-columns:1fr; } .chat .b{ max-width:92%; } .hero-t{ font-size:15px; } }
+  @media (prefers-reduced-motion:reduce){ .pulse{ animation:none; } .rv,.arc{ transition:none; } }
+  .dq{ background:var(--yellow); color:var(--black); font-weight:800; font-size:16px; text-align:center; padding:10px 16px; border-radius:999px; margin:10px auto 8px; max-width:420px; }
+  .dbr{ display:grid; grid-template-columns:1fr 1fr; gap:12px; padding-bottom:12px; }
+  .dlab{ color:var(--yellow); font-weight:800; text-align:center; letter-spacing:1px; margin-bottom:5px; font-size:15px; }
+  .dbox{ border-radius:12px; padding:12px 10px; text-align:center; color:#fff; display:flex; flex-direction:column; gap:3px; }
+  .dbox b{ font-size:16px; letter-spacing:.5px; } .dbox span{ font-weight:700; font-size:14px; } .dbox small{ font-size:12px; opacity:.85; }
+  .dbox.pcb{ background:var(--pc); } .dbox.ppb{ background:var(--ps); }
+  .kcard svg.sc{ margin:4px 0 12px; }
+  .formula-chip{ display:flex; gap:8px; flex-wrap:wrap; margin:2px 0 6px; }
+  .formula-chip .fp{ padding:5px 11px; font-size:13.5px; }
+  .fp.s{ background:#EDEDE8; color:var(--ink); }
+  table.cmp td{ font-size:14px; vertical-align:middle; }
+  table.cmp th{ font-size:14px; }
+  .chat.mini{ margin:6px 0 10px; }
+  .chat.mini .b{ max-width:92%; }
+  .chat.conv .b{ max-width:86%; position:relative; padding-top:20px; }
+  .chat.conv .b.r.pst{ background:var(--pc); }
+  .chat.conv .b.a{ border-left:5px solid var(--ps); }
+  .tg{ position:absolute; top:4px; left:12px; font-size:10px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; }
+  .tg.pp{ color:var(--ps); } .tg.ps{ color:var(--pc); }
+  .chat.conv .b.r .tg{ color:#fff; opacity:.85; }
+  .chat.conv .b.a .tg.ps{ color:var(--pc); }
+  .scale-note{ font-size:13px; color:var(--ink-soft); margin-top:8px; }
+  @media (max-width:620px){ .g-item .opts{ margin-left:0; } .scale .cell b{ font-size:13px; } }
+</style>
+</head>
+<body>
+<noscript><div style="background:#D1382F; color:#fff; text-align:center; padding:16px 18px; font-family:'Public Sans', sans-serif; font-size:14px; font-weight:700; line-height:1.5;">⚠ This page can't check or clear your answers here — it needs to be opened in Safari or Chrome, not a file preview screen.<br><span style="font-weight:500;">Tap the Share icon and choose "Open in Safari," or ask your teacher for the live link.</span></div></noscript>
+<div class="sheet">
+  <div class="masthead">
+    <div class="dot-motif"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="eyebrow-row"><span><span class="brand">Inter Nation</span> · English Practice Sheet</span></div>
+    <div class="unit-label">GRAMMAR PRACTICE</div>
+    <h1>Present Perfect vs Past Simple</h1>
+    <p class="sub">Read the guide, then choose or type the correct answer. Check your answers exercise by exercise. Your progress is saved on this device.</p>
+  </div>
+  <div class="progress-bar"><span>Progress</span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span class="score-tally" id="scoreTally">0 / 100</span></div>
+  <div class="explain">
+  <div class="hero rv">
+    <div class="hero-t"><span>Past simple</span> or <span>present perfect</span>?</div>
+    <div class="dq">Do we say or know <b>WHEN</b> it happened?</div>
+    <div class="dbr">
+      <div class="dcol"><div class="dlab">YES ↓</div><div class="dbox pcb"><b>PAST SIMPLE</b><span>V2 / ed</span><small>yesterday · in 2013 · last week</small></div></div>
+      <div class="dcol"><div class="dlab">NO ↓</div><div class="dbox ppb"><b>PRESENT PERFECT</b><span>have / has + V3 / ed</span><small>ever · never · many times</small></div></div>
+    </div>
+  </div>
+
+  <h3>1. Two tenses, two ideas</h3>
+  <div class="grid2 rv">
+    <div class="kcard ps"><h4>Present perfect</h4>
+      <div class="formula-chip"><span class="fp a">have / has</span><span class="fp v">V3/ed</span></div>
+      <svg class="sc" viewBox="0 0 300 96" role="img" aria-label="Present perfect timeline">
+      <defs><marker id="ahb" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#1D6FD1"/></marker></defs>
+      <line x1="14" y1="70" x2="286" y2="70" stroke="#d9d8d0" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="90" cy="70" r="8" fill="#fff" stroke="#1D6FD1" stroke-width="4"/>
+      <text x="90" y="54" text-anchor="middle" font-size="17" font-weight="800" fill="#1D6FD1">?</text>
+      <path class="arc" d="M96 62 Q180 6 244 60" fill="none" stroke="#1D6FD1" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ahb)"/>
+      <circle cx="250" cy="70" r="9" fill="#FFD530" stroke="#141416" stroke-width="3"/>
+      <text x="250" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="#141416" letter-spacing="1">NOW</text>
+      <text x="90" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#5B5C60">when? / not important</text>
+    </svg>
+      <div class="mean">We <b>don’t know</b> or <b>don’t say when</b> it happened. The experience is important now.</div>
+      <div class="lbl">Time words</div><div class="chips"><span>ever</span><span>never</span><span>once</span><span>twice</span><span>many times</span><span>for …</span><span>since …</span></div>
+      <div class="eg" style="border:none;padding:0;margin-top:8px">I’ve <mark class="ps">never driven</mark> a Ferrari.<br>She’s <mark class="ps">been</mark> to Rio <mark class="ps">many times</mark>.</div></div>
+    <div class="kcard pc"><h4>Past simple</h4>
+      <div class="formula-chip"><span class="fp s">V2 / ed</span></div>
+      <svg class="sc" viewBox="0 0 300 96" role="img" aria-label="Past simple timeline">
+      <line x1="14" y1="70" x2="286" y2="70" stroke="#d9d8d0" stroke-width="4" stroke-linecap="round"/>
+      <rect x="62" y="22" width="88" height="26" rx="13" fill="#8A3FC4"/>
+      <text x="106" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">in 2013</text>
+      <path d="M106 48 v14" stroke="#8A3FC4" stroke-width="3"/>
+      <circle cx="106" cy="70" r="8" fill="#8A3FC4"/>
+      <circle cx="250" cy="70" r="9" fill="#FFD530" stroke="#141416" stroke-width="3"/>
+      <text x="250" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="#141416" letter-spacing="1">NOW</text>
+      <text x="106" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#5B5C60">finished time</text>
+    </svg>
+      <div class="mean">We <b>know when</b> it happened. The time is <b>finished</b>.</div>
+      <div class="lbl">Time words</div><div class="chips"><span>yesterday</span><span>last week</span><span>last summer</span><span>in 2013</span><span>two days ago</span><span>when I was …</span></div>
+      <div class="eg" style="border:none;padding:0;margin-top:8px">I <mark class="pc">drove</mark> a Porsche <mark class="pc">last summer</mark>.<br>She <mark class="pc">went</mark> to Rio <mark class="pc">in 2013</mark>.</div></div>
+  </div>
+  <div class="callout rv"><b class="t">for and since = present perfect</b>
+    <i>We’ve loved this singer <mark class="ps">for</mark> many years.</i> (a period of time)<br>
+    <i>Our neighbour’s been in hospital <mark class="ps">since</mark> Friday.</i> (a starting point)</div>
+
+  <h3>2. Same verb, different tense</h3>
+  <div class="tbl-wrap rv"><table class="forms cmp">
+    <tr><th class="ps">Present perfect</th><th class="pc">Past simple</th></tr>
+    <tr><td>I’ve <mark class="ps">seen</mark> lots of horror films.</td><td>I <mark class="pc">watched</mark> lots of horror films <mark class="pc">when I was a teenager</mark>.</td></tr>
+    <tr><td>She’s <mark class="ps">been</mark> to Rio <mark class="ps">many times</mark>.</td><td>She <mark class="pc">went</mark> to Rio <mark class="pc">in 2013</mark>.</td></tr>
+    <tr><td>I’ve <mark class="ps">never driven</mark> a Ferrari.</td><td>I <mark class="pc">drove</mark> a Porsche <mark class="pc">last summer</mark>.</td></tr>
+    <tr><td>They’ve had dinner at my house <mark class="ps">once</mark>.</td><td>Last May, we <mark class="pc">went</mark> to see a wonderful concert.</td></tr>
+  </table></div>
+  <div class="yn rv">
+    <div class="ok"><span class="mk">✔</span> I watched lots of horror films when I was a teenager.</div>
+    <div class="no"><span class="mk">✘</span> <s>I’ve seen lots of horror films when I was a teenager.</s><small>A finished time (when I was a teenager) → past simple.</small></div>
+  </div>
+
+  <h3>3. Questions and short answers</h3>
+  <div class="grid2 rv">
+    <div class="kcard ps"><h4>Present perfect</h4>
+      <div class="chat mini"><div class="b a">Have you ever seen a silent film?</div><div class="b r no">No, I <b>haven’t</b>.</div></div>
+      <div class="mean"><b>Have / Has</b> + subject + V3/ed<br>Yes, I <b>have</b>. / No, I <b>haven’t</b>.</div></div>
+    <div class="kcard pc"><h4>Past simple</h4>
+      <div class="chat mini"><div class="b a">Did you see The Artist last weekend?</div><div class="b r no">No, I <b>didn’t</b>.</div></div>
+      <div class="mean"><b>Did</b> + subject + V1<br>Yes, I <b>did</b>. / No, I <b>didn’t</b>.</div></div>
+  </div>
+
+  <h3>4. From present perfect to past simple</h3>
+  <p>We often <b>start</b> with the present perfect and then <b>change</b> to the past simple to give more details.</p>
+  <div class="chat conv rv">
+    <div class="b a"><span class="tg pp">present perfect</span>Have you ever <b>stayed</b> in an expensive hotel?</div>
+    <div class="b r pst"><span class="tg ps">past simple</span>Yes, I <b>stayed</b> at the Shangri-La last September.</div>
+    <div class="b a"><span class="tg ps">past simple</span><b>Did</b> you <b>enjoy</b> it?</div>
+    <div class="b r pst"><span class="tg ps">past simple</span>Yes, I <b>did</b>. It <b>was</b> amazing!</div>
+  </div>
+
+  <h3>5. Quick check</h3>
+  <ol class="steps rv">
+    <li>Is there a <b>finished time</b> (<i>yesterday, last week, in 2013, ago</i>)? → <mark class="pc">past simple</mark></li>
+    <li>Is the time <b>not said</b>, or is it <b>ever / never / many times / for / since</b>? → <mark class="ps">present perfect</mark></li>
+    <li><b>Questions:</b> <i>Did you …?</i> (past simple) or <i>Have you …? / Has he …?</i> (present perfect)</li>
+    <li>We <b>never</b> use a finished time with the present perfect.</li>
+  </ol>
+  <div class="explain-end"></div>
+</div>
+  <div id="tasksContainer"></div>
+  <div class="summary">
+    <div class="summary-label">Total score</div>
+    <div class="summary-score" id="totalScore">0 / 100</div>
+    <div class="summary-label" id="totalPercent">0% correct</div>
+    <div class="controls"><button class="btn-check" id="checkAllBtn">Check everything</button><button class="btn-ghost" id="resetAllBtn">Restart</button></div>
+  </div>
+</div>
+<footer class="note">Present perfect vs past simple — for individual practice. Your answers are saved on this device until you press Restart.<br><span id="saveNote" style="opacity:.8;">If the buttons don’t respond, open this page in Safari or Chrome (Share → Open in Browser) rather than a file preview screen.</span></footer>
+<script>
+var TASKS = [{"title": "Exercise 1", "hint": "Choose the correct form: <b>past simple</b> or <b>present perfect</b>.", "items": [{"q": "I _______________ my keys yesterday.", "o": ["have lost", "lost"], "c": 1}, {"q": "She _______________ in London for five years.", "o": ["lived", "has lived"], "c": 1}, {"q": "They _______________ to Rome in 2019.", "o": ["went", "have been"], "c": 0}, {"q": "We _______________ to that museum many times.", "o": ["went", "have been"], "c": 1}, {"q": "He _______________ his leg last week.", "o": ["has broken", "broke"], "c": 1}, {"q": "_______________ you ever eaten sushi?", "o": ["Have", "Did"], "c": 0}, {"q": "_______________ you watch the match last night?", "o": ["Did", "Have"], "c": 0}, {"q": "She _______________ never ridden a horse.", "o": ["did", "has"], "c": 1}, {"q": "My parents _______________ married in 1998.", "o": ["got", "have got"], "c": 0}, {"q": "We _______________ him for ten years.", "o": ["have known", "knew"], "c": 0}]}, {"title": "Exercise 2", "hint": "Write the <b>past simple</b> of the verb in brackets.", "items": [{"q": "She _______________ (go) to Rio in 2013.", "a": [["went"]]}, {"q": "I _______________ (drive) a Porsche last summer.", "a": [["drove"]]}, {"q": "They _______________ (see) a concert last weekend.", "a": [["saw"]]}, {"q": "We _______________ (stay) at a hotel last September.", "a": [["stayed"]]}, {"q": "He _______________ (watch) horror films when he was a teenager.", "a": [["watched"]]}, {"q": "My sister _______________ (call) me two hours ago.", "a": [["called"]]}, {"q": "I _______________ (buy) this bag yesterday.", "a": [["bought"]]}, {"q": "The film _______________ (start) at eight o’clock.", "a": [["started"]]}, {"q": "We _______________ (have) dinner in a café last night.", "a": [["had"]]}, {"q": "Ali _______________ (win) a prize in 2020.", "a": [["won"]]}]}, {"title": "Exercise 3", "hint": "Write the <b>present perfect</b> of the verb in brackets.", "items": [{"q": "She _______________ (be) to Rio many times.", "a": [["has been", "'s been"]]}, {"q": "I _______________ (never / drive) a Ferrari.", "a": [["have never driven", "'ve never driven"]]}, {"q": "_______________ you ever _______________ (see) a silent film?", "a": [["Have"], ["seen"]]}, {"q": "They _______________ (have) dinner at my house once.", "a": [["have had", "'ve had"]]}, {"q": "He _______________ (live) here for ten years.", "a": [["has lived", "'s lived"]]}, {"q": "We _______________ (know) each other since 2015.", "a": [["have known", "'ve known"]]}, {"q": "_______________ she ever _______________ (write) a book?", "a": [["Has"], ["written"]]}, {"q": "I _______________ (not eat) sushi.", "a": [["haven't eaten", "'ve not eaten"]]}, {"q": "My uncle _______________ (work) in a bank since 2010.", "a": [["has worked", "'s worked"]]}, {"q": "They _______________ (play) in a band for three years.", "a": [["have played", "'ve played"]]}]}, {"title": "Exercise 4", "hint": "Fill in the blanks with the correct form of the verb in brackets: <b>past simple</b> or <b>present perfect</b>.", "items": [{"q": "He _______________ (visit) an art gallery in 2023.", "a": [["visited"]]}, {"q": "We _______________ (love) this singer for many years.", "a": [["have loved", "'ve loved"]]}, {"q": "I _______________ (never / be) to Australia.", "a": [["have never been", "'ve never been"]]}, {"q": "_______________ you ever _______________ (hear) such an unbelievable story?", "a": [["Have"], ["heard"]]}, {"q": "When I was a child, I _______________ (live) in Poland.", "a": [["lived"]]}, {"q": "They _______________ (return) three days ago.", "a": [["returned"]]}, {"q": "They _______________ (work) on this app for several years.", "a": [["have worked", "'ve worked"]]}, {"q": "Our neighbour _______________ (be) in hospital since Friday.", "a": [["has been", "'s been"]]}, {"q": "_______________ you _______________ (travel) abroad many times?", "a": [["Have"], ["travelled", "traveled"]]}, {"q": "She _______________ (buy) a new bag yesterday.", "a": [["bought"]]}]}, {"title": "Exercise 5", "hint": "Complete the sentences with the <b>past simple</b> or the <b>present perfect</b>. Make a <b>positive (+)</b>, <b>negative (–)</b> sentence or a <b>question (?)</b> as shown.", "items": [{"q": "I _______________ (watch) that film last Monday. (+)", "a": [["watched"]]}, {"q": "She _______________ (help) her friend with the homework last night. (+)", "a": [["helped"]]}, {"q": "_______________ you _______________ (finish) your homework yesterday? (?)", "a": [["Did"], ["finish"]]}, {"q": "We _______________ (not see) that film before. (–)", "a": [["haven't seen", "'ve not seen"]]}, {"q": "_______________ he ever _______________ (win) a competition? (?)", "a": [["Has"], ["won"]]}, {"q": "They _______________ (not go) to school yesterday. (–)", "a": [["didn't go"]]}, {"q": "My parents _______________ (never / be) to Japan. (+)", "a": [["have never been", "'ve never been"]]}, {"q": "_______________ she _______________ (call) you last night? (?)", "a": [["Did"], ["call"]]}, {"q": "I _______________ (not buy) a new phone last year. (–)", "a": [["didn't buy"]]}, {"q": "He _______________ (live) in this town for twenty years. (+)", "a": [["has lived", "'s lived"]]}]}, {"title": "Exercise 6", "hint": "Write the sentences. Use the <b>past simple</b> or the <b>present perfect</b>. Make a question or a negative sentence if necessary.", "items": [{"q": "(you / ever / eat / sushi?)", "a": [["Have you ever eaten sushi?"]], "full": true}, {"q": "(I / see / that film / last week)", "a": [["I saw that film last week."]], "full": true}, {"q": "(she / never / visit / Paris)", "a": [["She has never visited Paris.", "She's never visited Paris."]], "full": true}, {"q": "(they / buy / a car / in 2020)", "a": [["They bought a car in 2020."]], "full": true}, {"q": "(you / watch / the match / yesterday?)", "a": [["Did you watch the match yesterday?"]], "full": true}, {"q": "(he / live / here / for ten years)", "a": [["He has lived here for ten years.", "He's lived here for ten years."]], "full": true}, {"q": "(we / not go / to the park / last Sunday)", "a": [["We didn't go to the park last Sunday."]], "full": true}, {"q": "(Anna / ever / win / a prize?)", "a": [["Has Anna ever won a prize?"]], "full": true}, {"q": "(I / not eat / meat / since January)", "a": [["I haven't eaten meat since January."]], "full": true}, {"q": "(they / arrive / two hours ago)", "a": [["They arrived two hours ago."]], "full": true}]}, {"title": "Exercise 7", "hint": "Complete the <b>conversations</b> with the <b>present perfect</b> or the <b>past simple</b> form of the words in brackets.", "items": [{"q": "A: _______________ (you / ever / learn) foreign languages?", "a": [["Have you ever learned", "'ve you ever learned", "Have you ever learnt", "'ve you ever learnt"]]}, {"q": "B: Yes, I have. _______________ (I / start) Japanese last year.", "a": [["I started"]]}, {"q": "A: _______________ (you / see) Mike?", "a": [["Have you seen", "'ve you seen"]]}, {"q": "B: No, what _______________ (happen) this time?", "a": [["has happened", "'s happened"]]}, {"q": "A: Well, yesterday _______________ (he / have) a car accident.", "a": [["he had"]]}, {"q": "A: _______________ (you / ever / visit) that museum?", "a": [["Have you ever visited", "'ve you ever visited"]]}, {"q": "B: Yes, I have. _______________ (I / go) there last weekend.", "a": [["I went"]]}, {"q": "A: _______________ (you / hear) the news about Askar?", "a": [["Have you heard", "'ve you heard"]]}, {"q": "B: No, what _______________ (happen) this time?", "a": [["has happened", "'s happened"]]}, {"q": "A: Well, last night _______________ (he / break) his leg.", "a": [["he broke"]]}]}, {"title": "Exercise 8", "hint": "Complete the text with the <b>past simple</b> or the <b>present perfect</b> form of the verb in brackets.", "items": [{"q": "Nadia is a talented painter. She _______________ (paint) pictures for ten years. Last year she _______________ (win) a big prize at a competition. She _______________ (never / sell) a picture, but many people want to buy one. Two years ago, she _______________ (visit) Paris and _______________ (see) the Mona Lisa.", "a": [["has painted", "'s painted"], ["won"], ["has never sold", "'s never sold"], ["visited"], ["saw"]], "text": true, "n0": 0}, {"q": "Nadia loves travelling. She _______________ (be) to six countries. In 2022 she _______________ (go) to Italy with her sister. They _______________ (love) the food there! She says she _______________ (never / eat) such a good pizza. Last weekend she _______________ (cook) pizza for her friends.", "a": [["has been", "'s been"], ["went"], ["loved"], ["has never eaten", "'s never eaten"], ["cooked"]], "text": true, "n0": 5}]}, {"title": "Exercise 9", "hint": "Complete the text with the <b>past simple</b> or the <b>present perfect</b> form of the verb in brackets.", "items": [{"q": "Hi Tom! We _______________ (arrive) in Barcelona two days ago. I _______________ (be) here for only two days, but I love it! I _______________ (never / see) such a beautiful city. Yesterday we _______________ (visit) the famous cathedral and my brother _______________ (take) a hundred photos.", "a": [["arrived"], ["have been", "'ve been"], ["have never seen", "'ve never seen"], ["visited"], ["took"]], "text": true, "n0": 0}, {"q": "My Spanish isn’t good. I _______________ (study) it for only one month. But last night I _______________ (order) dinner in Spanish and the waiter _______________ (understand) me! My parents _______________ (never / be) to Spain before, so I help them. Also, I _______________ (not send) a postcard to anybody for years, so this letter is special! Maria", "a": [["have studied", "'ve studied"], ["ordered"], ["understood"], ["have never been", "'ve never been"], ["haven't sent", "'ve not sent"]], "text": true, "n0": 5}]}, {"title": "Exercise 10", "hint": "Complete the text with the <b>past simple</b> or the <b>present perfect</b> form of the verb in brackets.", "items": [{"q": "My grandfather is 75 years old and he has an interesting life. He _______________ (know) my grandmother for fifty years. When he was young, he _______________ (live) in Samarkand, and in 1970 he _______________ (move) to Tashkent. He _______________ (be) to many countries, but he _______________ (never / fly) in a plane.", "a": [["has known", "'s known"], ["lived"], ["moved"], ["has been", "'s been"], ["has never flown", "'s never flown"]], "text": true, "n0": 0}, {"q": "He loves stories. He _______________ (write) three books about his life. He _______________ (finish) the first book in 2010. Last year I _______________ (read) all of them. I _______________ (never / read) such interesting books! My grandfather _______________ (ask) me yesterday, “Do you want to read the new one?”", "a": [["has written", "'s written"], ["finished"], ["read"], ["have never read", "'ve never read"], ["asked"]], "text": true, "n0": 5}]}];
+(function(){
+  var container=document.getElementById('tasksContainer');
+  var KEY='pp-vs-ps-progress-v1', TOTAL=0;
+  function units(it){ return it.text ? it.a.length : 1; }
+  TASKS.forEach(function(t){ t.items.forEach(function(it){ TOTAL+=units(it); }); });
+  var state={a:{},c:{}}, storageOK=true;
+  function load(){ try{ var r=window.localStorage.getItem(KEY); if(r){ var s=JSON.parse(r); if(s&&s.a&&s.c) state=s; } }catch(e){ storageOK=false; } }
+  function save(){ try{ window.localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){ storageOK=false; showNote(); } }
+  function wipe(){ state={a:{},c:{}}; try{ window.localStorage.removeItem(KEY); }catch(e){} }
+  function showNote(){ var n=document.getElementById('saveNote'); if(n) n.innerHTML='⚠ This browser is not letting the page save your progress (private mode?). Your answers will be lost if you close or reload the page.'; }
+  function norm(s){
+    s=(s||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g,' ').trim();
+    s=s.replace(/\bhave not\b/g,"haven't").replace(/\bhas not\b/g,"hasn't").replace(/\bis not\b/g,"isn't").replace(/\bare not\b/g,"aren't").replace(/\bshould not\b/g,"shouldn't").replace(/\bdo not\b/g,"don't").replace(/\bdoes not\b/g,"doesn't").replace(/\bshouldnt\b/g,"shouldn't").replace(/\bdont\b/g,"don't").replace(/\bdoesnt\b/g,"doesn't");
+    return s.replace(/[.!?]+$/,'').trim();
+  }
+  function K(t,i,g){ return t+'-'+i+'-'+g; }
+  function gapOK(t,i,g){
+    var it=TASKS[t].items[i];
+    if(it.o){ var v=state.a[K(t,i,0)]; return v!==undefined && v===it.c; }
+    var v2=norm(state.a[K(t,i,g)]); if(!v2) return false;
+    return it.a[g].some(function(x){ return norm(x)===v2; });
+  }
+  function nGaps(it){ return it.o?1:it.a.length; }
+  function displayAns(it){ return it.o ? it.o[it.c] : it.a.map(function(alts){ return alts[0]; }).join(' … '); }
+  var LET=['a','b','c','d'];
+
+  TASKS.forEach(function(task,t){
+    var section=document.createElement('section'); section.className='block';
+    var count=0; task.items.forEach(function(it){ count+=units(it); });
+    var head=document.createElement('div'); head.className='block-head';
+    head.innerHTML='<h2>'+task.title+'</h2><span class="block-count">'+count+' answers</span>'; section.appendChild(head);
+    var hint=document.createElement('p'); hint.className='ex-hint'; hint.innerHTML=task.hint; section.appendChild(hint);
+    task.items.forEach(function(it,i){
+      var wrap=document.createElement('div'); wrap.className='g-item'; wrap.id='item-'+t+'-'+i;
+      var q=document.createElement('span'); q.className='q';
+      var num=document.createElement('span'); num.className='g-num'; num.textContent=(i+1); if(!it.text) q.appendChild(num); else wrap.classList.add('g-text');
+      if(it.o){
+        var parts=it.q.split(/_{3,}/);
+        q.appendChild(document.createTextNode(parts[0]));
+        var gap=document.createElement('span'); gap.className='gap'; gap.id='gap-'+t+'-'+i; gap.innerHTML='&nbsp;'; q.appendChild(gap);
+        q.appendChild(document.createTextNode(parts[1]||''));
+        wrap.appendChild(q);
+        var opts=document.createElement('div'); opts.className='opts'; opts.setAttribute('role','radiogroup');
+        it.o.forEach(function(txt,k){
+          var b=document.createElement('button'); b.type='button'; b.className='opt'; b.setAttribute('data-t',t); b.setAttribute('data-i',i); b.setAttribute('data-k',k);
+          b.innerHTML='<span class="optl">'+LET[k]+')</span>'; b.appendChild(document.createTextNode(txt)); opts.appendChild(b);
+        });
+        wrap.appendChild(opts);
+      } else if(it.full){
+        var tx=document.createElement('span'); tx.className='q-text'; tx.style.fontWeight='600'; tx.textContent=it.q; q.appendChild(tx); wrap.appendChild(q);
+        wrap.appendChild(mkInput(t,i,0,true,it));
+      } else {
+        var ps=it.q.split(/_{3,}/);
+        ps.forEach(function(part,pIdx){
+          var m=(pIdx>0)?part.match(/^(\s*)(\([^)]*\))([\s\S]*)$/):null;
+          if(m){ var h=document.createElement('span'); h.className='g-hint'; h.textContent=m[2]; q.appendChild(h); q.appendChild(document.createTextNode(m[3])); }
+          else q.appendChild(document.createTextNode(part));
+          if(pIdx<ps.length-1){ if(it.text){ var sp=document.createElement('sup'); sp.className='gn'; sp.textContent=(it.n0+pIdx+1); q.appendChild(sp); } q.appendChild(mkInput(t,i,pIdx,false,it)); }
+        });
+        wrap.appendChild(q);
+      }
+      var fb=document.createElement('span'); fb.className='g-feedback'; fb.id='fb-'+t+'-'+i; wrap.appendChild(fb);
+      section.appendChild(wrap);
+    });
+    var controls=document.createElement('div'); controls.className='controls';
+    controls.innerHTML='<button class="btn-check" data-check="'+t+'">Check '+task.title+'</button><button class="btn-ghost" data-reset="'+t+'">Clear section</button>';
+    section.appendChild(controls); container.appendChild(section);
+  });
+  function mkInput(t,i,g,full,it){
+    var inp=document.createElement('input'); inp.type='text'; inp.className='answer-input'+(full?' full':'');
+    inp.setAttribute('data-t',t); inp.setAttribute('data-i',i); inp.setAttribute('data-g',g);
+    inp.setAttribute('autocomplete','off'); inp.setAttribute('autocapitalize','none'); inp.setAttribute('autocorrect','off'); inp.setAttribute('spellcheck','false');
+    inp.setAttribute('aria-label','Answer '+(i+1)); return inp;
+  }
+
+  function items(t,i){ return document.getElementById('item-'+t+'-'+i); }
+  function paint(t,i){
+    var it=TASKS[t].items[i], el=items(t,i);
+    if(it.o){
+      var v=state.a[K(t,i,0)];
+      el.querySelectorAll('.opt').forEach(function(b){ b.classList.toggle('selected', v!==undefined && +b.getAttribute('data-k')===v); });
+      var gap=document.getElementById('gap-'+t+'-'+i);
+      if(v!==undefined){ gap.textContent=it.o[v]; gap.classList.add('filled'); } else { gap.innerHTML='&nbsp;'; gap.classList.remove('filled'); }
+    } else {
+      el.querySelectorAll('.answer-input').forEach(function(inp){ var g=inp.getAttribute('data-g'); var v2=state.a[K(t,i,g)]; if(v2===undefined) inp.value=''; else if(inp.value!==v2) inp.value=v2; });
+    }
+  }
+  function clearMarks(t,i){
+    var el=items(t,i), it=TASKS[t].items[i];
+    el.querySelectorAll('.answer-input').forEach(function(x){ x.classList.remove('correct','incorrect'); });
+    el.querySelectorAll('.opt').forEach(function(b){ b.classList.remove('correct','incorrect'); });
+    if(it.o){ var gap=document.getElementById('gap-'+t+'-'+i); gap.classList.remove('correct','incorrect'); }
+    var fb=document.getElementById('fb-'+t+'-'+i); fb.textContent=''; fb.className='g-feedback';
+  }
+  function markItem(t,i){
+    var it=TASKS[t].items[i], el=items(t,i); clearMarks(t,i); var allOK=true;
+    if(it.o){
+      var ok=gapOK(t,i,0); allOK=ok; var v=state.a[K(t,i,0)];
+      var gap=document.getElementById('gap-'+t+'-'+i); gap.classList.add(ok?'correct':'incorrect');
+      el.querySelectorAll('.opt').forEach(function(b){ var k=+b.getAttribute('data-k'); if(k===v) b.classList.add(ok?'correct':'incorrect'); });
+    } else {
+      el.querySelectorAll('.answer-input').forEach(function(inp){ var g=+inp.getAttribute('data-g'); var ok2=gapOK(t,i,g); if(!ok2) allOK=false; inp.classList.add(ok2?'correct':'incorrect'); });
+    }
+    var fb=document.getElementById('fb-'+t+'-'+i);
+    if(allOK){ fb.textContent='Correct.'; fb.className='g-feedback correct'; }
+    else if(it.text){ var w=[]; it.a.forEach(function(al,g){ if(!gapOK(t,i,g)) w.push((it.n0+g+1)+') '+al[0]); }); fb.innerHTML='Not quite — correct answers: <strong></strong>'; fb.querySelector('strong').textContent=w.join(' · '); fb.className='g-feedback incorrect'; }
+    else { fb.innerHTML='Not quite — correct answer: <strong></strong>'; fb.querySelector('strong').textContent=displayAns(it); fb.className='g-feedback incorrect'; }
+  }
+  function answered(t,i){ var it=TASKS[t].items[i]; if(it.o) return state.a[K(t,i,0)]!==undefined; var any=false; it.a.forEach(function(_,g){ if((state.a[K(t,i,g)]||'').trim()) any=true; }); return any; }
+  function checkTask(t){ TASKS[t].items.forEach(function(it,i){ if(answered(t,i)){ markItem(t,i); state.c[t+'-'+i]=1; } }); save(); }
+  function updateScore(){
+    var total=0; TASKS.forEach(function(task,t){ task.items.forEach(function(it,i){ if(it.text){ for(var g=0; g<nGaps(it); g++) if(gapOK(t,i,g)) total++; } else { var all=true; for(var g=0; g<nGaps(it); g++) if(!gapOK(t,i,g)) all=false; if(all) total++; } }); });
+    document.getElementById('scoreTally').textContent=total+' / '+TOTAL;
+    document.getElementById('totalScore').textContent=total+' / '+TOTAL;
+    document.getElementById('progressFill').style.width=(total/TOTAL*100)+'%';
+    document.getElementById('totalPercent').textContent=Math.round(total/TOTAL*100)+'% correct';
+  }
+  function repaintAll(){ TASKS.forEach(function(task,t){ task.items.forEach(function(_,i){ paint(t,i); if(state.c[t+'-'+i]) markItem(t,i); else clearMarks(t,i); }); }); updateScore(); }
+
+  container.addEventListener('input',function(e){
+    var inp=e.target.closest('.answer-input'); if(!inp) return;
+    var t=+inp.getAttribute('data-t'),i=+inp.getAttribute('data-i'),g=+inp.getAttribute('data-g');
+    state.a[K(t,i,g)]=inp.value; delete state.c[t+'-'+i]; clearMarks(t,i); save(); updateScore();
+  });
+  container.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'||!e.target.classList.contains('answer-input')) return; e.preventDefault();
+    var all=Array.prototype.slice.call(container.querySelectorAll('.answer-input')); var n=all[all.indexOf(e.target)+1]; if(n) n.focus(); else e.target.blur();
+  });
+  container.addEventListener('click',function(e){
+    var ob=e.target.closest('.opt');
+    if(ob){
+      var t=+ob.getAttribute('data-t'),i=+ob.getAttribute('data-i'),k=+ob.getAttribute('data-k');
+      if(state.a[K(t,i,0)]===k) delete state.a[K(t,i,0)]; else state.a[K(t,i,0)]=k;
+      delete state.c[t+'-'+i]; clearMarks(t,i); paint(t,i); save(); updateScore(); return;
+    }
+    var c=e.target.closest('[data-check]'); if(c){ checkTask(+c.getAttribute('data-check')); updateScore(); return; }
+    var r=e.target.closest('[data-reset]');
+    if(r){ var t2=+r.getAttribute('data-reset'); TASKS[t2].items.forEach(function(it,i){ for(var g=0; g<nGaps(it); g++) delete state.a[K(t2,i,g)]; delete state.c[t2+'-'+i]; paint(t2,i); clearMarks(t2,i); }); save(); updateScore(); }
+  });
+  document.getElementById('checkAllBtn').addEventListener('click',function(){ TASKS.forEach(function(_,t){ checkTask(t); }); updateScore(); container.scrollIntoView({behavior:'smooth'}); });
+  var rb=document.getElementById('resetAllBtn'), rt=null;
+  function disarm(){ clearTimeout(rt); rb.removeAttribute('data-armed'); rb.textContent='Restart'; }
+  rb.addEventListener('click',function(){
+    if(!rb.getAttribute('data-armed')){ rb.setAttribute('data-armed','1'); rb.textContent='Tap again to erase everything'; rt=setTimeout(disarm,4000); return; }
+    disarm(); wipe(); repaintAll(); window.scrollTo({top:0,behavior:'smooth'});
+  });
+  load(); if(!storageOK) showNote(); repaintAll();
+  (function(){ var els=document.querySelectorAll('.rv'); if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; document.documentElement.classList.add('js'); var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12}); els.forEach(function(el,k){ io.observe(el); }); setTimeout(function(){ els.forEach(function(el){ el.classList.add('in'); }); },6000); })();
+})();
+</script>
+</body>
+</html>
